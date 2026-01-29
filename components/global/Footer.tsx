@@ -1,0 +1,223 @@
+"use client";
+import Link from "next/link";
+import kimkylogo from '@/public/kimky-logo.png';
+import Image from "next/image";
+import { useState } from "react";
+import { Facebook, Instagram, ChevronDown } from 'lucide-react';
+
+export default function Footer() {
+    const [isWhyChooseOpen, setIsWhyChooseOpen] = useState(false);
+    const [isSupportOpen, setIsSupportOpen] = useState(false);
+    const [isAboutOpen, setIsAboutOpen] = useState(false);
+    return (
+        <footer className="bg-gray-200 py-16 px-4 md:px-[120px]">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-5">
+                    <div className="flex flex-col gap-5" itemScope itemType="https://schema.org/Organization">
+                        <div className="flex flex-col gap-2.5">
+                            <Link href="/" className="flex items-center justify-center md:justify-start gap-2.5">
+                                <Image src={kimkylogo} alt="Kim Kỳ Ceramic Logo" width={60} height={60} itemProp="logo" />
+                                <span className="text-3xl font-bold font-lora text-button" itemProp="name">Kimky Ceramic</span>
+                            </Link>
+                            <p className="text-secondary text-xl text-center md:text-start font-semibold" itemProp="description">
+                                Nghệ thuật - Ứng dụng - Phong cách
+                            </p>
+                        </div>
+                        <address className="space-y-1 not-italic">
+                            <h3 className="text-base text-gray-400 mb-2">Liên hệ</h3>
+                            <div className="flex flex-col gap-1">
+                                <p className="text-base text-secondary">
+                                    Số điện thoại:
+                                    <a href="tel:0909090909" className="text-base text-button hover:underline" itemProp="telephone">090x xxx xxx</a> -
+                                    <a href="tel:0909090909" className="text-base text-button hover:underline" itemProp="telephone">090x xxx xxx</a>
+                                </p>
+                                <p className="text-base text-secondary">
+                                    Email: <a href="mailto:kimkyceramic@gmail.com" className="text-base text-button hover:underline" itemProp="email">kimkyceramic@gmail.com</a>
+                                </p>
+                                <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                                    <p className="text-base text-secondary">
+                                        Địa chỉ văn phòng:
+                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
+                                            123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh
+                                        </a>
+                                    </p>
+                                </div>
+                                <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                                    <p className="text-base text-secondary">
+                                        Địa chỉ xưởng sản xuất:
+                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
+                                            123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh
+                                        </a>
+                                    </p>
+                                </div>
+                                <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                                    <p className="text-base text-secondary">
+                                        Địa chỉ workshop:
+                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
+                                            123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh
+                                        </a>
+                                    </p>
+                                </div>
+                            </div>
+                        </address>
+                    </div>
+                </div>
+
+                <div className="md:col-span-2">
+                    <nav aria-label="Footer Navigation">
+                        <button onClick={() => setIsAboutOpen(!isAboutOpen)}
+                            className="flex w-full items-center justify-between md:cursor-default group">
+                            <h3 className="text-secondary font-bold text-base mb-6">Khám phá</h3>
+                            <ChevronDown className={`w-5 h-5 text-secondary md:hidden transition-transform duration-200 ${isAboutOpen ? 'rotate-180' : ''}`} />
+                        </button>
+                        <ul className={`space-y-4 ${isAboutOpen ? 'block' : 'hidden'} md:block`}>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Trang chủ
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Câu chuyện
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Về chúng tôi
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Bộ sưu tập
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Workshop
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Liên hệ
+                                </Link>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+                <div className="md:col-span-2">
+                    <nav aria-label="Footer Navigation">
+                        <button onClick={() => setIsSupportOpen(!isSupportOpen)}
+                            className="flex w-full items-center justify-between md:cursor-default group">
+                            <h3 className="text-secondary font-bold text-base mb-6">Hỗ trợ</h3>
+                            <ChevronDown className={`w-5 h-5 text-secondary md:hidden transition-transform duration-200 ${isSupportOpen ? 'rotate-180' : ''}`} />
+                        </button>
+                        <ul className={`space-y-4 ${isSupportOpen ? 'block' : 'hidden'} md:block`}>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Chính sách công ty
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Chính sách bảo mật
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Câu hỏi thường gặp
+                                </Link>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <div className="md:col-span-3">
+                    <nav aria-label="Footer Navigation">
+                        <button
+                            className="flex w-full items-center justify-between md:cursor-default group"
+                            onClick={() => setIsWhyChooseOpen(!isWhyChooseOpen)}
+                        >
+                            <h3 className="text-secondary font-bold text-base">Vì sao chọn chúng tôi?</h3>
+                            <ChevronDown className={`w-5 h-5 text-secondary md:hidden transition-transform duration-200 ${isWhyChooseOpen ? 'rotate-180' : ''}`} />
+                        </button>
+                        <ul className={`space-y-4 ${isWhyChooseOpen ? 'block' : 'hidden'} md:block`}>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Câu chuyện
+                                </Link>
+                            </li>
+                            <li>
+                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                    Về chúng tôi
+                                </Link>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+
+            <div className="mt-12 pt-8 border-t border-secondary/20">
+                <div className="flex flex-col gap-4 md:flex-row justify-between items-center">
+                    <p className="text-secondary text-sm md:text-base">© 2026 Kim Kỳ Ceramic. All rights reserved.</p>
+                    <div className="flex flex-col md:flex-row gap-4 items-center">
+                        <p className="text-base text-secondary font-semibold md:border-r border-secondary md:pr-4">Theo dõi chúng tôi</p>
+                        <div className="flex gap-4 items-center">
+                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Facebook">
+                                <Facebook className="w-5 h-5" />
+                            </Link>
+                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Instagram">
+                                <Instagram className="w-5 h-5" />
+                            </Link>
+                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Tiktok">
+                                <TiktokIcon className="w-5 h-5" />
+                            </Link>
+                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Zalo">
+                                <ZaloIcon className="w-8 h-8" />
+                            </Link>
+                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Whatsapp">
+                                <WhatsappIcon className="w-5 h-5" />
+                            </Link>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    );
+}
+
+const TiktokIcon = ({ className }: { className?: string }) => (
+    <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className={className}
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+    </svg>
+);
+
+const WhatsappIcon = ({ className }: { className?: string }) => (
+    <svg
+        viewBox="0 0 24 24"
+        fill="currentColor"
+        className={className}
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+    </svg>
+);
+
+const ZaloIcon = ({ className }: { className?: string }) => (
+    <svg
+        viewBox="0 0 24 24"
+        fill="none"
+        className={className}
+        xmlns="http://www.w3.org/2000/svg"
+    >
+        <rect x="0" y="0" width="24" height="24" rx="4" fill="currentColor" fillOpacity="0" />
+        <text x="50%" y="60%" textAnchor="middle" dominantBaseline="middle" fontSize="10" fontWeight="900"
+            fill="currentColor" style={{ fontFamily: 'Arial, sans-serif' }}>
+            Zalo
+        </text>
+    </svg>
+);

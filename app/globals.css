@@ -1,1 +1,59 @@
 @import "tailwindcss";
+
+@theme {
+  --color-primary: #F8F5F2;
+  --color-secondary: #2D2D2D;
+  --color-button: #103474;
+  --color-secondary-button: #E0AA3E;
+  
+  --font-nunito: var(--font-nunito);
+  --font-nunito-sans: var(--font-nunito-sans);
+
+  --font-lora: var(--font-lora);
+  
+  --font-sans: var(--font-nunito);
+}
+
+@layer base{
+    body {
+        @apply bg-primary text-secondary;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            @apply bg-primary rounded-full hover:bg-primary transition-colors; 
+        }
+        ::-webkit-scrollbar-thumb {
+            @apply bg-primary rounded-full hover:bg-primary transition-colors;
+        }
+    }
+    ::selection {
+        @apply bg-button text-white;
+    }
+}
+
+@layer utilities {
+    .menu-link {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .menu-link::after {
+        content: attr(data-text);
+        content: attr(data-text) / "";
+        height: 0;
+        visibility: hidden;
+        overflow: hidden;
+        user-select: none;
+        pointer-events: none;
+        font-weight: bold;
+        
+        @media (min-width: 768px) {
+            content: attr(data-text);
+        }
+    }
+}
