@@ -21,33 +21,38 @@ export default function Navbar() {
         <nav className="flex items-center justify-between flex-wrap bg-primary h-20 px-4 md:px-[120px] relative z-50">
             <div className="flex items-center justify-between w-full md:w-auto">
                 <Link href="/" className="text-xl font-bold text-white">
-                    <Image priority src={kimkyLogo} alt="Logo" width={60} height={60} />
+                    <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={60} height={60} />
                 </Link>
                 <button
                     className="md:hidden text-secondary p-2"
                     onClick={() => setOpen(!open)}
+                    aria-expanded={open}
+                    aria-label="Toggle navigation menu"
                 >
-                    {open ? <X /> : <Menu />}
+                    {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
                 </button>
             </div>
 
             {/* Desktop Menu */}
-            <div className='hidden md:flex items-center text-secondary font-nunito text-base justify-around w-full md:gap-8 md:w-auto'>
-                {menuItems.map((link) => (
-                    <Link
-                        key={link.label}
-                        href={link.href}
-                        data-text={link.label}
-                        className="menu-link md:hover:font-bold transition-all"
-                    >
-                        {link.label}
-                    </Link>
-                ))}
-            </div>
+            <nav aria-label="Desktop Navigation" className='hidden md:flex items-center text-secondary font-nunito text-base justify-around w-full md:gap-8 md:w-auto'>
+                <ul className="flex gap-8">
+                    {menuItems.map((link) => (
+                        <li key={link.label}>
+                            <Link
+                                href={link.href}
+                                data-text={link.label}
+                                className="menu-link md:hover:font-bold transition-all"
+                            >
+                                {link.label}
+                            </Link>
+                        </li>
+                    ))}
+                </ul>
+            </nav>
 
             <div className='hidden md:flex items-center justify-center w-full md:w-auto'>
-                <a href='tel:0909090909' className='flex items-center justify-center gap-1 bg-button text-white px-4 py-2 rounded-full md:cursor-pointer md:hover:scale-105 transition-all'>
-                    <Phone className="w-4 h-4" />
+                <a href='tel:0909090909' className='flex items-center justify-center gap-1 bg-button text-white px-4 py-2 rounded-full md:cursor-pointer md:hover:scale-105 transition-all' aria-label="Call us">
+                    <Phone className="w-4 h-4" aria-hidden="true" />
                     Liên hệ tôi
                 </a>
             </div>
@@ -56,6 +61,7 @@ export default function Navbar() {
             <div
                 className={`fixed inset-0 bg-black/50 z-[60] transition-opacity duration-300 md:hidden ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 onClick={() => setOpen(false)}
+                aria-hidden="true"
             />
 
             {/* Mobile Menu Drawer */}
@@ -63,29 +69,37 @@ export default function Navbar() {
                 fixed top-0 right-0 h-full w-full sm:w-[450px] bg-primary z-[70] flex flex-col md:hidden
                 transform transition-transform duration-300 ease-in-out
                 ${open ? 'translate-x-0' : 'translate-x-full'}
-            `}>
+            `}
+                role="dialog"
+                aria-modal="true"
+                aria-label="Mobile Navigation Menu"
+            >
                 <div className="flex justify-end py-6 px-2">
                     <button
                         onClick={() => setOpen(false)}
                         className="text-secondary p-2 hover:bg-black/5 rounded-full transition-colors"
+                        aria-label="Close menu"
                     >
-                        <X className="w-6 h-6" />
+                        <X className="w-6 h-6" aria-hidden="true" />
                     </button>
                 </div>
 
-                <div className="flex flex-col items-center mt-4 w-full">
-                    {menuItems.map((link) => (
-                        <Link
-                            key={link.label}
-                            href={link.href}
-                            className="text-2xl flex items-center justify-between text-secondary font-nunito font-bold transition-colors w-full px-4 py-2 border-b mb-6"
-                            onClick={() => setOpen(false)}
-                        >
-                            {link.label}
-                            <ArrowRight className="w-6 h-6" />
-                        </Link>
-                    ))}
-                </div>
+                <nav aria-label="Mobile Navigation" className="flex flex-col items-center mt-4 w-full">
+                    <ul className="w-full">
+                        {menuItems.map((link) => (
+                            <li key={link.label}>
+                                <Link
+                                    href={link.href}
+                                    className="text-2xl flex items-center justify-between text-secondary font-nunito font-bold transition-colors w-full px-4 py-2 border-b mb-6"
+                                    onClick={() => setOpen(false)}
+                                >
+                                    {link.label}
+                                    <ArrowRight className="w-6 h-6" aria-hidden="true" />
+                                </Link>
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
             </div>
         </nav>
     );
