@@ -12,19 +12,19 @@ export default function Navbar() {
     const menuItems = [
         { label: "Câu chuyện", href: "/" },
         { label: "Về chúng tôi", href: "/" },
-        { label: "Bộ sưu tập", href: "/" },
+        { label: "Bộ sưu tập", href: "/product" },
         { label: "Workshop", href: "/" },
         { label: "Liên hệ", href: "/" },
     ];
 
     return (
-        <nav className="flex items-center justify-between flex-wrap bg-primary h-20 px-4 md:px-[120px] relative z-50">
-            <div className="flex items-center justify-between w-full md:w-auto">
+        <nav className="flex items-center justify-between flex-wrap bg-primary h-20 px-4 min-[769px]:px-[120px] relative z-50">
+            <div className="flex items-center justify-between w-full min-[769px]:w-auto">
                 <Link href="/" className="text-xl font-bold text-white">
                     <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={60} height={60} />
                 </Link>
                 <button
-                    className="md:hidden text-secondary p-2"
+                    className="min-[769px]:hidden text-secondary p-2"
                     onClick={() => setOpen(!open)}
                     aria-expanded={open}
                     aria-label="Toggle navigation menu"
@@ -34,14 +34,14 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Menu */}
-            <nav aria-label="Desktop Navigation" className='hidden md:flex items-center text-secondary font-nunito text-base justify-around w-full md:gap-8 md:w-auto'>
+            <nav aria-label="Desktop Navigation" className='hidden min-[769px]:flex items-center text-secondary font-nunito text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto'>
                 <ul className="flex gap-8">
                     {menuItems.map((link) => (
                         <li key={link.label}>
                             <Link
                                 href={link.href}
                                 data-text={link.label}
-                                className="menu-link md:hover:font-bold transition-all"
+                                className="menu-link min-[769px]:hover:font-bold transition-all"
                             >
                                 {link.label}
                             </Link>
@@ -50,8 +50,8 @@ export default function Navbar() {
                 </ul>
             </nav>
 
-            <div className='hidden md:flex items-center justify-center w-full md:w-auto'>
-                <a href='tel:0909090909' className='flex items-center justify-center gap-1 bg-button text-white px-4 py-2 rounded-full md:cursor-pointer md:hover:scale-105 transition-all' aria-label="Call us">
+            <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto'>
+                <a href='tel:0909090909' className='flex items-center justify-center gap-1 bg-button text-white px-4 py-2 rounded-full min-[769px]:cursor-pointer min-[769px]:hover:scale-105 transition-all' aria-label="Call us">
                     <Phone className="w-4 h-4" aria-hidden="true" />
                     Liên hệ tôi
                 </a>
@@ -59,14 +59,14 @@ export default function Navbar() {
 
             {/* Tablet Menu Overlay */}
             <div
-                className={`fixed inset-0 bg-black/50 z-[60] transition-opacity duration-300 md:hidden ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+                className={`fixed inset-0 bg-black/50 z-[60] transition-opacity duration-300 min-[769px]:hidden ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 onClick={() => setOpen(false)}
                 aria-hidden="true"
             />
 
             {/* Mobile Menu Drawer */}
             <div className={`
-                fixed top-0 right-0 h-full w-full sm:w-[450px] bg-primary z-[70] flex flex-col md:hidden
+                fixed top-0 right-0 h-full w-full sm:w-[450px] bg-primary z-[70] flex flex-col min-[769px]:hidden
                 transform transition-transform duration-300 ease-in-out
                 ${open ? 'translate-x-0' : 'translate-x-full'}
             `}
