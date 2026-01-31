@@ -1,6 +1,6 @@
 import { client } from "@/sanity/lib/client";
 import { groq } from "next-sanity";
-import { PRODUCT_PAGE_INITIAL_QUERY } from "@/sanity/lib/queries";
+import { PRODUCT_PAGE_INITIAL_QUERY, PRODUCT_LIST_QUERY } from "@/sanity/lib/queries";
 import { Filter, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import CategoryList from "@/components/home/CategoryList";
@@ -21,6 +21,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     const categorySlug = (typeof rawCategory === 'string' && rawCategory !== '') ? rawCategory : null;
 
     const { settings, categories } = await client.fetch(PRODUCT_PAGE_INITIAL_QUERY);
+    const initialProducts = await client.fetch(PRODUCT_LIST_QUERY, { categorySlug, start: 0, end: 8 });
 
     return (
         <>
@@ -69,9 +70,22 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
 
             <section className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-20">
                 <Suspense key={categorySlug} fallback={<div className="h-96 flex items-center justify-center text-gray-500">Đang tải sản phẩm...</div>}>
-                    <ProductList categorySlug={categorySlug} />
+                    <ProductList initialProducts={initialProducts} categorySlug={categorySlug} />
                 </Suspense>
             </section>
+
+            {settings?.bottomBannerImg && (
+                <div className="relative w-[95%] lg:w-[90%] h-[400px] mx-auto mb-5 md:mb-[60px] lg:mb-[110px] flex items-end justify-center pb-15 bg-button rounded-xl overflow-hidden">
+                    <Image
+                        src={settings.bottomBannerImg}
+                        alt={settings.title}
+                        fill
+                        className="object-cover opacity-100"
+                        priority
+                    />
+                    <div className="absolute inset-0 bg-black/30"></div>
+                </div>
+            )}
         </>
     );
 }

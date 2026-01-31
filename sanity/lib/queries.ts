@@ -20,6 +20,7 @@ export const PRODUCT_DETAILS_QUERY = groq`
         name,
         "slug": slug.current,
         "category": category->title,
+        "categorySlug": category->slug.current,
         "images": images[].asset->url,
         description_product,
         specs,
@@ -43,7 +44,7 @@ export const BEST_SELLER_PRODUCTS_QUERY = groq`
 // 4. Lấy dữ liệu cho trang Product Page (gồm settings và list products có filter)
 // Query riêng cho ProductList component để hỗ trợ Suspense
 export const PRODUCT_LIST_QUERY = groq`
-    *[_type == "product" && ($categorySlug == null || category->slug.current == $categorySlug)] | order(_createdAt desc) {
+    *[_type == "product" && ($categorySlug == null || category->slug.current == $categorySlug)] | order(_createdAt desc) [$start..$end] {
         _id,
         name,
         "slug": slug.current,
@@ -65,7 +66,8 @@ export const PRODUCT_PAGE_INITIAL_QUERY = groq`{
     "settings": *[_type == "productPage"][0] {
         title,
         description,
-        "bannerImage": bannerImage.asset->url
+        "bannerImage": bannerImage.asset->url,
+        "bottomBannerImg": bottomBannerImg.asset->url
     }
 }`
 

@@ -37,7 +37,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                         </div>
                     )}
                 </div>
-                <div className="flex items-end justify-between">
+                <div className="flex items-center justify-between">
                     <div className="min-w-0 flex-1">
                         <h3 className="text-sm md:text-base lg:text-2xl font-semibold text-secondary truncate" itemProp="name">
                             {product.name}
@@ -46,7 +46,7 @@ export default function ProductCard({ product }: ProductCardProps) {
                             {product.category}
                         </p>
                     </div>
-                    <span className="shrink-0 text-xs md:text-sm lg:text-base text-white bg-secondary-button px-3 py-1 md:px-4 md:py-1.5 rounded-full transition-colors group-hover:bg-secondary">
+                    <span className="shrink-0 text-xs md:text-sm lg:text-base text-white bg-secondary-button px-3 py-1 md:px-4 md:py-1.5 rounded-full transition-colors group-hover:scale-105">
                         Chi tiết
                     </span>
                 </div>

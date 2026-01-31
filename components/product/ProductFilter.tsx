@@ -35,7 +35,7 @@ export default function ProductFilter({ categories, activeCategorySlug }: Produc
 
     const handleSelectCategory = (slug: string) => {
         if (slug) {
-            router.push(`/product/${slug}`, { scroll: false });
+            router.push(`/product?category=${slug}`, { scroll: false });
         } else {
             router.push("/product", { scroll: false });
         }
@@ -52,7 +52,7 @@ export default function ProductFilter({ categories, activeCategorySlug }: Produc
                 <div className="relative" ref={dropdownRef}>
                     <button
                         onClick={() => setIsOpen(!isOpen)}
-                        className={`flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-sm md:text-base transition-colors ${isOpen || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
+                        className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-sm md:text-base transition-colors ${isOpen || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
                         <span>{currentCategorySlug ? currentCategoryName : "Loại gốm"}</span>
                         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
@@ -71,7 +71,7 @@ export default function ProductFilter({ categories, activeCategorySlug }: Produc
                                 <button
                                     key={cat.slug}
                                     onClick={() => handleSelectCategory(cat.slug)}
-                                    className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between ${currentCategorySlug === cat.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                    className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCategorySlug === cat.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                                 >
                                     {cat.title}
                                     {currentCategorySlug === cat.slug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}

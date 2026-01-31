@@ -21,6 +21,15 @@ export default defineType({
                 hotspot: true,
             },
             validation: (rule) => rule.required(),
+        }),
+        defineField({
+            name: 'bottomBannerImg',
+            title: 'Ảnh banner dưới',
+            type: 'image',
+            description: 'Ảnh banner hiển thị ở cuối trang sản phẩm',
+            options: {
+                hotspot: true,
+            },
         })
     ]
 })
