@@ -1,0 +1,72 @@
+import { client } from "@/sanity/lib/client";
+import { PRODUCT_PAGE_INITIAL_QUERY } from "@/sanity/lib/queries";
+import Image from "next/image";
+import CategoryList from "@/components/home/CategoryList";
+import CollectionList from "@/components/home/CollectionList";
+import ProductFilter from "@/components/product/ProductFilter";
+import ProductList from "@/components/product/ProductList";
+import { Suspense } from "react";
+
+export const revalidate = 60;
+
+interface CategoryPageProps {
+    params: Promise<{ category: string }>
+}
+
+export default async function CategoryPage({ params }: CategoryPageProps) {
+    const { category } = await params;
+    const { settings, categories } = await client.fetch(PRODUCT_PAGE_INITIAL_QUERY);
+
+    return (
+        <>
+            <div className="relative w-full h-[500px] md:h-[600px] mb-5 md:mb-[60px] lg:mb-[110px] flex items-end justify-center pb-15 bg-button">
+                {settings?.bannerImage ? (
+                    <>
+                        <Image
+                            src={settings.bannerImage}
+                            alt={settings.title}
+                            fill
+                            className="object-cover opacity-70"
+                            priority
+                        />
+                        <div className="absolute inset-0 bg-black/30"></div>
+                    </>
+                ) : (
+                    <div className="absolute inset-0 bg-linear-to-r from-button to-black opacity-70">
+
+                    </div>
+                )}
+
+                <div className="relative z-10 container mx-auto px-[60px] text-center text-white">
+                    <h1 className="text-2xl min-[768px]:text-[40px] lg:text-[64px] font-bold mb-2" itemProp="name">
+                        {settings?.title || "Sản phẩm của chúng tôi"}
+                    </h1>
+                    {settings?.description && (
+                        <p className="text-base md:text-lg lg:text-xl font-light opacity-90 mt-2 max-w-2xl mx-auto">
+                            {settings.description}
+                        </p>
+                    )}
+                </div>
+
+            </div>
+
+            <div className="mb-8 block">
+                <CategoryList activeSlug={category} />
+            </div>
+
+            <div className="mb-12 block">
+                <CollectionList />
+            </div>
+
+            <div className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-8">
+                <ProductFilter categories={categories} activeCategorySlug={category} />
+            </div>
+
+            <section className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-20">
+                <Suspense key={category} fallback={<div className="h-96 flex items-center justify-center text-gray-400">Đang tải sản phẩm...</div>}>
+                    <ProductList categorySlug={category} />
+                </Suspense>
+            </section>
+        </>
+    );
+}

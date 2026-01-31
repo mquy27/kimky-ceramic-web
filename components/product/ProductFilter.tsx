@@ -9,15 +9,16 @@ interface ProductFilterProps {
         title: string;
         slug: string;
     }[];
+    activeCategorySlug?: string | null;
 }
 
-export default function ProductFilter({ categories }: ProductFilterProps) {
+export default function ProductFilter({ categories, activeCategorySlug }: ProductFilterProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
     const [isOpen, setIsOpen] = useState(false);
     const dropdownRef = useRef<HTMLDivElement>(null);
 
-    const currentCategorySlug = searchParams.get("category");
+    const currentCategorySlug = activeCategorySlug || searchParams.get("category");
     const currentCategoryName = categories.find(c => c.slug === currentCategorySlug)?.title || "Tất cả sản phẩm";
 
     useEffect(() => {
@@ -33,10 +34,10 @@ export default function ProductFilter({ categories }: ProductFilterProps) {
     }, []);
 
     const handleSelectCategory = (slug: string) => {
-        if (currentCategorySlug === slug) {
-            router.push("/product", { scroll: false });
+        if (slug) {
+            router.push(`/product/${slug}`, { scroll: false });
         } else {
-            router.push(`/product?category=${slug}`, { scroll: false });
+            router.push("/product", { scroll: false });
         }
         setIsOpen(false);
     };
@@ -85,11 +86,6 @@ export default function ProductFilter({ categories }: ProductFilterProps) {
                     <ChevronDown className="w-4 h-4" />
                 </button>
             </div>
-
-            {/* Filter Icon (Placeholder) */}
-            <button className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-                <Filter className="w-5 h-5 md:w-6 md:h-6 text-gray-700" />
-            </button>
         </div>
     );
 }
