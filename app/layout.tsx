@@ -20,6 +20,9 @@ const nunitoSans = Nunito_Sans({
 export const metadata: Metadata = {
   title: "Kimky Ceramic",
   description: "Handcrafted ceramics for your home",
+  icons: {
+    icon: '/kimky-logo.png',
+  },
 };
 
 export default function RootLayout({

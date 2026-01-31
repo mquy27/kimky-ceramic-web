@@ -13,7 +13,7 @@ export default async function CategoryList() {
                     <Link href="/product" className="text-xs md:text-base lg:text-xl text-gray-400 md:hover:text-gray-800 transition-colors duration-200">Tất cả &gt;</Link>
                 </div>
 
-                <div className="flex gap-5 overflow-x-auto scrollbar-hide">
+                <div className="flex gap-5 overflow-x-auto pb-1 custom-scrollbar">
                     {categories.map((category: any) => (
                         <Link key={category._id}
                             href={`/product?category=${category.slug.current}`}

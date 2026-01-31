@@ -69,3 +69,14 @@ export const ALL_CATEGORIES_QUERY = groq`
         description
     }
 `
+
+// 6. Lấy 3 bộ sưu tập mới nhất
+export const NEW_COLLECTIONS_QUERY = groq`
+    *[_type == "collection"] | order(_createdAt desc)[0..2] {
+        _id,
+        title,
+        subtitle,
+        "slug": slug.current,
+        "imageUrl": image.asset->url
+    }
+`

@@ -13,6 +13,14 @@ export default defineType({
             to: [{ type: 'category' }],
             validation: (rule) => rule.required(),
         }),
+        //collection
+        defineField({
+            name: 'collection',
+            title: 'Thuộc Bộ sưu tập (Optional)',
+            type: 'reference',
+            to: [{ type: 'collection' }],
+            description: 'Sản phẩm này thuộc chủ đề nào?',
+        }),
         //name - title
         defineField({
             name: 'name',
