@@ -40,24 +40,58 @@ export const BEST_SELLER_PRODUCTS_QUERY = groq`
     }
 `
 
-// 4. Lấy dữ liệu cho trang Product Page (gồm settings và list products)
-export const PRODUCT_PAGE_DATA_QUERY = groq`
-    {
-        "products": *[_type == "product"] | order(_createdAt desc) {
-            _id,
-            name,
-            "slug": slug.current,
-            "category": category->title,
-            "imageUrl": images[0].asset->url,
-            isBestSeller,
-            specs
-        },
-        "settings": *[_type == "productPage"][0] {
-            title,
-            "bannerImage": bannerImage.asset->url
-        }
+// 4. Lấy dữ liệu cho trang Product Page (gồm settings và list products có filter)
+// Query riêng cho ProductList component để hỗ trợ Suspense
+export const PRODUCT_LIST_QUERY = groq`
+    *[_type == "product" && ($categorySlug == null || category->slug.current == $categorySlug)] | order(_createdAt desc) {
+        _id,
+        name,
+        "slug": slug.current,
+        "category": category->title,
+        "categorySlug": category->slug.current,
+        "imageUrl": images[0].asset->url,
+        isBestSeller,
+        specs,
+        price
     }
 `
+
+// 4. Lấy dữ liệu cho trang Product Page (chỉ lấy settings và categories để render khung sườn)
+export const PRODUCT_PAGE_INITIAL_QUERY = groq`{
+    "categories": *[_type == "category"] | order(title asc) {
+        title,
+        "slug": slug.current
+    },
+    "settings": *[_type == "productPage"][0] {
+        title,
+        description,
+        "bannerImage": bannerImage.asset->url
+    }
+}`
+
+export const PRODUCT_PAGE_DATA_QUERY = groq`{
+    "products": *[_type == "product" && ($categorySlug == null || category->slug.current == $categorySlug)] | order(_createdAt desc) {
+        _id,
+        name,
+        "slug": slug.current,
+        "category": category->title,
+        "categorySlug": category->slug.current,
+        "imageUrl": images[0].asset->url,
+        isBestSeller,
+        specs
+    },
+
+    "categories": *[_type == "category"] | order(title asc) {
+        title,
+        "slug": slug.current
+    },
+
+    "settings": *[_type == "productPage"][0] {
+        title,
+        description,
+        "bannerImage": bannerImage.asset->url
+    }
+}`
 
 // 5. Lấy danh sách tất cả danh mục
 export const ALL_CATEGORIES_QUERY = groq`

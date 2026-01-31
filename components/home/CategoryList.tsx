@@ -16,7 +16,8 @@ export default async function CategoryList() {
                 <div className="flex gap-5 overflow-x-auto pb-1 custom-scrollbar">
                     {categories.map((category: any) => (
                         <Link key={category._id}
-                            href={`/product?category=${category.slug.current}`}
+                            href={`/product?category=${category.slug}`}
+                            scroll={false}
                             className="group relative shrink-0 w-[140px] h-[160px] md:w-[163px] md:h-[181px] lg:w-[183px] lg:h-[181px] rounded-xl overflow-hidden cursor-pointer">
                             {category.imageUrl ? (
                                 <Image src={category.imageUrl}

@@ -2,10 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { NEW_COLLECTIONS_QUERY } from "@/sanity/lib/queries";
 import { client } from "@/sanity/lib/client";
-
+import { ChevronRight } from "lucide-react";
 export default async function CollectionList() {
     const collections = await client.fetch(NEW_COLLECTIONS_QUERY);
-
+    if (collections.length < 3) return null;
 
     const [firstCol, secondCol, thirdCol] = collections;
     return (
@@ -20,25 +20,40 @@ export default async function CollectionList() {
                     <Link href={`/product/collection/${firstCol.slug.current}`} className="col-span-2 md:col-span-1 md:row-span-2 w-full aspect-2/1 md:aspect-auto group h-[300px] md:h-[400px] lg:h-[500px] flex items-center justify-center relative">
                         <Image src={firstCol.imageUrl} alt={firstCol.title} fill className="object-cover rounded-xl" />
                         <div className="absolute inset-0 bg-linear-to-t from-black/80 rounded-xl via-transparent to-transparent opacity-80" />
-                        <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 text-white">
-                            <h3 className="text-sm md:text-xl lg:text-3xl font-semibold">{firstCol.title}</h3>
-                            <p className="text-[10px] md:text-xs lg:text-sm">{firstCol.subtitle}</p>
+                        <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 flex items-center text-white">
+                            <div className="w-0 overflow-hidden group-hover:w-6 md:group-hover:w-8 lg:group-hover:w-10 transition-all duration-500 ease-in-out opacity-0 group-hover:opacity-100 group-hover:mr-2">
+                                <ChevronRight className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-white" />
+                            </div>
+                            <div className="flex flex-col gap-1 transition-transform duration-500">
+                                <h3 className="text-sm md:text-xl lg:text-3xl font-semibold whitespace-nowrap">{firstCol.title}</h3>
+                                <p className="text-[10px] md:text-xs lg:text-sm line-clamp-1">{firstCol.subtitle}</p>
+                            </div>
                         </div>
                     </Link>
                     <Link href={`/product/collection/${secondCol.slug.current}`} className="col-span-1 relative flex items-center justify-center group h-[145px] md:h-[195px] lg:h-[245px] w-full aspect-square md:aspect-3/2">
                         <Image src={secondCol.imageUrl} alt={secondCol.title} fill className="object-cover rounded-xl" />
                         <div className="absolute inset-0 bg-linear-to-t from-black/80 rounded-xl via-transparent to-transparent opacity-80" />
-                        <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 text-white">
-                            <h3 className="text-sm md:text-xl lg:text-3xl font-semibold">{secondCol.title}</h3>
-                            <p className="text-[10px] md:text-xs lg:text-sm">{secondCol.subtitle}</p>
+                        <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 flex items-center text-white">
+                            <div className="w-0 overflow-hidden group-hover:w-6 md:group-hover:w-8 lg:group-hover:w-10 transition-all duration-500 ease-in-out opacity-0 group-hover:opacity-100 group-hover:mr-2">
+                                <ChevronRight className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-white" />
+                            </div>
+                            <div className="flex flex-col gap-1 transition-transform duration-500">
+                                <h3 className="text-sm md:text-xl lg:text-3xl font-semibold whitespace-nowrap">{secondCol.title}</h3>
+                                <p className="text-[10px] md:text-xs lg:text-sm line-clamp-1">{secondCol.subtitle}</p>
+                            </div>
                         </div>
                     </Link>
                     <Link href={`/product/collection/${thirdCol.slug.current}`} className="col-span-1 relative flex items-center justify-center group h-[145px] md:h-[195px] lg:h-[245px] w-full aspect-square md:aspect-3/2">
                         <Image src={thirdCol.imageUrl} alt={thirdCol.title} fill className="object-cover rounded-xl" />
                         <div className="absolute inset-0 bg-linear-to-t from-black/80 rounded-xl via-transparent to-transparent opacity-80" />
-                        <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 text-white">
-                            <h3 className="text-sm md:text-xl lg:text-3xl font-semibold">{thirdCol.title}</h3>
-                            <p className="text-[10px] md:text-xs lg:text-sm">{thirdCol.subtitle}</p>
+                        <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 flex items-center text-white">
+                            <div className="w-0 overflow-hidden group-hover:w-6 md:group-hover:w-8 lg:group-hover:w-10 transition-all duration-500 ease-in-out opacity-0 group-hover:opacity-100 group-hover:mr-2">
+                                <ChevronRight className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-white" />
+                            </div>
+                            <div className="flex flex-col gap-1 transition-transform duration-500">
+                                <h3 className="text-sm md:text-xl lg:text-3xl font-semibold whitespace-nowrap">{thirdCol.title}</h3>
+                                <p className="text-[10px] md:text-xs lg:text-sm line-clamp-1">{thirdCol.subtitle}</p>
+                            </div>
                         </div>
                     </Link>
                 </div>

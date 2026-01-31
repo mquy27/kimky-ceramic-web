@@ -1,16 +1,27 @@
 import { client } from "@/sanity/lib/client";
 import { groq } from "next-sanity";
-import { PRODUCT_PAGE_DATA_QUERY } from "@/sanity/lib/queries";
+import { PRODUCT_PAGE_INITIAL_QUERY } from "@/sanity/lib/queries";
 import { Filter, ChevronDown } from "lucide-react";
 import Image from "next/image";
-import ProductCard from "@/components/product/ProductCard";
 import CategoryList from "@/components/home/CategoryList";
 import CollectionList from "@/components/home/CollectionList";
+import ProductFilter from "@/components/product/ProductFilter";
+import ProductList from "@/components/product/ProductList";
+import { Suspense } from "react";
 
 export const revalidate = 60;
 
-export default async function ProductPage() {
-    const { products, settings } = await client.fetch(PRODUCT_PAGE_DATA_QUERY);
+interface ProductPageProps {
+    searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
+
+export default async function ProductPage({ searchParams }: ProductPageProps) {
+    const resolvedSearchParams = await searchParams;
+    const rawCategory = resolvedSearchParams.category;
+    const categorySlug = (typeof rawCategory === 'string' && rawCategory !== '') ? rawCategory : null;
+
+    const { settings, categories } = await client.fetch(PRODUCT_PAGE_INITIAL_QUERY);
+
     return (
         <>
             <div className="relative w-full h-[500px] md:h-[600px] mb-5 md:mb-[60px] lg:mb-[110px] flex items-end justify-center pb-15 bg-button">
@@ -35,27 +46,32 @@ export default async function ProductPage() {
                     <h1 className="text-2xl min-[768px]:text-[40px] lg:text-[64px] font-bold mb-2" itemProp="name">
                         {settings?.title || "Sản phẩm của chúng tôi"}
                     </h1>
+                    {settings?.description && (
+                        <p className="text-base md:text-lg lg:text-xl font-light opacity-90 mt-2 max-w-2xl mx-auto">
+                            {settings.description}
+                        </p>
+                    )}
                 </div>
 
             </div>
+
             <div className="mb-8 block">
                 <CategoryList />
             </div>
+
             <div className="mb-12 block">
                 <CollectionList />
             </div>
 
-            {/* <section className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-20">
-                {products && products.length > 0 ? (
-                    <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-6">
-                        {products.map((product: any) => (
-                            <ProductCard key={product._id} product={product} />
-                        ))}
-                    </div>
-                ) : (
-                    <div className="text-center text-gray-500 py-10">Chưa có sản phẩm nào.</div>
-                )}
-            </section> */}
+            <div className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-8">
+                <ProductFilter categories={categories} />
+            </div>
+
+            <section className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-20">
+                <Suspense key={categorySlug} fallback={<div className="h-96 flex items-center justify-center text-gray-500">Đang tải sản phẩm...</div>}>
+                    <ProductList categorySlug={categorySlug} />
+                </Suspense>
+            </section>
         </>
-    )
+    );
 }
