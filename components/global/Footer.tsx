@@ -77,27 +77,27 @@ export default function Footer() {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/story" className="text-secondary text-base hover:text-button transition-colors">
                                     Câu chuyện
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/about" className="text-secondary text-base hover:text-button transition-colors">
                                     Về chúng tôi
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/product" className="text-secondary text-base hover:text-button transition-colors">
                                     Bộ sưu tập
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/workshop" className="text-secondary text-base hover:text-button transition-colors">
                                     Workshop
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/contact" className="text-secondary text-base hover:text-button transition-colors">
                                     Liên hệ
                                 </Link>
                             </li>
