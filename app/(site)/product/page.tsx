@@ -21,7 +21,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     const categorySlug = (typeof rawCategory === 'string' && rawCategory !== '') ? rawCategory : null;
 
     const { settings, categories } = await client.fetch(PRODUCT_PAGE_INITIAL_QUERY);
-    const initialProducts = await client.fetch(PRODUCT_LIST_QUERY, { categorySlug, start: 0, end: 8 });
+    const initialProducts = await client.fetch(PRODUCT_LIST_QUERY, { categorySlug, collectionSlug: null, start: 0, end: 8 });
 
     return (
         <>

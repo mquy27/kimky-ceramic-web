@@ -54,7 +54,7 @@ export default function ProductFilter({ categories, activeCategorySlug }: Produc
                         onClick={() => setIsOpen(!isOpen)}
                         className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-sm md:text-base transition-colors ${isOpen || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
-                        <span>{currentCategorySlug ? currentCategoryName : "Loại gốm"}</span>
+                        <span>{currentCategorySlug ? currentCategoryName : "Danh mục"}</span>
                         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
                     </button>
 

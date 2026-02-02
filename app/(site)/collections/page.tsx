@@ -1,0 +1,59 @@
+
+import { client } from "@/sanity/lib/client";
+import { ALL_COLLECTIONS_QUERY } from "@/sanity/lib/queries";
+import Link from "next/link";
+import Image from "next/image";
+import Breadcrumb from "@/components/shared/Breadcrumb";
+import { ChevronRight } from "lucide-react";
+
+export const revalidate = 60;
+
+export default async function allCollectionsPage() {
+    const collections = await client.fetch(ALL_COLLECTIONS_QUERY);
+
+    return (
+        <div className="container mx-auto px-2.5 md:px-5 lg:px-30 py-8">
+            <Breadcrumb items={[
+                { label: "Bộ sưu tập", href: "/collections" }
+            ]} />
+
+            <h1 className="text-3xl md:text-4xl font-bold mb-8 text-gray-900 border-l-4 border-secondary pl-4">
+                Tất cả Bộ sưu tập
+            </h1>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {collections.map((col: any) => (
+                    <Link
+                        key={col._id}
+                        href={`/collection/${col.slug}`}
+                        className="group relative h-[300px] w-full block overflow-hidden rounded-2xl shadow-sm hover:shadow-md transition-shadow"
+                    >
+                        <Image
+                            src={col.imageUrl}
+                            alt={col.title}
+                            fill
+                            className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80" />
+
+                        <div className="absolute bottom-6 left-6 text-white">
+                            <div className="flex items-center gap-2 mb-2">
+                                <h3 className="text-2xl font-bold">{col.title}</h3>
+                                <ChevronRight className="w-6 h-6 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                            </div>
+                            {col.subtitle && (
+                                <p className="text-sm font-light opacity-90">{col.subtitle}</p>
+                            )}
+                        </div>
+                    </Link>
+                ))}
+            </div>
+
+            {collections.length === 0 && (
+                <div className="text-center text-gray-500 py-20">
+                    Chưa có bộ sưu tập nào.
+                </div>
+            )}
+        </div>
+    );
+}

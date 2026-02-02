@@ -3,6 +3,7 @@ import { PRODUCT_DETAILS_QUERY } from "@/sanity/lib/queries";
 import { PortableText } from "@portabletext/react";
 import { notFound } from "next/navigation";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import SimilarProduct from "@/components/product/SimilarProduct";
 import ProductGallery from "@/components/product/ProductGallery";
 import Link from "next/link";
 import { Phone } from "lucide-react";
@@ -85,6 +86,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     </div>
                 </div>
             </div>
+            <SimilarProduct categorySlug={product.categorySlug} currentSlug={product.slug} />
         </div>
     );
 }

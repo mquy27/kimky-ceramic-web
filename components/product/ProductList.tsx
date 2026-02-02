@@ -6,14 +6,15 @@ import { useState } from "react";
 interface ProductListProps {
     initialProducts: any[];
     categorySlug?: string | null;
+    collectionSlug?: string | null;
 }
 
-export default function ProductList({ initialProducts, categorySlug }: ProductListProps) {
+export default function ProductList({ initialProducts, categorySlug, collectionSlug }: ProductListProps) {
     const [products, setProducts] = useState(initialProducts);
     const [hasMore, setHasMore] = useState(true);
     const loadMore = async () => {
         const currentLength = products.length;
-        const newProducts = await fetchMoreProducts(currentLength, currentLength + 9, categorySlug);
+        const newProducts = await fetchMoreProducts(currentLength, currentLength + 9, categorySlug, collectionSlug);
 
         if (newProducts.length === 0) {
             setHasMore(false);
@@ -34,8 +35,8 @@ export default function ProductList({ initialProducts, categorySlug }: ProductLi
     return (
         <div className="flex flex-col items-center gap-15 md:gap-20 lg:gap-[110px] mb-15">
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 animate-in fade-in duration-500 w-full">
-                {products.map((product: any) => (
-                    <ScrollReveal key={product._id} className="h-full" delay={100}>
+                {products.map((product: any, index: number) => (
+                    <ScrollReveal key={`${product._id}-${index}`} className="h-full" delay={100}>
                         <ProductCard product={product} />
                     </ScrollReveal>
                 ))}

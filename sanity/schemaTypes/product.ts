@@ -104,7 +104,7 @@ export default defineType({
         prepare({ title, subtitle, isBestSeller, media }) {
             return {
                 title: title,
-                subtitle: `${isBestSeller ? 'Hot - ' : ''}${subtitle ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(subtitle) : ''}`,
+                subtitle: `${isBestSeller ? 'Hot' : ''}${subtitle ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(subtitle) : ''}`,
                 media: media
             }
         }

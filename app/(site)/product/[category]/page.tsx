@@ -14,7 +14,7 @@ export default async function CategoryPage({ params }: { params: Promise<{ categ
     // Fetch Category Title & Products song song
     const [categoryTitle, initialProducts] = await Promise.all([
         client.fetch(CATEGORY_TITLE_QUERY, { slug: category }),
-        client.fetch(PRODUCT_LIST_QUERY, { categorySlug: category, start: 0, end: 8 })
+        client.fetch(PRODUCT_LIST_QUERY, { categorySlug: category, collectionSlug: null, start: 0, end: 8 })
     ]);
 
     if (!categoryTitle) return notFound();

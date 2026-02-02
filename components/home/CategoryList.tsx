@@ -14,7 +14,7 @@ export default async function CategoryList({ activeSlug }: CategoryListProps) {
             <div className="container mx-auto px-2.5 md:px-5 lg:px-30">
                 <div className="flex items-center justify-start gap-4 md:gap-8 mb-2 md:mb-7 lg:mb-8">
                     <h2 className="text-sm md:text-2xl lg:text-3xl font-semibold text-secondary">Xem theo danh mục</h2>
-                    <Link href="/product" className="text-xs md:text-base lg:text-xl text-gray-400 md:hover:text-gray-800 transition-colors duration-200">Tất cả &gt;</Link>
+                    <Link href="/categories" className="text-xs md:text-base lg:text-xl text-gray-400 md:hover:text-gray-800 transition-colors duration-200">Tất cả &gt;</Link>
                 </div>
 
                 <div className="flex gap-5 overflow-x-auto pb-1 custom-scrollbar">

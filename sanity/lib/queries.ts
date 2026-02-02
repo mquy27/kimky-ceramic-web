@@ -44,7 +44,7 @@ export const BEST_SELLER_PRODUCTS_QUERY = groq`
 // 4. Lấy dữ liệu cho trang Product Page (gồm settings và list products có filter)
 // Query riêng cho ProductList component để hỗ trợ Suspense
 export const PRODUCT_LIST_QUERY = groq`
-    *[_type == "product" && ($categorySlug == null || category->slug.current == $categorySlug)] | order(_createdAt desc) [$start..$end] {
+    *[_type == "product" && ($categorySlug == null || category->slug.current == $categorySlug) && ($collectionSlug == null || collection->slug.current == $collectionSlug)] | order(_createdAt desc) [$start..$end] {
         _id,
         name,
         "slug": slug.current,
@@ -109,6 +109,53 @@ export const ALL_CATEGORIES_QUERY = groq`
 // 6. Lấy 3 bộ sưu tập mới nhất
 export const NEW_COLLECTIONS_QUERY = groq`
     *[_type == "collection"] | order(_createdAt desc)[0..2] {
+        _id,
+        title,
+        subtitle,
+        "slug": slug.current,
+        "imageUrl": image.asset->url
+    }
+`
+
+// 7. Lấy sản phẩm tương tự (cùng category, trừ sản phẩm hiện tại)
+export const RELATED_PRODUCTS_QUERY = groq`
+    *[_type == "product" && category->slug.current == $categorySlug && slug.current != $currentSlug] | order(_createdAt desc)[0..4] {
+        _id,
+        name,
+        "slug": slug.current,
+        "category": category->title,
+        "categorySlug": category->slug.current,
+        "imageUrl": images[0].asset->url,
+        isBestSeller,
+        specs,
+        price
+    }
+`
+
+// 8. Lấy dữ liệu trang chi tiết bộ sưu tập (Info + Products)
+export const COLLECTION_PAGE_QUERY = groq`{
+    "collection": *[_type == "collection" && slug.current == $slug][0] {
+        title,
+        subtitle,
+        description,
+        "imageUrl": image.asset->url
+    },
+    "products": *[_type == "product" && collection->slug.current == $slug] | order(_createdAt desc) {
+        _id,
+        name,
+        "slug": slug.current,
+        "category": category->title,
+        "categorySlug": category->slug.current,
+        "imageUrl": images[0].asset->url,
+        isBestSeller,
+        specs,
+        price
+    }
+}`
+
+// 9. Lấy danh sách tất cả bộ sưu tập
+export const ALL_COLLECTIONS_QUERY = groq`
+    *[_type == "collection"] | order(_createdAt desc) {
         _id,
         title,
         subtitle,
