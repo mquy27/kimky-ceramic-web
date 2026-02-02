@@ -10,11 +10,11 @@ export default function Navbar() {
     const [open, setOpen] = useState(false);
 
     const menuItems = [
-        { label: "Câu chuyện", href: "/" },
-        { label: "Về chúng tôi", href: "/" },
+        { label: "Câu chuyện", href: "/story" },
+        { label: "Về chúng tôi", href: "/about" },
         { label: "Bộ sưu tập", href: "/product" },
-        { label: "Workshop", href: "/" },
-        { label: "Liên hệ", href: "/" },
+        { label: "Workshop", href: "/workshop" },
+        { label: "Liên hệ", href: "/contact" },
     ];
 
     return (
