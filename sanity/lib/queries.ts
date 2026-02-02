@@ -44,7 +44,7 @@ export const BEST_SELLER_PRODUCTS_QUERY = groq`
 // 4. Lấy dữ liệu cho trang Product Page (gồm settings và list products có filter)
 // Query riêng cho ProductList component để hỗ trợ Suspense
 export const PRODUCT_LIST_QUERY = groq`
-    *[_type == "product" && ($categorySlug == null || category->slug.current == $categorySlug) && ($collectionSlug == null || collection->slug.current == $collectionSlug)] | order(_createdAt desc) [$start..$end] {
+    *[_type == "product" && ($categorySlug == null || category->slug.current == $categorySlug) && ($collectionSlug == null || collection->slug.current == $collectionSlug) && ($searchSlug == null || name match $searchSlug + "*")] | order(_createdAt desc) [$start..$end] {
         _id,
         name,
         "slug": slug.current,
@@ -60,6 +60,10 @@ export const PRODUCT_LIST_QUERY = groq`
 // 4. Lấy dữ liệu cho trang Product Page (chỉ lấy settings và categories để render khung sườn)
 export const PRODUCT_PAGE_INITIAL_QUERY = groq`{
     "categories": *[_type == "category"] | order(title asc) {
+        title,
+        "slug": slug.current
+    },
+    "collections": *[_type == "collection"] | order(title asc) {
         title,
         "slug": slug.current
     },
@@ -84,6 +88,11 @@ export const PRODUCT_PAGE_DATA_QUERY = groq`{
     },
 
     "categories": *[_type == "category"] | order(title asc) {
+        title,
+        "slug": slug.current
+    },
+
+    "collections": *[_type == "collection"] | order(title asc) {
         title,
         "slug": slug.current
     },

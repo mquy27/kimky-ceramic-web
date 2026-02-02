@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter, useSearchParams } from "next/navigation"
-import { ChevronDown, Filter, X } from "lucide-react"
+import { ChevronDown, Search } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
 
 interface ProductFilterProps {
@@ -9,59 +9,90 @@ interface ProductFilterProps {
         title: string;
         slug: string;
     }[];
+    collections: {
+        title: string;
+        slug: string;
+    }[];
     activeCategorySlug?: string | null;
+    activeCollectionSlug?: string | null;
 }
 
-export default function ProductFilter({ categories, activeCategorySlug }: ProductFilterProps) {
+export default function ProductFilter({ categories, collections, activeCategorySlug, activeCollectionSlug }: ProductFilterProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const [isOpen, setIsOpen] = useState(false);
-    const dropdownRef = useRef<HTMLDivElement>(null);
+
+    const [openDropdown, setOpenDropdown] = useState<'category' | 'collection' | null>(null);
+
+    const categoryRef = useRef<HTMLDivElement>(null);
+    const collectionRef = useRef<HTMLDivElement>(null);
 
     const currentCategorySlug = activeCategorySlug || searchParams.get("category");
     const currentCategoryName = categories.find(c => c.slug === currentCategorySlug)?.title || "Tất cả sản phẩm";
 
+    const currentCollectionSlug = activeCollectionSlug || searchParams.get("collection");
+    const currentCollectionName = collections?.find(c => c.slug === currentCollectionSlug)?.title || "Tất cả bộ sưu tập";
+
+    //search state
+    const [searchTerm, setSearchTerm] = useState(searchParams.get("search") || "");
+
+    useEffect(() => {
+        const timeoutId = setTimeout(() => {
+            if (searchTerm !== searchParams.get("search")) {
+                updateParams("search", searchTerm || null);
+            }
+        }, 500);
+        return () => clearTimeout(timeoutId);
+    }, [searchTerm]);
+
     useEffect(() => {
         function handleClickOutside(event: MouseEvent) {
-            if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
-                setIsOpen(false);
+            const target = event.target as Node;
+            if (openDropdown === 'category' && categoryRef.current && !categoryRef.current.contains(target)) {
+                setOpenDropdown(null);
+            }
+            if (openDropdown === 'collection' && collectionRef.current && !collectionRef.current.contains(target)) {
+                setOpenDropdown(null);
             }
         }
         document.addEventListener("mousedown", handleClickOutside);
         return () => {
             document.removeEventListener("mousedown", handleClickOutside);
         };
-    }, []);
+    }, [openDropdown]);
 
-    const handleSelectCategory = (slug: string) => {
-        if (slug) {
-            router.push(`/product?category=${slug}`, { scroll: false });
+    const updateParams = (key: 'category' | 'collection' | 'search', value: string | null) => {
+        const params = new URLSearchParams(searchParams.toString());
+
+        if (value) {
+            params.set(key, value);
         } else {
-            router.push("/product", { scroll: false });
+            params.delete(key);
         }
-        setIsOpen(false);
+        router.push(`/product?${params.toString()}`, { scroll: false });
+        setOpenDropdown(null);
     };
 
     return (
         <div className="flex items-center justify-between py-4 mb-6 border-b border-gray-100">
-            <div className="flex items-center gap-3 md:gap-6">
+            <div className="flex flex-wrap items-center gap-3 md:gap-6">
+
                 <h1 className="text-lg md:text-xl font-bold underline underline-offset-4 decoration-2">
-                    {currentCategorySlug ? currentCategoryName : "Tất cả sản phẩm"}
+                    Sản phẩm
                 </h1>
 
-                <div className="relative" ref={dropdownRef}>
+                <div className="relative" ref={categoryRef}>
                     <button
-                        onClick={() => setIsOpen(!isOpen)}
-                        className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-sm md:text-base transition-colors ${isOpen || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
+                        onClick={() => setOpenDropdown(openDropdown === 'category' ? null : 'category')}
+                        className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-sm md:text-base transition-colors ${openDropdown === 'category' || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
                         <span>{currentCategorySlug ? currentCategoryName : "Danh mục"}</span>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${isOpen ? 'rotate-180' : ''}`} />
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'category' ? 'rotate-180' : ''}`} />
                     </button>
 
-                    {isOpen && (
-                        <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200">
+                    {openDropdown === 'category' && (
+                        <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 z-10">
                             <button
-                                onClick={() => handleSelectCategory("")}
+                                onClick={() => updateParams('category', null)}
                                 className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between ${!currentCategorySlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                             >
                                 Tất cả
@@ -70,7 +101,7 @@ export default function ProductFilter({ categories, activeCategorySlug }: Produc
                             {categories.map((cat) => (
                                 <button
                                     key={cat.slug}
-                                    onClick={() => handleSelectCategory(cat.slug)}
+                                    onClick={() => updateParams('category', cat.slug)}
                                     className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCategorySlug === cat.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                                 >
                                     {cat.title}
@@ -81,10 +112,47 @@ export default function ProductFilter({ categories, activeCategorySlug }: Produc
                     )}
                 </div>
 
-                <button className="flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border border-gray-300 rounded-full text-sm md:text-base hover:border-gray-400 transition-colors">
-                    <span>Bộ sưu tập</span>
-                    <ChevronDown className="w-4 h-4" />
-                </button>
+                <div className="relative" ref={collectionRef}>
+                    <button
+                        onClick={() => setOpenDropdown(openDropdown === 'collection' ? null : 'collection')}
+                        className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-sm md:text-base transition-colors ${openDropdown === 'collection' || currentCollectionSlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
+                    >
+                        <span>{currentCollectionSlug ? currentCollectionName : "Bộ sưu tập"}</span>
+                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'collection' ? 'rotate-180' : ''}`} />
+                    </button>
+                    {openDropdown === 'collection' && (
+                        <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 z-10">
+                            <button
+                                onClick={() => updateParams('collection', null)}
+                                className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between ${!currentCollectionSlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                            >
+                                Tất cả
+                                {!currentCollectionSlug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
+                            </button>
+                            {(collections || []).map((col) => (
+                                <button
+                                    key={col.slug}
+                                    onClick={() => updateParams('collection', col.slug)}
+                                    className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCollectionSlug === col.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                >
+                                    {col.title}
+                                    {currentCollectionSlug === col.slug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                </div>
+
+                <div className="flex items-center justify-center gap-1 md:gap-2 px-3 py-1.5 md:px-4 md:py-2 border border-gray-300 rounded-full">
+                    <Search className="w-4 h-4" />
+                    <input
+                        type="search"
+                        placeholder="Tìm kiếm sản phẩm..."
+                        className="text-sm md:text-base outline-none bg-transparent"
+                        value={searchTerm || ""}
+                        onChange={(e) => setSearchTerm(e.target.value)}
+                    />
+                </div>
             </div>
         </div>
     );

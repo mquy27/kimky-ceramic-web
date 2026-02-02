@@ -7,19 +7,28 @@ interface ProductListProps {
     initialProducts: any[];
     categorySlug?: string | null;
     collectionSlug?: string | null;
+    searchSlug?: string | null;
 }
 
-export default function ProductList({ initialProducts, categorySlug, collectionSlug }: ProductListProps) {
+export default function ProductList({ initialProducts, categorySlug, collectionSlug, searchSlug }: ProductListProps) {
     const [products, setProducts] = useState(initialProducts);
     const [hasMore, setHasMore] = useState(true);
-    const loadMore = async () => {
-        const currentLength = products.length;
-        const newProducts = await fetchMoreProducts(currentLength, currentLength + 9, categorySlug, collectionSlug);
+    const [isLoading, setIsLoading] = useState(false);
 
-        if (newProducts.length === 0) {
-            setHasMore(false);
-        } else {
-            setProducts([...products, ...newProducts]);
+    const loadMore = async () => {
+        if (isLoading) return;
+        setIsLoading(true);
+        try {
+            const currentLength = products.length;
+            const newProducts = await fetchMoreProducts(currentLength, currentLength + 9, categorySlug, collectionSlug, searchSlug);
+
+            if (newProducts.length === 0) {
+                setHasMore(false);
+            } else {
+                setProducts([...products, ...newProducts]);
+            }
+        } finally {
+            setIsLoading(false);
         }
     }
     if (!products || products.length === 0) {
@@ -45,9 +54,20 @@ export default function ProductList({ initialProducts, categorySlug, collectionS
             {hasMore ? (
                 <button
                     onClick={loadMore}
-                    className="cursor-pointer text-secondary hover:text-black font-medium underline underline-offset-4 transition-colors duration-300 text-xl md:text-3xl"
+                    disabled={isLoading}
+                    className="cursor-pointer text-secondary hover:text-black font-medium underline underline-offset-4 transition-colors duration-300 text-xl md:text-3xl flex items-center gap-2"
                 >
-                    Xem thêm
+                    {isLoading ? (
+                        <>
+                            <svg className="animate-spin h-6 w-6 text-secondary" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            Đang tải...
+                        </>
+                    ) : (
+                        "Xem thêm"
+                    )}
                 </button>
             ) : (
                 <p className="text-gray-400 text-lg md:text-2xl">Đã hiển thị hết sản phẩm</p>

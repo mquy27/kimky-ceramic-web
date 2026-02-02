@@ -9,10 +9,50 @@ import ProductFilter from "@/components/product/ProductFilter";
 import ProductList from "@/components/product/ProductList";
 import { Suspense } from "react";
 
+import { Metadata } from "next";
+
 export const revalidate = 60;
 
 interface ProductPageProps {
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
+}
+
+export async function generateMetadata({ searchParams }: ProductPageProps): Promise<Metadata> {
+    const resolvedSearchParams = await searchParams;
+    const categorySlug = typeof resolvedSearchParams.category === 'string' ? resolvedSearchParams.category : null;
+    const collectionSlug = typeof resolvedSearchParams.collection === 'string' ? resolvedSearchParams.collection : null;
+    const searchSlug = typeof resolvedSearchParams.search === 'string' ? resolvedSearchParams.search : null;
+
+    const query = groq`{
+        "category": *[_type == "category" && slug.current == $categorySlug][0].title,
+        "collection": *[_type == "collection" && slug.current == $collectionSlug][0].title,
+        "settings": *[_type == "productPage"][0] { title, description, "image": bannerImage.asset->url }
+    }`;
+
+    const data = await client.fetch(query, { categorySlug, collectionSlug });
+
+    let title = data.settings?.title || "Sản phẩm";
+    const description = data.settings?.description || "Danh sách sản phẩm gốm sứ thủ công Kim Kỳ Ceramics.";
+
+    if (searchSlug) {
+        title = `Tìm kiếm: "${searchSlug}"`;
+    } else if (data.category && data.collection) {
+        title = `${data.category} - BST ${data.collection}`;
+    } else if (data.category) {
+        title = data.category;
+    } else if (data.collection) {
+        title = `BST ${data.collection}`;
+    }
+
+    return {
+        title: `${title} | Kim Kỳ Ceramics`,
+        description,
+        openGraph: {
+            title: `${title} | Kim Kỳ Ceramics`,
+            description,
+            images: data.settings?.image ? [data.settings.image] : [],
+        }
+    }
 }
 
 export default async function ProductPage({ searchParams }: ProductPageProps) {
@@ -20,8 +60,14 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     const rawCategory = resolvedSearchParams.category;
     const categorySlug = (typeof rawCategory === 'string' && rawCategory !== '') ? rawCategory : null;
 
-    const { settings, categories } = await client.fetch(PRODUCT_PAGE_INITIAL_QUERY);
-    const initialProducts = await client.fetch(PRODUCT_LIST_QUERY, { categorySlug, collectionSlug: null, start: 0, end: 8 });
+    const rawCollection = resolvedSearchParams.collection;
+    const collectionSlug = (typeof rawCollection === 'string' && rawCollection !== '') ? rawCollection : null;
+
+    const rawSearch = resolvedSearchParams.search;
+    const searchSlug = (typeof rawSearch === 'string' && rawSearch !== '') ? rawSearch : null;
+
+    const { settings, categories, collections } = await client.fetch(PRODUCT_PAGE_INITIAL_QUERY);
+    const initialProducts = await client.fetch(PRODUCT_LIST_QUERY, { categorySlug, collectionSlug, searchSlug, start: 0, end: 8 });
 
     return (
         <>
@@ -65,12 +111,12 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
             </div>
 
             <div className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-8">
-                <ProductFilter categories={categories} />
+                <ProductFilter categories={categories} collections={collections} />
             </div>
 
             <section className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-20">
-                <Suspense key={categorySlug} fallback={<div className="h-96 flex items-center justify-center text-gray-500">Đang tải sản phẩm...</div>}>
-                    <ProductList initialProducts={initialProducts} categorySlug={categorySlug} />
+                <Suspense key={`${categorySlug}-${collectionSlug}-${searchSlug}`} fallback={<div className="h-96 flex items-center justify-center text-gray-500">Đang tải sản phẩm...</div>}>
+                    <ProductList initialProducts={initialProducts} categorySlug={categorySlug} collectionSlug={collectionSlug} searchSlug={searchSlug} />
                 </Suspense>
             </section>
 
