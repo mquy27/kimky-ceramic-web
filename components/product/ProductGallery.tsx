@@ -1,7 +1,7 @@
 "use client"
 
 import Image from "next/image";
-import { useState } from "react";
+import { useState, useRef, useEffect } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 interface ProductGalleryProps {
@@ -11,26 +11,54 @@ interface ProductGalleryProps {
 
 export default function ProductGallery({ images, productName }: ProductGalleryProps) {
     const [selectedIndex, setSelectedIndex] = useState(0);
+    const galleryRef = useRef<HTMLDivElement>(null);
+    const handleScroll = () => {
+        if (galleryRef.current) {
+            const { scrollLeft, clientWidth } = galleryRef.current;
+            const index = Math.round(scrollLeft / clientWidth);
+            if (index !== selectedIndex) {
+                setSelectedIndex(index);
+            }
+        }
+    }
 
+    const scrollToImage = (index: number) => {
+        setSelectedIndex(index);
+        if (galleryRef.current) {
+            const { clientWidth } = galleryRef.current;
+            galleryRef.current.scrollTo({
+                left: index * clientWidth,
+                behavior: 'smooth'
+            })
+        }
+    }
     return (
         <div className="md:col-span-7 h-fit">
 
             <div className="block md:hidden">
-                <div className="relative aspect-square w-full rounded-2xl overflow-hidden bg-gray-100 shadow-sm mb-4">
-                    <Image
-                        src={images[selectedIndex]}
-                        alt={`${productName} - Main`}
-                        fill
-                        className="object-cover transition-all duration-500"
-                        priority
-                    />
+                <div
+                    ref={galleryRef}
+                    onScroll={handleScroll}
+                    className="flex w-full overflow-x-auto snap-x snap-mandatory scrollbar-hide mb-4 rounded-2xl"
+                >
+                    {images.map((image, index) => (
+                        <div key={index} className="flex-shrink-0 w-full h-auto aspect-square relative snap-center bg-gray-100">
+                            <Image
+                                src={image}
+                                alt={`${productName} - Main ${index + 1}`}
+                                fill
+                                className="object-cover"
+                                priority={index === 0}
+                            />
+                        </div>
+                    ))}
                 </div>
 
                 <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide snap-x">
                     {images.map((img, idx) => (
                         <button
                             key={idx}
-                            onClick={() => setSelectedIndex(idx)}
+                            onClick={() => scrollToImage(idx)}
                             className={`relative flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 snap-start transition-all ${selectedIndex === idx ? 'border-secondary-button opacity-100' : 'border-transparent opacity-70'
                                 }`}
                         >

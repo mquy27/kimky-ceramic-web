@@ -53,6 +53,10 @@ Chúng ta đã nâng cấp trang sản phẩm từ việc chỉ hiển thị dan
     *   Nếu người dùng CÓ lọc -> Vế đầu `false` -> Chạy vế sau (so sánh field).
     *   Giúp ta chỉ cần viết 1 câu query duy nhất cho mọi trường hợp (lọc 1 cái, 2 cái hay 3 cái đều chạy tốt).
 
+### F. URLSearchParams (Biến `params`)
+*   **Concept:** Một API chuẩn của trình duyệt để xử lý Query String.
+*   **Tại sao dùng?** Thay vì nối chuỗi thủ công (`url + "&a=b"`) rất dễ lỗi cú pháp, ta dùng `params.set('key', 'value')` hoặc `params.delete('key')`. Nó giúp thao tác URL an toàn và chính xác tuyệt đối.
+*   **Lưu ý:** Khác với `params` trong [page.tsx](cci:7://file:///d:/Workspace/kimky-ceramic-web/app/%28site%29/product/page.tsx:0:0-0:0) (Route Params - tham số đường dẫn), `params` ở Filter là Query Params (tham số truy vấn).
 ---
 
 ## 3. Tóm lại
