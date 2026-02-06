@@ -10,7 +10,7 @@ export default function Navbar() {
     const [open, setOpen] = useState(false);
 
     const menuItems = [
-        { label: "Câu chuyện", href: "/story" },
+        { label: "Câu chuyện", href: "/blog" },
         { label: "Về chúng tôi", href: "/about" },
         { label: "Bộ sưu tập", href: "/product" },
         { label: "Workshop", href: "/workshop" },

@@ -77,7 +77,7 @@ export default function Footer() {
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/story" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/blog" className="text-secondary text-base hover:text-button transition-colors">
                                     Câu chuyện
                                 </Link>
                             </li>
