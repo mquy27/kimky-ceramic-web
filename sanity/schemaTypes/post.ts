@@ -11,6 +11,11 @@ export default defineType({
             type: 'string',
         }),
         defineField({
+            name: 'description',
+            title: 'Mô tả ngắn',
+            type: 'string',
+        }),
+        defineField({
             name: 'slug',
             title: 'Slug',
             type: 'slug',

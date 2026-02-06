@@ -1,0 +1,41 @@
+import TextBlock from "./sections/TextBlock";
+import HeroImage from "./sections/HeroImage";
+import TwoColumn from "./sections/TwoColumn";
+import MosaicGallery from "./sections/MosaicGallery";
+import Quote from "./sections/Quote";
+
+interface RenderBodyProps {
+    content: any[];
+}
+
+export default function RenderBody({ content }: RenderBodyProps) {
+    if (!content || !Array.isArray(content)) {
+        return null;
+    }
+
+    return (
+        <article className="flex flex-col">
+            {content.map((block: any, index: number) => {
+                // Use block._key as unique key if available, otherwise index
+                const key = block._key || `block-${index}`;
+
+                switch (block._type) {
+                    case 'textBlock':
+                        return <TextBlock key={key} content={block.content} />;
+                    case 'heroImage':
+                        return <HeroImage key={key} image={block.image} caption={block.caption} layout={block.layout} />;
+                    case 'twoColumn':
+                        return <TwoColumn key={key} title={block.title} content={block.content} image={block.image} reverse={block.reverse} />;
+                    case 'mosaicGallery':
+                        return <MosaicGallery key={key} images={block.images} layoutType={block.layoutType} />;
+                    case 'quote':
+                        return <Quote key={key} text={block.text} author={block.author} />;
+                    default:
+                        // Useful for debugging if a new block type is added but not handled
+                        console.warn('Unknown block type:', block._type);
+                        return null;
+                }
+            })}
+        </article>
+    );
+}

@@ -172,3 +172,52 @@ export const ALL_COLLECTIONS_QUERY = groq`
         "imageUrl": image.asset->url
     }
 `
+
+// 10. Lấy danh sách tất cả bài viết
+export const ALL_POSTS_QUERY = groq`
+    *[_type == "post"] | order(_createdAt desc) {
+        _id,
+        title,
+        description,
+        "slug": slug.current,
+        "mainImage": mainImage.asset->url,
+        _createdAt
+    }
+`
+
+// 11. Lấy chi tiết bài viết
+export const POST_DETAILS_QUERY = groq`
+    *[_type == "post" && slug.current == $slug][0] {
+        _id,
+        title,
+        description,
+        "slug": slug.current,
+        "mainImage": mainImage.asset->url,
+        _createdAt,
+        content[]{
+            ...,
+            _type == 'textBlock' => {
+                content
+            },
+            _type == 'heroImage' => {
+                "image": image.asset->url,
+                caption,
+                layout
+            },
+            _type == 'twoColumn' => {
+                title,
+                content,
+                "image": image.asset->url,
+                reverse
+            },
+            _type == 'mosaicGallery' => {
+                "images": images[].asset->url,
+                layoutType
+            },
+            _type == 'quote' => {
+                text,
+                author
+            }
+        }
+    }
+`

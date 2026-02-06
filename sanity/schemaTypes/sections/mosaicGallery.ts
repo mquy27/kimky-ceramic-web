@@ -20,7 +20,8 @@ export default defineType({
             options: {
                 list: [
                     { title: 'Ảnh to bên Trái', value: 'left-big' },
-                    { title: 'Ảnh to bên Phải', value: 'right-big' }
+                    { title: 'Ảnh to bên Phải', value: 'right-big' },
+                    { title: 'Bố cục tự do (Scattered)', value: 'scattered' }
                 ]
             },
             initialValue: 'left-big'
