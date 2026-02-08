@@ -175,13 +175,14 @@ export const ALL_COLLECTIONS_QUERY = groq`
 
 // 10. Lấy danh sách tất cả bài viết
 export const ALL_POSTS_QUERY = groq`
-    *[_type == "post"] | order(_createdAt desc) {
+    *[_type == "post"] | order(isFeatured desc, _createdAt desc) {
         _id,
         title,
         description,
         "slug": slug.current,
         "mainImage": mainImage.asset->url,
-        _createdAt
+        _createdAt,
+        isFeatured
     }
 `
 

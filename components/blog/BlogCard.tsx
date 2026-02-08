@@ -11,7 +11,12 @@ export default function BlogCard({ post, aspectRatio = "aspect-video", className
     return (
         <Link href={`/blog/${post.slug}`} className={`group flex flex-col gap-4 h-full ${className}`}>
             {/* Image Wrapper */}
-            <div className={`relative w-full md:h-[660px] h-[390px] overflow-hidden rounded-xl bg-gray-100 ${aspectRatio}`}>
+            <div className={`relative w-full lg:h-[550px] h-[390px] overflow-hidden rounded-xl bg-gray-100 ${aspectRatio}`}>
+                {post.isFeatured && (
+                    <div className="absolute top-4 left-4 z-10 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full shadow-sm">
+                        <span className="text-xs font-semibold text-gray-900 tracking-wide uppercase">Nổi bật</span>
+                    </div>
+                )}
                 {post.mainImage ? (
                     <Image
                         src={post.mainImage}

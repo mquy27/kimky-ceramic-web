@@ -15,8 +15,8 @@ export default async function BlogPage() {
     const { data: posts } = await sanityFetch({ query: ALL_POSTS_QUERY });
 
     return (
-        <section className="w-full px-4 lg:px-6 py-16">
-            <div className="flex flex-col items-start lg:mt-30 mb-8">
+        <section className="w-full px-4 lg:px-6 2xl:px-30 py-16">
+            <div className="flex flex-col items-start lg:mt-20 mb-8">
                 <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 mb-2">Stories and Journeys.</h1>
                 <p className="text-xl text-secondary">Latest stories about the process of creating beautiful ceramic products</p>
             </div>
