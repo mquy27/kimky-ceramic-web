@@ -28,8 +28,9 @@ export default function Footer() {
                             <div className="flex flex-col gap-1">
                                 <p className="text-base text-secondary">
                                     Số điện thoại:
-                                    <a href="tel:0909090909" className="text-base text-button hover:underline" itemProp="telephone">090x xxx xxx</a> -
-                                    <a href="tel:0909090909" className="text-base text-button hover:underline" itemProp="telephone">090x xxx xxx</a>
+                                    <a href="tel:0901579990" className="text-base text-button hover:underline" itemProp="telephone"> 0901 579 990</a> -
+                                    <a href="tel:0936908590" className="text-base text-button hover:underline" itemProp="telephone"> 0936 908 590</a> -
+                                    <a href="tel:0789377666" className="text-base text-button hover:underline" itemProp="telephone"> 0789 377 666</a>
                                 </p>
                                 <p className="text-base text-secondary">
                                     Email: <a href="mailto:kimkyceramic@gmail.com" className="text-base text-button hover:underline" itemProp="email">kimkyceramic@gmail.com</a>
@@ -37,8 +38,8 @@ export default function Footer() {
                                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
                                     <p className="text-base text-secondary">
                                         Địa chỉ văn phòng:
-                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
-                                            123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh
+                                        <a href="https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
+                                            Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh
                                         </a>
                                     </p>
                                 </div>
@@ -53,8 +54,8 @@ export default function Footer() {
                                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
                                     <p className="text-base text-secondary">
                                         Địa chỉ workshop:
-                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
-                                            123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh
+                                        <a href="https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
+                                            Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh
                                         </a>
                                     </p>
                                 </div>
@@ -142,12 +143,12 @@ export default function Footer() {
                         </button>
                         <ul className={`space-y-4 ${isWhyChooseOpen ? 'block' : 'hidden'} min-[769px]:block`}>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/blog" className="text-secondary text-base hover:text-button transition-colors">
                                     Câu chuyện
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/about" className="text-secondary text-base hover:text-button transition-colors">
                                     Về chúng tôi
                                 </Link>
                             </li>
@@ -162,16 +163,16 @@ export default function Footer() {
                     <div className="flex flex-col min-[769px]:flex-row gap-4 items-center">
                         <p className="text-base text-secondary font-semibold min-[769px]:border-r border-secondary min-[769px]:pr-4">Theo dõi chúng tôi</p>
                         <div className="flex gap-4 items-center">
-                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Facebook">
+                            <Link href="https://www.facebook.com/workshopgomkimky" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Facebook">
                                 <Facebook className="w-5 h-5" />
                             </Link>
-                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Instagram">
+                            <Link href="https://www.instagram.com/workshopgomkimky" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Instagram">
                                 <Instagram className="w-5 h-5" />
                             </Link>
                             <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Tiktok">
                                 <TiktokIcon className="w-5 h-5" />
                             </Link>
-                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Zalo">
+                            <Link href="https://zalo.me/0789377666" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Zalo">
                                 <ZaloIcon className="w-8 h-8" />
                             </Link>
                             <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Whatsapp">
