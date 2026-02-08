@@ -51,7 +51,7 @@ export default function Navbar() {
             </nav>
 
             <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto'>
-                <a href='tel:0909090909' className='flex items-center justify-center gap-1 bg-button text-white px-4 py-2 rounded-full min-[769px]:cursor-pointer min-[769px]:hover:scale-105 transition-all' aria-label="Call us">
+                <a href='tel:0789377666' className='flex items-center justify-center gap-1 bg-button text-white px-4 py-2 rounded-full min-[769px]:cursor-pointer min-[769px]:hover:scale-105 transition-all' aria-label="Call us">
                     <Phone className="w-4 h-4" aria-hidden="true" />
                     Liên hệ tôi
                 </a>
