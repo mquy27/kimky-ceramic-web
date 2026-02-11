@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #F8F5F2;
-  --color-secondary: #2D2D2D;
-  --color-button: #103474;
-  --color-secondary-button: #E0AA3E;
-  
-  --font-nunito: var(--font-nunito);
-  --font-nunito-sans: var(--font-nunito-sans);
+    --color-primary: #F8F5F2;
+    --color-secondary: #2D2D2D;
+    --color-button: #103474;
+    --color-secondary-button: #E0AA3E;
 
-  --font-lora: var(--font-lora);
-  
-  --font-sans: var(--font-nunito);
+    --font-nunito: var(--font-nunito);
+    --font-nunito-sans: var(--font-nunito-sans);
+    --font-noto-sans: var(--font-noto-sans);
+
+    --font-lora: var(--font-lora);
+
+    --font-sans: var(--font-noto-sans);
 }
 
-@layer base{
+@layer base {
     body {
         @apply bg-primary text-secondary;
         -webkit-font-smoothing: antialiased;
@@ -23,13 +24,16 @@
         ::-webkit-scrollbar {
             width: 8px;
         }
+
         ::-webkit-scrollbar-track {
-            @apply bg-primary rounded-full hover:bg-primary transition-colors; 
+            @apply bg-primary rounded-full hover:bg-primary transition-colors;
         }
+
         ::-webkit-scrollbar-thumb {
             @apply bg-primary rounded-full hover:bg-primary transition-colors;
         }
     }
+
     ::selection {
         @apply bg-button text-white;
     }
@@ -41,7 +45,7 @@
         flex-direction: column;
         align-items: center;
     }
-    
+
     .menu-link::after {
         content: attr(data-text);
         content: attr(data-text) / "";
@@ -51,7 +55,7 @@
         user-select: none;
         pointer-events: none;
         font-weight: bold;
-        
+
         @media (min-width: 768px) {
             content: attr(data-text);
         }

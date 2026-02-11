@@ -3,18 +3,27 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import kimkyLogo from '@/public/kimky-logo.png';
-import { Menu, X, Phone, ArrowRight } from "lucide-react";
+import { Menu, X, Phone, ArrowRight, Mail, MessageCircle, ChevronDown, ChevronUp, ArrowDown, Facebook } from "lucide-react";
 import { useState } from 'react';
 
 export default function Navbar() {
     const [open, setOpen] = useState(false);
-
+    const [expandedItem, setExpandedItem] = useState<string | null>(null);
     const menuItems = [
         { label: "Câu chuyện", href: "/blog" },
-        { label: "Về chúng tôi", href: "/about" },
+        { label: "Đặt riêng", href: "/custom" },
         { label: "Bộ sưu tập", href: "/product" },
         { label: "Workshop", href: "/workshop" },
-        { label: "Liên hệ", href: "/contact" },
+        {
+            label: "Liên hệ",
+            href: "/contact",
+            children: [
+                { label: "Facebook", href: "https://www.facebook.com/workshopgomkimky", icon: <Facebook className="w-5 h-5" /> },
+                { label: "Whatsapp", href: "tel:0789377666", icon: <Phone className="w-4 h-4" /> },
+                { label: "Zalo", href: "https://zalo.me/0789377666", icon: <MessageCircle className="w-4 h-4" /> },
+                { label: "Hotline", href: "tel:0789377666", icon: <MessageCircle className="w-4 h-4" /> }
+            ]
+        },
     ];
 
     return (
@@ -34,27 +43,42 @@ export default function Navbar() {
             </div>
 
             {/* Desktop Menu */}
-            <nav aria-label="Desktop Navigation" className='hidden min-[769px]:flex items-center text-secondary font-nunito text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto'>
-                <ul className="flex gap-8">
+            <nav aria-label="Desktop Navigation" className='hidden min-[769px]:flex items-center text-secondary font-noto-sans text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto'>
+                <ul className="flex gap-4">
                     {menuItems.map((link) => (
-                        <li key={link.label}>
+                        <li key={link.label} className="relative group">
                             <Link
                                 href={link.href}
                                 data-text={link.label}
-                                className="menu-link min-[769px]:hover:font-bold transition-all"
+                                className="menu-link min-[769px]:hover:font-bold px-4 py-2 border-none rounded-full bg-button text-white transition-all inline-block"
                             >
                                 {link.label}
                             </Link>
+
+                            {link.children && (
+                                <ul className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left overflow-hidden z-[60]">
+                                    {link.children.map((child, index) => (
+                                        <li key={child.label} className={index !== 0 ? "border-t border-gray-100" : ""}>
+                                            <Link
+                                                href={child.href}
+                                                className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors font-medium text-sm"
+                                            >
+                                                <span className="text-button">
+                                                    {child.icon}
+                                                </span>
+                                                {child.label}
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
+                            )}
                         </li>
                     ))}
                 </ul>
             </nav>
 
             <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto'>
-                <a href='tel:0789377666' className='flex items-center justify-center gap-1 bg-button text-white px-4 py-2 rounded-full min-[769px]:cursor-pointer min-[769px]:hover:scale-105 transition-all' aria-label="Call us">
-                    <Phone className="w-4 h-4" aria-hidden="true" />
-                    Liên hệ tôi
-                </a>
+                <p className='text-secondary font-noto-sans text-base'>Made in <span className='text-xl'>🇻🇳</span></p>
             </div>
 
             {/* Tablet Menu Overlay */}
@@ -87,15 +111,49 @@ export default function Navbar() {
                 <nav aria-label="Mobile Navigation" className="flex flex-col items-center mt-4 w-full">
                     <ul className="w-full">
                         {menuItems.map((link) => (
-                            <li key={link.label}>
-                                <Link
-                                    href={link.href}
-                                    className="text-2xl flex items-center justify-between text-secondary font-nunito font-bold transition-colors w-full px-4 py-2 border-b mb-6"
-                                    onClick={() => setOpen(false)}
-                                >
-                                    {link.label}
-                                    <ArrowRight className="w-6 h-6" aria-hidden="true" />
-                                </Link>
+                            <li key={link.label} className="w-full">
+                                {link.children ? (
+                                    <div className="w-full flex flex-col border-b mb-6">
+                                        <button
+                                            className="text-2xl flex items-center justify-between text-secondary font-noto-sans font-bold w-full px-4 py-2"
+                                            onClick={() => setExpandedItem(expandedItem === link.label ? null : link.label)}
+                                        >
+                                            {link.label}
+                                            {expandedItem === link.label ? (
+                                                <ArrowDown className="w-6 h-6" aria-hidden="true" />
+                                            ) : (
+                                                <ArrowRight className="w-6 h-6" aria-hidden="true" />
+                                            )}
+                                        </button>
+                                        <div className={`
+                                            flex flex-col overflow-hidden transition-all duration-300 ease-in-out
+                                            ${expandedItem === link.label ? 'max-h-48 opacity-100 mb-4' : 'max-h-0 opacity-0'}
+                                        `}>
+                                            {link.children.map((child) => (
+                                                <Link
+                                                    key={child.label}
+                                                    href={child.href}
+                                                    className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-black/5 transition-colors font-medium text-xl"
+                                                    onClick={() => setOpen(false)}
+                                                >
+                                                    <span className="text-button">
+                                                        {child.icon}
+                                                    </span>
+                                                    {child.label}
+                                                </Link>
+                                            ))}
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <Link
+                                        href={link.href}
+                                        className="text-2xl flex items-center justify-between text-secondary font-noto-sans font-bold transition-colors w-full px-4 py-2 border-b mb-6"
+                                        onClick={() => setOpen(false)}
+                                    >
+                                        {link.label}
+                                        <ArrowRight className="w-6 h-6" aria-hidden="true" />
+                                    </Link>
+                                )}
                             </li>
                         ))}
                     </ul>
