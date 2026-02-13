@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nunito, Nunito_Sans, Lora } from "next/font/google";
+import { Nunito, Nunito_Sans, Lora, Noto_Sans } from "next/font/google";
 import "./globals.css";
 
 const lora = Lora({
@@ -15,6 +15,12 @@ const nunito = Nunito({
 const nunitoSans = Nunito_Sans({
   subsets: ["latin"],
   variable: "--font-nunito-sans",
+});
+
+const notoSans = Noto_Sans({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-noto-sans",
+  weight: ["100", "200", "300", "400", "500", "600", "700", "800", "900"],
 });
 
 export const metadata: Metadata = {
@@ -33,7 +39,7 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${nunito.variable} ${nunitoSans.variable} ${lora.variable} antialiased`}
+        className={`${notoSans.variable} ${nunito.variable} ${nunitoSans.variable} ${lora.variable} antialiased`}
       >
         {children}
       </body>
