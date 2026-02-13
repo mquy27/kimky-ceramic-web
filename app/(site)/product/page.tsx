@@ -70,7 +70,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     const initialProducts = await client.fetch(PRODUCT_LIST_QUERY, { categorySlug, collectionSlug, searchSlug, start: 0, end: 8 });
 
     return (
-        <>
+        <div className="font-noto-sans">
             <div className="relative w-full h-[500px] md:h-[600px] mb-5 md:mb-[60px] lg:mb-[110px] flex items-end justify-center pb-15 bg-button">
                 {settings?.bannerImage ? (
                     <>
@@ -81,7 +81,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                             className="object-cover opacity-70"
                             priority
                         />
-                        <div className="absolute inset-0 bg-black/30"></div>
+                        <div className="absolute inset-0 bg-linear-to-t from-black to-transparent"></div>
                     </>
                 ) : (
                     <div className="absolute inset-0 bg-linear-to-r from-button to-black opacity-70">
@@ -132,6 +132,6 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                     <div className="absolute inset-0 bg-black/30"></div>
                 </div>
             )}
-        </>
+        </div>
     );
 }
