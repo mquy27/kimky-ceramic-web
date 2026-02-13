@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import kimkyLogo from '@/public/kimky-logo.png';
-import { Menu, X, Phone, ArrowRight, Mail, MessageCircle, ChevronDown, ChevronUp, ArrowDown, Facebook } from "lucide-react";
+import { Menu, X, Phone, ArrowRight, Mail, MessageCircle, ChevronDown, ChevronUp, ArrowDown, Facebook, MessageSquare } from "lucide-react";
 import { useState } from 'react';
 
 export default function Navbar() {
@@ -19,9 +19,9 @@ export default function Navbar() {
             href: "/contact",
             children: [
                 { label: "Facebook", href: "https://www.facebook.com/workshopgomkimky", icon: <Facebook className="w-5 h-5" /> },
-                { label: "Whatsapp", href: "tel:0789377666", icon: <Phone className="w-4 h-4" /> },
+                { label: "Whatsapp", href: "tel:0789377666", icon: <MessageSquare className="w-4 h-4" /> },
                 { label: "Zalo", href: "https://zalo.me/0789377666", icon: <MessageCircle className="w-4 h-4" /> },
-                { label: "Hotline", href: "tel:0789377666", icon: <MessageCircle className="w-4 h-4" /> }
+                { label: "Hotline", href: "tel:0789377666", icon: <Phone className="w-4 h-4" /> }
             ]
         },
     ];
@@ -29,8 +29,12 @@ export default function Navbar() {
     return (
         <nav className="flex items-center justify-between flex-wrap bg-primary h-20 px-4 min-[769px]:px-[120px] relative z-50">
             <div className="flex items-center justify-between w-full min-[769px]:w-auto">
-                <Link href="/" className="text-xl font-bold text-white">
-                    <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={60} height={60} />
+                <Link href="/" className="flex items-center gap-2">
+                    <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={70} height={70} />
+                    <div className='flex flex-col items-center'>
+                        <p className='text-button font-lora text-2xl font-bold'>Kim Kỳ</p>
+                        <p className='text-secondary font-noto-sans text-base font-medium'>Ceramic</p>
+                    </div>
                 </Link>
                 <button
                     className="min-[769px]:hidden text-secondary p-2"
@@ -78,7 +82,7 @@ export default function Navbar() {
             </nav>
 
             <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto'>
-                <p className='text-secondary font-noto-sans text-base'>Made in <span className='text-xl'>🇻🇳</span></p>
+                <p className='text-secondary font-lora text-lg font-medium'>Made in VietNam</p>
             </div>
 
             {/* Tablet Menu Overlay */}
