@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import kimkylogo from '@/public/kimky-logo.png';
+import footerBg from '@/public/ceramic-pettern.png';
 import Image from "next/image";
 import { useState } from "react";
 import { Facebook, Instagram, ChevronDown } from 'lucide-react';
@@ -10,51 +11,54 @@ export default function Footer() {
     const [isSupportOpen, setIsSupportOpen] = useState(false);
     const [isAboutOpen, setIsAboutOpen] = useState(false);
     return (
-        <footer className="bg-gray-200 py-16 px-4 min-[769px]:px-[120px]">
-            <div className="grid grid-cols-1 min-[769px]:grid-cols-12 gap-8">
+        <footer className="bg-gray-200 py-16 px-4 min-[769px]:px-[120px] relative">
+            <Image src={footerBg} alt="Footer Background" fill className="object-cover" priority />
+            <div className="absolute inset-0 bg-black/70 z-10"></div>
+            <div className="grid grid-cols-1 min-[769px]:grid-cols-12 gap-8 relative z-20">
                 <div className="min-[769px]:col-span-5">
                     <div className="flex flex-col gap-5" itemScope itemType="https://schema.org/Organization">
                         <div className="flex flex-col gap-2.5">
                             <Link href="/" className="flex items-center justify-center min-[769px]:justify-start gap-2.5">
                                 <Image src={kimkylogo} alt="Kim Kỳ Ceramic Logo" width={60} height={60} itemProp="logo" />
-                                <span className="text-3xl font-bold font-lora text-button" itemProp="name">Kimky Ceramic</span>
+                                <span className="text-4xl font-bold font-lora text-white" itemProp="name">Kimky Ceramic</span>
                             </Link>
-                            <p className="text-secondary text-xl text-center min-[769px]:text-start font-semibold" itemProp="description">
+                            <p className="text-white text-2xl text-center min-[769px]:text-start font-semibold" itemProp="description">
                                 Nghệ thuật - Ứng dụng - Phong cách
                             </p>
                         </div>
                         <address className="space-y-1 not-italic">
-                            <h3 className="text-base text-gray-400 mb-2">Liên hệ</h3>
+                            <h3 className="text-base text-white mb-2">Liên hệ</h3>
                             <div className="flex flex-col gap-1">
-                                <p className="text-base text-secondary">
+                                <p className="text-base font-bold text-white">
                                     Số điện thoại:
-                                    <a href="tel:0909090909" className="text-base text-button hover:underline" itemProp="telephone">090x xxx xxx</a> -
-                                    <a href="tel:0909090909" className="text-base text-button hover:underline" itemProp="telephone">090x xxx xxx</a>
+                                    <a href="tel:0901579990" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0901 579 990</a> -
+                                    <a href="tel:0936908590" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0936 908 590</a> -
+                                    <a href="tel:0789377666" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0789 377 666</a>
                                 </p>
-                                <p className="text-base text-secondary">
-                                    Email: <a href="mailto:kimkyceramic@gmail.com" className="text-base text-button hover:underline" itemProp="email">kimkyceramic@gmail.com</a>
+                                <p className="text-base text-white font-bold">
+                                    Email: <a href="mailto:kimkyceramic@gmail.com" className="text-base text-gray-100 hover:underline" itemProp="email">kimkyceramic@gmail.com</a>
                                 </p>
                                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                                    <p className="text-base text-secondary">
+                                    <p className="text-base text-white font-bold">
                                         Địa chỉ văn phòng:
-                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
-                                            123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh
+                                        <a href="https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9" target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
+                                            Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh
                                         </a>
                                     </p>
                                 </div>
                                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                                    <p className="text-base text-secondary">
+                                    <p className="text-base text-white font-bold">
                                         Địa chỉ xưởng sản xuất:
-                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
+                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
                                             123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh
                                         </a>
                                     </p>
                                 </div>
                                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                                    <p className="text-base text-secondary">
+                                    <p className="text-base text-white font-bold">
                                         Địa chỉ workshop:
-                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-button hover:underline" itemProp="streetAddress">
-                                            123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh
+                                        <a href="https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9" target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
+                                            Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh
                                         </a>
                                     </p>
                                 </div>
@@ -67,37 +71,37 @@ export default function Footer() {
                     <nav aria-label="Footer Navigation">
                         <button onClick={() => setIsAboutOpen(!isAboutOpen)}
                             className="flex w-full justify-between min-[769px]:cursor-default group">
-                            <h3 className="text-secondary font-bold text-base md:mb-6">Khám phá</h3>
-                            <ChevronDown className={`w-5 h-5 text-secondary min-[769px]:hidden transition-transform duration-200 ${isAboutOpen ? 'rotate-180' : ''}`} />
+                            <h3 className="text-white font-bold text-lg md:mb-6">Khám phá</h3>
+                            <ChevronDown className={`w-5 h-5 text-white min-[769px]:hidden transition-transform duration-200 ${isAboutOpen ? 'rotate-180' : ''}`} />
                         </button>
                         <ul className={`space-y-4 ${isAboutOpen ? 'block' : 'hidden'} min-[769px]:block`}>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/" className="text-white text-base hover:underline transition-colors">
                                     Trang chủ
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/story" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/blog" className="text-white text-base hover:underline transition-colors">
                                     Câu chuyện
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/about" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/about" className="text-white text-base hover:underline transition-colors">
                                     Về chúng tôi
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/product" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/product" className="text-white text-base hover:underline transition-colors">
                                     Bộ sưu tập
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/workshop" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/workshop" className="text-white text-base hover:underline transition-colors">
                                     Workshop
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/contact" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/contact" className="text-white text-base hover:underline transition-colors">
                                     Liên hệ
                                 </Link>
                             </li>
@@ -108,22 +112,22 @@ export default function Footer() {
                     <nav aria-label="Footer Navigation">
                         <button onClick={() => setIsSupportOpen(!isSupportOpen)}
                             className="flex w-full justify-between min-[769px]:cursor-default group">
-                            <h3 className="text-secondary font-bold text-base md:mb-6">Hỗ trợ</h3>
-                            <ChevronDown className={`w-5 h-5 text-secondary min-[769px]:hidden transition-transform duration-200 ${isSupportOpen ? 'rotate-180' : ''}`} />
+                            <h3 className="text-white font-bold text-lg md:mb-6">Hỗ trợ</h3>
+                            <ChevronDown className={`w-5 h-5 text-white min-[769px]:hidden transition-transform duration-200 ${isSupportOpen ? 'rotate-180' : ''}`} />
                         </button>
                         <ul className={`space-y-4 ${isSupportOpen ? 'block' : 'hidden'} min-[769px]:block`}>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/" className="text-white text-base hover:underline transition-colors">
                                     Chính sách công ty
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/" className="text-white text-base hover:underline transition-colors">
                                     Chính sách bảo mật
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/" className="text-white text-base hover:underline transition-colors">
                                     Câu hỏi thường gặp
                                 </Link>
                             </li>
@@ -137,17 +141,17 @@ export default function Footer() {
                             className="flex w-full items-center justify-between min-[769px]:cursor-default group"
                             onClick={() => setIsWhyChooseOpen(!isWhyChooseOpen)}
                         >
-                            <h3 className="text-secondary font-bold text-base md:mb-6">Vì sao chọn chúng tôi?</h3>
-                            <ChevronDown className={`w-5 h-5 text-secondary min-[769px]:hidden transition-transform duration-200 ${isWhyChooseOpen ? 'rotate-180' : ''}`} />
+                            <h3 className="text-white font-bold text-lg md:mb-6">Vì sao chọn chúng tôi?</h3>
+                            <ChevronDown className={`w-5 h-5 text-white min-[769px]:hidden transition-transform duration-200 ${isWhyChooseOpen ? 'rotate-180' : ''}`} />
                         </button>
                         <ul className={`space-y-4 ${isWhyChooseOpen ? 'block' : 'hidden'} min-[769px]:block`}>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/blog" className="text-white text-base hover:underline transition-colors">
                                     Câu chuyện
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/" className="text-secondary text-base hover:text-button transition-colors">
+                                <Link href="/about" className="text-white text-base hover:underline transition-colors">
                                     Về chúng tôi
                                 </Link>
                             </li>
@@ -156,32 +160,32 @@ export default function Footer() {
                 </div>
             </div>
 
-            <div className="mt-12 pt-8 border-t border-secondary/20">
+            <div className="mt-12 pt-8 border-t border-white relative z-20">
                 <div className="flex flex-col gap-4 min-[769px]:flex-row justify-between items-center">
-                    <p className="text-secondary text-sm min-[769px]:text-base">© 2026 Kim Kỳ Ceramic. All rights reserved.</p>
+                    <p className="text-white text-sm min-[769px]:text-base">© 2026 Kim Kỳ Ceramic. All rights reserved.</p>
                     <div className="flex flex-col min-[769px]:flex-row gap-4 items-center">
-                        <p className="text-base text-secondary font-semibold min-[769px]:border-r border-secondary min-[769px]:pr-4">Theo dõi chúng tôi</p>
+                        <p className="text-base text-white font-semibold min-[769px]:border-r border-white min-[769px]:pr-4">Theo dõi chúng tôi</p>
                         <div className="flex gap-4 items-center">
-                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Facebook">
+                            <Link href="https://www.facebook.com/workshopgomkimky" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Facebook">
                                 <Facebook className="w-5 h-5" />
                             </Link>
-                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Instagram">
+                            <Link href="https://www.instagram.com/workshopgomkimky" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Instagram">
                                 <Instagram className="w-5 h-5" />
                             </Link>
-                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Tiktok">
+                            <Link href="/" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Tiktok">
                                 <TiktokIcon className="w-5 h-5" />
                             </Link>
-                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Zalo">
+                            <Link href="https://zalo.me/0789377666" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Zalo">
                                 <ZaloIcon className="w-8 h-8" />
                             </Link>
-                            <Link href="/" className="text-secondary hover:text-button transition-colors transform hover:scale-110" aria-label="Whatsapp">
+                            <Link href="/" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Whatsapp">
                                 <WhatsappIcon className="w-5 h-5" />
                             </Link>
                         </div>
                     </div>
                 </div>
             </div>
-        </footer>
+        </footer >
     );
 }
 
