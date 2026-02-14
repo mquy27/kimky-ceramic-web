@@ -7,7 +7,7 @@ interface BreadcrumbProps {
 
 export default function Breadcrumb({ items }: BreadcrumbProps) {
     return (
-        <nav className="flex items-center gap-2 text-sm text-gray-500 mb-6">
+        <nav className="flex items-center gap-1 md:gap-2 text-xs md:text-sm text-gray-500 mb-6">
             <Link href="/" className="hover:text-secondary">Trang chủ</Link>
             {items.map((item, index) => (
                 <div key={item.href} className="flex items-center gap-2">

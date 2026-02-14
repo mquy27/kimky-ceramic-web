@@ -89,7 +89,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                     </div>
                 )}
 
-                <div className="relative z-10 container mx-auto px-[60px] text-center text-white">
+                <div className="relative z-10 container mx-auto px-10 md:px-[60px] text-center text-white">
                     <h1 className="text-2xl min-[768px]:text-[40px] lg:text-[64px] font-bold mb-2" itemProp="name">
                         {settings?.title || "Sản phẩm của chúng tôi"}
                     </h1>

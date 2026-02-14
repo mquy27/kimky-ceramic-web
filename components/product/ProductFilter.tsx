@@ -74,16 +74,16 @@ export default function ProductFilter({ categories, collections, activeCategoryS
 
     return (
         <div className="flex items-center justify-between py-4 mb-6 border-b border-gray-100">
-            <div className="flex flex-wrap items-center gap-3 md:gap-6">
+            <div className="flex flex-wrap items-center gap-2 md:gap-6">
 
-                <h1 className="text-lg md:text-xl font-bold underline underline-offset-4 decoration-2">
+                <h1 className="text-md md:text-xl font-bold underline underline-offset-4 decoration-2">
                     Sản phẩm
                 </h1>
 
                 <div className="relative" ref={categoryRef}>
                     <button
                         onClick={() => setOpenDropdown(openDropdown === 'category' ? null : 'category')}
-                        className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-sm md:text-base transition-colors ${openDropdown === 'category' || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
+                        className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-xs md:text-base transition-colors ${openDropdown === 'category' || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
                         <span>{currentCategorySlug ? currentCategoryName : "Danh mục"}</span>
                         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'category' ? 'rotate-180' : ''}`} />
@@ -93,7 +93,7 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                         <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 z-10">
                             <button
                                 onClick={() => updateParams('category', null)}
-                                className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between ${!currentCategorySlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between ${!currentCategorySlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                             >
                                 Tất cả
                                 {!currentCategorySlug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
@@ -102,7 +102,7 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                                 <button
                                     key={cat.slug}
                                     onClick={() => updateParams('category', cat.slug)}
-                                    className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCategorySlug === cat.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                    className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCategorySlug === cat.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                                 >
                                     {cat.title}
                                     {currentCategorySlug === cat.slug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
@@ -115,7 +115,7 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                 <div className="relative" ref={collectionRef}>
                     <button
                         onClick={() => setOpenDropdown(openDropdown === 'collection' ? null : 'collection')}
-                        className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-sm md:text-base transition-colors ${openDropdown === 'collection' || currentCollectionSlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
+                        className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-xs md:text-base transition-colors ${openDropdown === 'collection' || currentCollectionSlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
                         <span>{currentCollectionSlug ? currentCollectionName : "Bộ sưu tập"}</span>
                         <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'collection' ? 'rotate-180' : ''}`} />
@@ -124,7 +124,7 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                         <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 z-10">
                             <button
                                 onClick={() => updateParams('collection', null)}
-                                className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between ${!currentCollectionSlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between ${!currentCollectionSlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                             >
                                 Tất cả
                                 {!currentCollectionSlug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
@@ -133,7 +133,7 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                                 <button
                                     key={col.slug}
                                     onClick={() => updateParams('collection', col.slug)}
-                                    className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCollectionSlug === col.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                    className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCollectionSlug === col.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                                 >
                                     {col.title}
                                     {currentCollectionSlug === col.slug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
@@ -148,7 +148,7 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                     <input
                         type="search"
                         placeholder="Tìm kiếm sản phẩm..."
-                        className="text-sm md:text-base outline-none bg-transparent"
+                        className="text-xs md:text-base outline-none bg-transparent"
                         value={searchTerm || ""}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
