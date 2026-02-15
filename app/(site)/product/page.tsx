@@ -81,7 +81,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                             className="object-cover opacity-70"
                             priority
                         />
-                        <div className="absolute inset-0 bg-black/30"></div>
+                        <div className="absolute inset-0 bg-linear-to-t from-black to-transparent"></div>
                     </>
                 ) : (
                     <div className="absolute inset-0 bg-linear-to-r from-button to-black opacity-70">
@@ -89,7 +89,7 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
                     </div>
                 )}
 
-                <div className="relative z-10 container mx-auto px-10 md:px-[60px] text-center text-white">
+                <div className="relative z-10 container mx-auto px-10 md:px-[60px] text-center text-white font-noto-sans">
                     <h1 className="text-2xl min-[768px]:text-[40px] lg:text-[64px] font-bold mb-2" itemProp="name">
                         {settings?.title || "Sản phẩm của chúng tôi"}
                     </h1>

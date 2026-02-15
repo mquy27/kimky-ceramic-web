@@ -26,7 +26,7 @@ export default async function allCategoriesPage() {
                     <Link
                         key={cat._id}
                         href={`/product/${cat.slug}`}
-                        className="group flex flex-col items-center gap-4 p-4 hover:bg-gray-50 rounded-xl transition-colors"
+                        className="group flex flex-col items-center gap-4 p-4 rounded-xl transition-colors"
                     >
                         <div className="relative w-full aspect-square rounded-full overflow-hidden shadow-sm group-hover:shadow-md transition-all border-4 border-white group-hover:border-secondary/20">
                             {cat.imageUrl ? (

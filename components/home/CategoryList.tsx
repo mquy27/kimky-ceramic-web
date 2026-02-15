@@ -10,7 +10,7 @@ export default async function CategoryList({ activeSlug }: CategoryListProps) {
     const categories = await client.fetch(ALL_CATEGORIES_QUERY);
 
     return (
-        <section>
+        <section className="font-noto-sans">
             <div className="container mx-auto px-2.5 md:px-5 lg:px-30">
                 <div className="flex items-center justify-start gap-4 md:gap-8 mb-2 md:mb-7 lg:mb-8">
                     <h2 className="text-sm md:text-2xl lg:text-3xl font-semibold text-secondary">Xem theo danh mục</h2>

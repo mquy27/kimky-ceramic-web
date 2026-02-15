@@ -1,5 +1,8 @@
+"use client"
+
 import Image from "next/image";
 import Link from "next/link";
+import { Eye } from "lucide-react";
 
 interface ProductCardProps {
     product: {
@@ -16,11 +19,24 @@ interface ProductCardProps {
             collection: string;
         };
     };
+    onQuickView?: (product: any) => void;
 }
 
-export default function ProductCard({ product }: ProductCardProps) {
+export default function ProductCard({ product, onQuickView }: ProductCardProps) {
     return (
-        <article itemScope itemType="https://schema.org/Product" className="group h-full">
+        <article itemScope itemType="https://schema.org/Product" className="group relative h-full font-noto-sans">
+            {onQuickView && (
+                <button
+                    onClick={(e) => {
+                        e.preventDefault();
+                        e.stopPropagation(); // Stop propagation to prevent Link click
+                        onQuickView?.(product);
+                    }}
+                    className="absolute top-3 right-3 z-10 p-2 bg-white/80 rounded-full hover:bg-gray-100 transition-colors md:opacity-0 md:group-hover:opacity-100 cursor-pointer"
+                >
+                    <Eye className="w-4 h-4 md:w-5 md:h-5 text-gray-500" />
+                </button>
+            )}
             <Link href={`/product/${product.categorySlug}/${product.slug}`} className="block h-full" itemProp="url">
                 <div className="relative aspect-square overflow-hidden rounded-xl bg-secondary mb-3">
                     {product.imageUrl ? (
@@ -39,14 +55,14 @@ export default function ProductCard({ product }: ProductCardProps) {
                 </div>
                 <div className="flex items-center justify-between">
                     <div className="min-w-0 flex-1">
-                        <h3 className="text-sm md:text-base lg:text-2xl font-semibold text-secondary truncate" itemProp="name">
+                        <h3 className="text-sm md:text-base lg:text-lg font-semibold text-secondary truncate" itemProp="name">
                             {product.name}
                         </h3>
                         <p className="text-xs md:text-sm lg:text-base text-secondary" itemProp="category">
                             {product.category}
                         </p>
                     </div>
-                    <span className="shrink-0 text-xs md:text-sm lg:text-base text-white bg-secondary-button px-3 py-1 md:px-4 md:py-1.5 rounded-full transition-colors group-hover:scale-105">
+                    <span className="shrink-0 text-xs md:text-sm text-white bg-secondary-button px-3 py-1 md:px-4 md:py-1.5 rounded-full">
                         Chi tiết
                     </span>
                 </div>

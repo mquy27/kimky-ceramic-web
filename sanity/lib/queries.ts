@@ -9,7 +9,8 @@ export const ALL_PRODUCTS_QUERY = groq`
         "category": category->title,
         "image": images[0].asset->url,
         isBestSeller,
-        specs
+        specs,
+        description_product
     }
 `
 
@@ -37,7 +38,8 @@ export const BEST_SELLER_PRODUCTS_QUERY = groq`
         "category": category->title,
         "image": images[0].asset->url,
         isBestSeller,
-        specs
+        specs,
+        description_product
     }
 `
 
@@ -53,7 +55,8 @@ export const PRODUCT_LIST_QUERY = groq`
         "imageUrl": images[0].asset->url,
         isBestSeller,
         specs,
-        price
+        price,
+        description_product
     }
 `
 
@@ -137,7 +140,8 @@ export const RELATED_PRODUCTS_QUERY = groq`
         "imageUrl": images[0].asset->url,
         isBestSeller,
         specs,
-        price
+        price,
+        description_product
     }
 `
 
@@ -158,7 +162,8 @@ export const COLLECTION_PAGE_QUERY = groq`{
         "imageUrl": images[0].asset->url,
         isBestSeller,
         specs,
-        price
+        price,
+        description_product
     }
 }`
 

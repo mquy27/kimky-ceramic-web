@@ -1,7 +1,7 @@
 "use client"
 
 import { useRouter, useSearchParams } from "next/navigation"
-import { ChevronDown, Search } from "lucide-react"
+import { ChevronDown, Search, X } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
 
 interface ProductFilterProps {
@@ -73,7 +73,7 @@ export default function ProductFilter({ categories, collections, activeCategoryS
     };
 
     return (
-        <div className="flex items-center justify-between py-4 mb-6 border-b border-gray-100">
+        <div className="font-noto-sans flex items-center justify-between py-4 mb-6 border-b border-gray-100">
             <div className="flex flex-wrap items-center gap-2 md:gap-6">
 
                 <h1 className="text-md md:text-xl font-bold underline underline-offset-4 decoration-2">
@@ -86,7 +86,14 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                         className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-xs md:text-base transition-colors ${openDropdown === 'category' || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
                         <span>{currentCategorySlug ? currentCategoryName : "Danh mục"}</span>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'category' ? 'rotate-180' : ''}`} />
+                        {currentCategorySlug ? (
+                            <X className="w-4 h-4 hover:text-red-500" onClick={(e) => {
+                                e.stopPropagation();
+                                updateParams('category', null);
+                            }} />
+                        ) : (
+                            <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'category' ? 'rotate-180' : ''}`} />
+                        )}
                     </button>
 
                     {openDropdown === 'category' && (
@@ -118,7 +125,14 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                         className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-xs md:text-base transition-colors ${openDropdown === 'collection' || currentCollectionSlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
                         <span>{currentCollectionSlug ? currentCollectionName : "Bộ sưu tập"}</span>
-                        <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'collection' ? 'rotate-180' : ''}`} />
+                        {currentCollectionSlug ? (
+                            <X className="w-4 h-4 hover:text-red-500" onClick={(e) => {
+                                e.stopPropagation();
+                                updateParams('collection', null);
+                            }} />
+                        ) : (
+                            <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'collection' ? 'rotate-180' : ''}`} />
+                        )}
                     </button>
                     {openDropdown === 'collection' && (
                         <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 z-10">

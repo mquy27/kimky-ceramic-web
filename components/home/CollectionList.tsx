@@ -13,7 +13,7 @@ export default async function CollectionList() {
     const [firstCol, secondCol, thirdCol] = collections;
 
     return (
-        <section>
+        <section className="font-noto-sans">
             <div className="container mx-auto px-2.5 md:px-5 lg:px-30">
                 <div className="flex items-center justify-start gap-4 md:gap-8 mb-2 md:mb-7 lg:mb-8">
                     <h2 className="text-sm md:text-2xl lg:text-3xl font-semibold text-secondary">Bộ sưu tập mới</h2>
@@ -23,7 +23,7 @@ export default async function CollectionList() {
                 <div className="grid grid-cols-2 gap-3 md:gap-x-5 md:gap-y-[10px] auto-rows-min">
                     <Link href={`/collection/${firstCol.slug}`} className="col-span-2 md:col-span-1 md:row-span-2 w-full aspect-2/1 md:aspect-auto group h-[300px] md:h-[400px] lg:h-[500px] flex items-center justify-center relative">
                         <Image src={firstCol.imageUrl} alt={firstCol.title} fill className="object-cover rounded-xl" />
-                        <div className="absolute inset-0 bg-linear-to-t from-black/80 rounded-xl via-transparent to-transparent opacity-80" />
+                        <div className="absolute inset-0 bg-linear-to-t from-black rounded-xl via-transparent to-transparent opacity-80" />
                         <div className="absolute bottom-6 left-6 md:bottom-10 md:left-10 flex items-center text-white">
                             <div className="w-0 overflow-hidden group-hover:w-6 md:group-hover:w-8 lg:group-hover:w-10 transition-all duration-500 ease-in-out opacity-0 group-hover:opacity-100 group-hover:mr-2">
                                 <ChevronRight className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-white" />

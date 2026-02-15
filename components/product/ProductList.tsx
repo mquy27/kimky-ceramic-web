@@ -3,6 +3,8 @@ import { fetchMoreProducts } from "@/app/action";
 import ProductCard from "./ProductCard";
 import ScrollReveal from "../ui/ScrollReveal";
 import { useState } from "react";
+import QuickViewModal from "./QuickViewModal";
+
 interface ProductListProps {
     initialProducts: any[];
     categorySlug?: string | null;
@@ -15,6 +17,8 @@ export default function ProductList({ initialProducts, categorySlug, collectionS
     const [hasMore, setHasMore] = useState(true);
     const [isLoading, setIsLoading] = useState(false);
 
+    //state for quick view
+    const [selectedProduct, setSelectedProduct] = useState(null);
     const loadMore = async () => {
         if (isLoading) return;
         setIsLoading(true);
@@ -46,9 +50,12 @@ export default function ProductList({ initialProducts, categorySlug, collectionS
             <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 animate-in fade-in duration-500 w-full">
                 {products.map((product: any, index: number) => (
                     <ScrollReveal key={`${product._id}-${index}`} className="h-full" delay={100}>
-                        <ProductCard product={product} />
+                        <ProductCard product={product} key={product.id} onQuickView={(product) => setSelectedProduct(product)} />
                     </ScrollReveal>
                 ))}
+                {selectedProduct && (
+                    <QuickViewModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+                )}
             </div>
 
             {hasMore ? (

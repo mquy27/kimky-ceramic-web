@@ -7,18 +7,18 @@ interface BreadcrumbProps {
 
 export default function Breadcrumb({ items }: BreadcrumbProps) {
     return (
-        <nav className="flex items-center gap-1 md:gap-2 text-xs md:text-sm text-gray-500 mb-6">
-            <Link href="/" className="hover:text-secondary">Trang chủ</Link>
+        <nav className="text-xs md:text-sm text-gray-500 mb-6 leading-relaxed">
+            <Link href="/" className="hover:text-secondary transition-colors">Trang chủ</Link>
             {items.map((item, index) => (
-                <div key={item.href} className="flex items-center gap-2">
-                    <ChevronRight className="w-4 h-4" />
+                <span key={item.href}>
+                    <ChevronRight className="w-4 h-4 mx-1 md:mx-2 inline-block align-middle" />
                     <Link
                         href={item.href}
-                        className={index === items.length - 1 ? "font-semibold text-secondary" : "hover:text-secondary"}
+                        className={`${index === items.length - 1 ? "font-semibold text-secondary" : "hover:text-secondary"} transition-colors`}
                     >
                         {item.label}
                     </Link>
-                </div>
+                </span>
             ))}
         </nav>
     );

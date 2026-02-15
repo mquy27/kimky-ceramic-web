@@ -37,12 +37,12 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 <div className="md:col-span-5 relative">
                     <div className="sticky top-24 flex flex-col justify-center gap-2 md:gap-4 lg:gap-8 h-fit">
                         <div>
-                            <span className="text-white font-medium px-3 py-1 bg-secondary-button/80 rounded-full text-xs md:text-sm lg:text-lg">
+                            <span className="text-white font-medium px-3 py-1 bg-amber-400 rounded-full text-xs md:text-sm lg:text-lg">
                                 {product.category}
                             </span>
                         </div>
 
-                        <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-gray-900 font-primary">
+                        <h1 className="text-2xl md:text-3xl lg:text-5xl font-bold text-button font-primary">
                             {product.name}
                         </h1>
                         {product.specs && (
@@ -74,15 +74,6 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                                 <PortableText value={product.description_product} />
                             </div>
                         )}
-
-                        <div className="mt-8 flex gap-4">
-                            <Link href={"https://zalo.me/0366666666"} target="_blank" className=" bg-secondary-button/80 hover:bg-secondary-button cursor-pointer text-white font-bold py-3 px-11 md:py-2 md:px-9 flex items-center md:text-base rounded-full transition-all transform active:scale-95">
-                                Tư vấn qua Zalo
-                            </Link>
-                            <Link href={"tel:0366666666"} target="_blank" className=" bg-green-400 hover:bg-green-500 cursor-pointer text-white font-bold p-4 rounded-full transition-all transform active:scale-95">
-                                <Phone className="w-5 h-5 font-bold" />
-                            </Link>
-                        </div>
                     </div>
                 </div>
             </div>

@@ -36,14 +36,25 @@ export default async function allCollectionsPage() {
                         />
                         <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/20 to-transparent opacity-80" />
 
-                        <div className="absolute bottom-6 left-6 text-white">
-                            <div className="flex items-center gap-2 mb-2">
-                                <h3 className="text-2xl font-bold">{col.title}</h3>
-                                <ChevronRight className="w-6 h-6 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                        {/* <div className="absolute bottom-6 left-6 flex items-center gap-2 text-white group">
+                            <ChevronRight className="w-6 h-6 opacity-0 -translate-x-2 group-hover:opacity-100 group-hover:translate-x-0 transition-all duration-300" />
+                            <div>
+                                <div className="flex items-center gap-2 mb-2">
+                                    <h3 className="text-2xl font-bold">{col.title}</h3>
+                                </div>
+                                {col.subtitle && (
+                                    <p className="text-sm font-light opacity-90">{col.subtitle}</p>
+                                )}
                             </div>
-                            {col.subtitle && (
-                                <p className="text-sm font-light opacity-90">{col.subtitle}</p>
-                            )}
+                        </div> */}
+                        <div className="absolute bottom-6 left-6 md:bottom-4 md:left-4 flex items-center text-white">
+                            <div className="w-0 overflow-hidden group-hover:w-6 md:group-hover:w-8 lg:group-hover:w-10 transition-all duration-500 ease-in-out opacity-0 group-hover:opacity-100 group-hover:mr-2">
+                                <ChevronRight className="w-6 h-6 md:w-8 md:h-8 lg:w-10 lg:h-10 text-white" />
+                            </div>
+                            <div className="flex flex-col gap-1 transition-transform duration-500">
+                                <h3 className="text-xl font-semibold whitespace-nowrap">{col.title}</h3>
+                                <p className="text-xs line-clamp-1">{col.subtitle}</p>
+                            </div>
                         </div>
                     </Link>
                 ))}

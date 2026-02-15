@@ -1,0 +1,71 @@
+"use client"
+import Image from "next/image"
+import Link from "next/link"
+import { X, ArrowRight } from "lucide-react"
+import { useEffect } from "react"
+import { PortableText } from "@portabletext/react"
+
+
+interface QuickViewModalProps {
+    product: any;
+    onClose: () => void;
+}
+
+export default function QuickViewModal({ product, onClose }: QuickViewModalProps) {
+    if (!product) return null;
+
+    useEffect(() => {
+        document.body.style.overflow = 'hidden';
+        return () => {
+            document.body.style.overflow = 'unset';
+        }
+    }, []);
+    return (
+        <div className="fixed font-noto-sans inset-0 z-50 flex items-center justify-center
+        p-4 bg-black/50 animate-in fade-in">
+            {/* modal content */}
+            <div className="relative bg-primary w-full max-w-4xl h-[60vh] max-h-[90vh] overflow-y-auto rounded-md
+            shadow-md animate-in zoom-in-95 duration-200 flex flex-col md:flex-row" onClick={(e) => e.stopPropagation()}>
+                {/* close button */}
+                <button onClick={onClose} className="absolute top-4 right-4 z-10 p-2 bg-white/80 rounded-full hover:bg-gray-200 transition-colors cursor-pointer">
+                    <X className="w-5 h-5 text-gray-500 hover:text-red-500 transition-colors" />
+                </button>
+                {/* left column: Picture */}
+                <div className="w-full md:w-1/2 aspect-square md:aspect-auto relative bg-gray-100">
+                    {product.imageUrl && (
+                        <Image
+                            src={product.imageUrl}
+                            alt={product.name}
+                            fill
+                            className="object-cover"
+                        />
+                    )}
+                </div>
+                {/* right column: Information */}
+                <div className="w-full p-4 md:w-1/2 md:p-8 flex flex-col">
+                    <div>
+                        <span className="text-white text-xs font-medium px-2 py-1 bg-amber-400 rounded-full uppercase tracking-wider">{product.category}</span>
+                    </div>
+                    <h2 className="text-xl md:text-3xl font-bold text-button mt-2">{product.name}</h2>
+                    {/* short description */}
+                    <div className="prose prose-sm text-secondary mt-2 flex-grow line-clamp-6">
+                        {product.description_product ? (
+                            <PortableText value={product.description_product} />
+                        ) : (
+                            <p>Đang cập nhật mô tả...</p>
+                        )}
+                    </div>
+                    {/* footer modal: button view detail */}
+                    <div className="mt-auto border-t pt-6 flex justify-end">
+                        <Link href={`/product/${product.categorySlug}/${product.slug}`}>
+                            <button className="group flex items-center gap-2 bg-button text-white px-6 py-3 rounded-full hover: transition-colors cursor-pointer">
+                                <span>Xem chi tiết</span>
+                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                            </button>
+                        </Link>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
