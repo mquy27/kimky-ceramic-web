@@ -35,7 +35,7 @@ interface TextBlockProps {
 export default function TextBlock({ content }: TextBlockProps) {
     if (!content) return null;
     return (
-        <div className="flex flex-col items-center mb-10">
+        <div className="flex flex-col items-center text-center mb-10">
             <PortableText value={content} components={myPortableTextComponents} />
         </div>
     )

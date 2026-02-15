@@ -31,7 +31,7 @@ export default function TwoColumn({ title, content, image, reverse }: TwoColumnP
                         whileInView={{ opacity: 1, scale: 1 }}
                         viewport={{ once: true, margin: "-50px" }}
                         transition={{ duration: 0.6 }}
-                        className="relative aspect-[4/3] w-full rounded-2xl overflow-hidden"
+                        className="relative aspect-[4/3] md:aspect-[5/4] w-full rounded-2xl overflow-hidden"
                     >
                         {image && (
                             <Image
