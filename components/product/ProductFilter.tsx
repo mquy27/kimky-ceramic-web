@@ -3,6 +3,8 @@
 import { useRouter, useSearchParams } from "next/navigation"
 import { ChevronDown, Search, X } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
+import { Filter } from "lucide-react"
+import MobileFilterDrawer from "./MobileFilterDrawer"
 
 interface ProductFilterProps {
     categories: {
@@ -34,6 +36,9 @@ export default function ProductFilter({ categories, collections, activeCategoryS
 
     //search state
     const [searchTerm, setSearchTerm] = useState(searchParams.get("search") || "");
+
+    //mobile filter state
+    const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
     useEffect(() => {
         const timeoutId = setTimeout(() => {
@@ -73,13 +78,14 @@ export default function ProductFilter({ categories, collections, activeCategoryS
     };
 
     return (
+
         <div className="font-noto-sans flex items-center justify-between py-4 mb-6 border-b border-gray-100">
-            <div className="flex flex-wrap items-center gap-2 md:gap-6">
 
-                <h1 className="text-md md:text-xl font-bold underline underline-offset-4 decoration-2">
-                    Sản phẩm
-                </h1>
+            <h1 className="text-md md:text-xl font-bold underline underline-offset-4 decoration-2">
+                Sản phẩm
+            </h1>
 
+            <div className="hidden md:flex md:gap-6">
                 <div className="relative" ref={categoryRef}>
                     <button
                         onClick={() => setOpenDropdown(openDropdown === 'category' ? null : 'category')}
@@ -168,6 +174,19 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                     />
                 </div>
             </div>
+            <div className="md:hidden">
+                <button onClick={() => setIsMobileFilterOpen(true)}
+                    className="flex items-center justify-center gap-2 rounded-full font-medium">
+                    <Filter className="w-4 h-4" />
+                    <span>Bộ lọc</span>
+                </button>
+            </div>
+            <MobileFilterDrawer
+                isOpen={isMobileFilterOpen}
+                onClose={() => setIsMobileFilterOpen(false)}
+                categories={categories}
+                collections={collections}
+            />
         </div>
     );
 }

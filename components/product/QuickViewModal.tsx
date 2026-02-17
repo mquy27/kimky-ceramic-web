@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { X, ArrowRight } from "lucide-react"
 import { useEffect } from "react"
-import { PortableText } from "@portabletext/react"
+
 
 
 interface QuickViewModalProps {
@@ -47,12 +47,31 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                         <span className="text-white text-xs font-medium px-2 py-1 bg-amber-400 rounded-full uppercase tracking-wider">{product.category}</span>
                     </div>
                     <h2 className="text-xl md:text-3xl font-bold text-button mt-2">{product.name}</h2>
-                    {/* short description */}
-                    <div className="prose prose-sm text-secondary mt-2 flex-grow line-clamp-6">
-                        {product.description_product ? (
-                            <PortableText value={product.description_product} />
+                    {/* product specs */}
+                    <div className="mt-4 space-y-2 text-sm text-secondary flex-grow">
+                        {product.specs ? (
+                            <ul className="space-y-1">
+                                {product.specs.dimensions && (
+                                    <li className="flex items-start gap-2">
+                                        <span className="font-semibold text-black min-w-[80px]">Kích thước:</span>
+                                        <span>{product.specs.dimensions}</span>
+                                    </li>
+                                )}
+                                {product.specs.material && (
+                                    <li className="flex items-start gap-2">
+                                        <span className="font-semibold text-black min-w-[80px]">Chất liệu:</span>
+                                        <span>{product.specs.material}</span>
+                                    </li>
+                                )}
+                                {product.specs.collection && (
+                                    <li className="flex items-start gap-2">
+                                        <span className="font-semibold text-black min-w-[80px]">Bộ sưu tập:</span>
+                                        <span>{product.specs.collection}</span>
+                                    </li>
+                                )}
+                            </ul>
                         ) : (
-                            <p>Đang cập nhật mô tả...</p>
+                            <p className="italic text-gray-400">Đang cập nhật thông số...</p>
                         )}
                     </div>
                     {/* footer modal: button view detail */}
