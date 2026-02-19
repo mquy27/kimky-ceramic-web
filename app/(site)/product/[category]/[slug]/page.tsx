@@ -25,8 +25,42 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         return notFound();
     }
 
+    const toPlainText = (blocks: any = []) => {
+        if (!blocks || !Array.isArray(blocks)) return "";
+        return blocks
+            .map((block: any) => {
+                if (block._type !== 'block' || !block.children) {
+                    return ''
+                }
+                return block.children.map((child: any) => child.text).join('')
+            })
+            .join('\n\n')
+    }
+
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'Product',
+        name: product.name,
+        image: images[0] || "",
+        description: toPlainText(product.description_product),
+        brand: {
+            '@type': 'Brand',
+            name: 'Kim Kỳ Ceramics'
+        },
+        offers: {
+            '@type': 'Offer',
+            availability: 'https://schema.org/InStock',
+            priceCurrency: 'VND',
+            price: '0'
+        }
+    }
+
     return (
         <div className="container mx-auto px-2.5 md:px-5 lg:px-30 py-10 fade-in animate-in">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             <Breadcrumb items={[
                 { label: "Sản phẩm", href: "/product" },
                 { label: product.category, href: `/product/${product.categorySlug}` },

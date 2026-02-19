@@ -49,6 +49,8 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
                                 fill
                                 className="object-cover"
                                 priority={index === 0}
+                                quality={90}
+                                sizes="100vw"
                             />
                         </div>
                     ))}
@@ -89,6 +91,7 @@ export default function ProductGallery({ images, productName }: ProductGalleryPr
                                 fill
                                 className="object-cover hover:scale-105 transition-transform duration-500"
                                 sizes={isLargeDesktop ? "60vw" : "30vw"}
+                                quality={90}
                             />
                         </ScrollReveal>
                     )

@@ -46,6 +46,8 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                             fill
                             className="object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105"
                             itemProp="image"
+                            sizes="(max-width: 768px) 50vw, 33vw"
+                            quality={90}
                         />
                     ) : (
                         <div className="flex items-center justify-center h-full w-full">

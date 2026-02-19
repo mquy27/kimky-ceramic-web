@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import { X, ArrowRight } from "lucide-react"
 import { useEffect } from "react"
-
+import { PortableText } from "next-sanity"
 
 
 interface QuickViewModalProps {
@@ -38,13 +38,15 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                             alt={product.name}
                             fill
                             className="object-cover"
+                            sizes="(max-width: 768px) 100vw, 450px"
+                            quality={90}
                         />
                     )}
                 </div>
                 {/* right column: Information */}
                 <div className="w-full p-4 md:w-1/2 md:p-8 flex flex-col">
                     <div>
-                        <span className="text-white text-xs font-medium px-2 py-1 bg-amber-400 rounded-full uppercase tracking-wider">{product.category}</span>
+                        <span className="text-amber-500 text-xs md:text-sm font-bold rounded-full uppercase tracking-wider">{product.category}</span>
                     </div>
                     <h2 className="text-xl md:text-3xl font-bold text-button mt-2">{product.name}</h2>
                     {/* product specs */}
@@ -74,10 +76,17 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                             <p className="italic text-gray-400">Đang cập nhật thông số...</p>
                         )}
                     </div>
+                    <div className="mt-4 space-y-2 text-sm text-secondary flex-grow">
+                        {product.description_product ? (
+                            <PortableText value={product.description_product} />
+                        ) : (
+                            <p className="italic text-gray-400">Đang cập nhật mô tả...</p>
+                        )}
+                    </div>
                     {/* footer modal: button view detail */}
-                    <div className="mt-auto border-t pt-6 flex justify-end">
+                    <div className="mt-4 flex justify-end">
                         <Link href={`/product/${product.categorySlug}/${product.slug}`}>
-                            <button className="group flex items-center gap-2 bg-button text-white px-6 py-3 rounded-full hover: transition-colors cursor-pointer">
+                            <button className="group flex items-center gap-1 text-button cursor-pointer">
                                 <span>Xem chi tiết</span>
                                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                             </button>

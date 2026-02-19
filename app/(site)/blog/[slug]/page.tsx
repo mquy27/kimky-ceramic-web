@@ -42,8 +42,27 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
         notFound();
     }
 
+    const jsonLd = {
+        '@context': 'https://schema.org',
+        '@type': 'BlogPosting',
+        headline: post.title,
+        image: post.mainImage ? [post.mainImage] : [],
+        datePublished: post._createdAt,
+        dateModified: post._createdAt,
+        description: post.description,
+        author: {
+            '@type': 'Organization',
+            name: 'Kim Kỳ Ceramics',
+            url: 'https://kimkyceramic.com'
+        },
+    }
+
     return (
-        <article className="min-h-scree">
+        <article className="min-h-screen">
+            <script
+                type="application/ld+json"
+                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+            />
             {/* <div className="bg-gray-50 py-12 border-b border-gray-100">
                 <div className="container mx-auto px-4 max-w-4xl">
                     <Link href="/blog" className="inline-flex items-center text-gray-500 hover:text-indigo-600 mb-8 transition-colors">
