@@ -22,9 +22,9 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
     }, []);
     return (
         <div className="fixed font-noto-sans inset-0 z-50 flex items-center justify-center
-        p-4 bg-black/50 animate-in fade-in">
+        p-4 bg-black/70 animate-in fade-in">
             {/* modal content */}
-            <div className="relative bg-primary w-full max-w-4xl h-[60vh] max-h-[90vh] overflow-y-auto rounded-md
+            <div className="relative bg-primary w-full max-w-4xl h-[65vh] max-h-[65vh] overflow-y-auto rounded-md
             shadow-md animate-in zoom-in-95 duration-200 flex flex-col md:flex-row" onClick={(e) => e.stopPropagation()}>
                 {/* close button */}
                 <button onClick={onClose} className="absolute top-4 right-4 z-10 p-2 bg-white/80 rounded-full hover:bg-gray-200 transition-colors cursor-pointer">

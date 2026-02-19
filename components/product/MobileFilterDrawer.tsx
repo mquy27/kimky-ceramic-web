@@ -17,6 +17,10 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
     const [draftCategory, setDraftCategory] = useState<string | null>(null);
     const [draftCollection, setDraftCollection] = useState<string | null>(null);
 
+    const VISIBLE_ITEMS_COUNT = 8;
+    const [shouldShowAllCategories, setShouldShowAllCategories] = useState(false);
+    const [shouldShowAllCollections, setShouldShowAllCollections] = useState(false);
+
     //everytime open the drawer, save url to draft state
     useEffect(() => {
         if (isOpen) {
@@ -76,7 +80,7 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
                             >
                                 Tất cả
                             </button>
-                            {categories.map((cat) => (
+                            {(shouldShowAllCategories ? categories : categories.slice(0, VISIBLE_ITEMS_COUNT)).map((cat) => (
                                 <button
                                     key={cat.slug}
                                     onClick={() => setDraftCategory(draftCategory === cat.slug ? null : cat.slug)}
@@ -86,6 +90,14 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
                                     {cat.title}
                                 </button>
                             ))}
+                            {categories.length > VISIBLE_ITEMS_COUNT && (
+                                <button
+                                    onClick={() => setShouldShowAllCategories(!shouldShowAllCategories)}
+                                    className="px-4 py-2 rounded-full text-sm border border-dashed border-gray-300 text-gray-500 hover:text-secondary hover:border-secondary transition-colors"
+                                >
+                                    {shouldShowAllCategories ? "Thu gọn" : `Xem thêm (+${categories.length - VISIBLE_ITEMS_COUNT})`}
+                                </button>
+                            )}
                         </div>
                     </div>
                     {/* collection */}
@@ -97,7 +109,7 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
                                     }`}>
                                 Tất cả
                             </button>
-                            {collections.map((col) => (
+                            {(shouldShowAllCollections ? collections : collections.slice(0, VISIBLE_ITEMS_COUNT)).map((col) => (
                                 <button
                                     key={col.slug}
                                     onClick={() => setDraftCollection(draftCollection === col.slug ? null : col.slug)}
@@ -106,8 +118,15 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
                                     {col.title}
                                 </button>
                             ))}
+                            {collections.length > VISIBLE_ITEMS_COUNT && (
+                                <button
+                                    onClick={() => setShouldShowAllCollections(!shouldShowAllCollections)}
+                                    className="px-4 py-2 rounded-full text-sm border border-dashed border-gray-300 text-gray-500 hover:text-secondary hover:border-secondary transition-colors"
+                                >
+                                    {shouldShowAllCollections ? "Thu gọn" : `Xem thêm (+${collections.length - VISIBLE_ITEMS_COUNT})`}
+                                </button>
+                            )}
                         </div>
-
                     </div>
 
                 </div>
