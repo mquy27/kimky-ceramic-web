@@ -21,17 +21,21 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
         }
     }, []);
     return (
-        <div className="fixed font-noto-sans inset-0 z-50 flex items-center justify-center
-        p-4 bg-black/70 animate-in fade-in" onClick={onClose}>
+        <div
+            className="fixed font-noto-sans inset-0 z-50 flex items-center justify-center p-4 bg-black/70 animate-in fade-in"
+            onClick={onClose}
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="modal-title"
+        >
             {/* modal content */}
-            <div className="relative bg-primary w-full max-w-4xl h-[60vh] max-h-[65vh] overflow-y-auto rounded-md
-            shadow-md animate-in zoom-in-95 duration-200 flex flex-col md:flex-row" onClick={(e) => e.stopPropagation()}>
+            <article className="relative bg-primary w-full max-w-4xl h-[60vh] max-h-[65vh] overflow-y-auto rounded-md shadow-md animate-in zoom-in-95 duration-200 flex flex-col md:flex-row" onClick={(e) => e.stopPropagation()}>
                 {/* close button */}
-                <button onClick={onClose} className="absolute top-4 right-4 z-10 p-2 bg-white/80 rounded-full hover:bg-gray-200 transition-colors cursor-pointer">
-                    <X className="w-5 h-5 text-gray-500 hover:text-red-500 transition-colors" />
+                <button onClick={onClose} aria-label="Đóng cửa sổ" className="absolute top-4 right-4 z-10 p-2 bg-white/80 rounded-full hover:bg-gray-200 transition-colors cursor-pointer">
+                    <X className="w-5 h-5 text-gray-500 hover:text-red-500 transition-colors" aria-hidden="true" />
                 </button>
                 {/* left column: Picture */}
-                <div className="w-full md:w-1/2 aspect-square md:aspect-auto relative bg-gray-100">
+                <figure className="w-full md:w-1/2 aspect-square md:aspect-auto relative bg-gray-100 m-0">
                     {product.imageUrl && (
                         <Image
                             src={product.imageUrl}
@@ -42,13 +46,13 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                             quality={90}
                         />
                     )}
-                </div>
+                </figure>
                 {/* right column: Information */}
                 <div className="w-full p-4 md:w-1/2 md:p-8 flex flex-col">
-                    <div>
+                    <header>
                         <span className="text-amber-500 text-xs md:text-sm font-bold rounded-full uppercase tracking-wider">{product.category}</span>
-                    </div>
-                    <h2 className="text-xl md:text-3xl font-bold text-button mt-2">{product.name}</h2>
+                        <h2 id="modal-title" className="text-xl md:text-3xl font-bold text-button mt-2">{product.name}</h2>
+                    </header>
                     {/* product specs */}
                     <div className="mt-4 space-y-2 text-sm text-secondary flex-grow">
                         {product.specs ? (
@@ -84,16 +88,16 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                         )}
                     </div>
                     {/* footer modal: button view detail */}
-                    <div className="mt-4 flex justify-end">
+                    <footer className="mt-4 flex justify-end">
                         <Link href={`/product/${product.categorySlug}/${product.slug}`}>
                             <button className="group flex items-center gap-1 text-button cursor-pointer">
                                 <span>Xem chi tiết</span>
-                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" aria-hidden="true" />
                             </button>
                         </Link>
-                    </div>
+                    </footer>
                 </div>
-            </div>
+            </article>
         </div>
     )
 }

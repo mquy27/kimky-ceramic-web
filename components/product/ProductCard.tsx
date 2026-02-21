@@ -32,13 +32,14 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                         e.stopPropagation(); // Stop propagation to prevent Link click
                         onQuickView?.(product);
                     }}
+                    aria-label={`Xem danh ${product.name}`}
                     className="absolute top-3 right-3 z-10 p-2 bg-white/80 rounded-full hover:bg-gray-100 transition-colors md:opacity-0 md:group-hover:opacity-100 cursor-pointer"
                 >
-                    <Eye className="w-4 h-4 md:w-5 md:h-5 text-gray-500" />
+                    <Eye className="w-4 h-4 md:w-5 md:h-5 text-gray-500" aria-hidden="true" />
                 </button>
             )}
-            <Link href={`/product/${product.categorySlug}/${product.slug}`} className="block h-full" itemProp="url">
-                <div className="relative aspect-square overflow-hidden rounded-xl bg-secondary mb-3">
+            <Link href={`/product/${product.categorySlug}/${product.slug}`} className="block h-full" itemProp="url" title={`Xem chi tiết ${product.name}`}>
+                <figure className="relative aspect-square overflow-hidden rounded-xl bg-secondary mb-3 m-0">
                     {product.imageUrl ? (
                         <Image
                             src={product.imageUrl}
@@ -51,10 +52,10 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                         />
                     ) : (
                         <div className="flex items-center justify-center h-full w-full">
-                            <span className="text-gray-500">No Image</span>
+                            <span className="text-gray-500 opacity-60">Chưa có hình ảnh</span>
                         </div>
                     )}
-                </div>
+                </figure>
                 <div className="flex items-center justify-between">
                     <div className="min-w-0 flex-1">
                         <h3 className="text-sm md:text-base lg:text-lg font-semibold text-secondary truncate" itemProp="name">
@@ -64,7 +65,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                             {product.category}
                         </p>
                     </div>
-                    <span className="shrink-0 text-xs md:text-sm text-white bg-secondary-button px-3 py-1 md:px-4 md:py-1.5 rounded-full">
+                    <span className="shrink-0 text-xs md:text-sm text-white bg-secondary-button px-3 py-1 md:px-4 md:py-1.5 rounded-full" aria-hidden="true">
                         Chi tiết
                     </span>
                 </div>

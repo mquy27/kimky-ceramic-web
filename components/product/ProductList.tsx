@@ -37,31 +37,37 @@ export default function ProductList({ initialProducts, categorySlug, collectionS
     }
     if (!products || products.length === 0) {
         return (
-            <div className="text-center text-gray-500 py-10 fade-in">
-                {categorySlug
-                    ? `Không tìm thấy sản phẩm nào trong danh mục này.`
-                    : `Chưa có sản phẩm nào.`}
+            <div role="status" aria-live="polite" className="text-center text-gray-500 py-10 fade-in">
+                <p>
+                    {categorySlug
+                        ? `Không tìm thấy sản phẩm nào trong danh mục này.`
+                        : `Chưa có sản phẩm nào.`}
+                </p>
             </div>
         );
     }
 
     return (
-        <div className="flex flex-col items-center gap-15 md:gap-20 lg:gap-[110px] mb-15">
-            <div className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 animate-in fade-in duration-500 w-full">
+        <section aria-label="Danh sách sản phẩm" className="flex flex-col items-center gap-15 md:gap-20 lg:gap-[110px] mb-15">
+            <ul className="grid grid-cols-2 md:grid-cols-3 gap-4 md:gap-6 animate-in fade-in duration-500 w-full p-0 m-0 list-none">
                 {products.map((product: any, index: number) => (
-                    <ScrollReveal key={`${product._id}-${index}`} className="h-full" delay={100}>
-                        <ProductCard product={product} key={product.id} onQuickView={(product) => setSelectedProduct(product)} />
-                    </ScrollReveal>
+                    <li key={`${product._id}-${index}`} className="h-full">
+                        <ScrollReveal className="h-full" delay={100}>
+                            <ProductCard product={product} onQuickView={(product) => setSelectedProduct(product)} />
+                        </ScrollReveal>
+                    </li>
                 ))}
-                {selectedProduct && (
-                    <QuickViewModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
-                )}
-            </div>
+            </ul>
+            {selectedProduct && (
+                <QuickViewModal product={selectedProduct} onClose={() => setSelectedProduct(null)} />
+            )}
 
             {hasMore ? (
                 <button
                     onClick={loadMore}
                     disabled={isLoading}
+                    aria-label="Tải thêm sản phẩm"
+
                     className="cursor-pointer text-secondary hover:text-black font-medium underline underline-offset-4 transition-colors duration-300 text-xl md:text-3xl flex items-center gap-2"
                 >
                     {isLoading ? (
@@ -77,8 +83,8 @@ export default function ProductList({ initialProducts, categorySlug, collectionS
                     )}
                 </button>
             ) : (
-                <p className="text-gray-400 text-lg md:text-2xl">Đã hiển thị hết sản phẩm</p>
+                <p role="status" aria-live="polite" className="text-gray-400 text-lg md:text-2xl">Đã hiển thị hết sản phẩm</p>
             )}
-        </div>
+        </section>
     );
 }

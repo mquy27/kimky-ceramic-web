@@ -78,106 +78,118 @@ export default function ProductFilter({ categories, collections, activeCategoryS
     };
 
     return (
+        <header aria-labelledby="product-listing-title" className="font-noto-sans flex items-center justify-between py-4 mb-6 border-b border-gray-100">
 
-        <div className="font-noto-sans flex items-center justify-between py-4 mb-6 border-b border-gray-100">
-
-            <h1 className="text-md md:text-xl font-bold underline underline-offset-4 decoration-2">
+            <h1 id="product-listing-title" className="text-md md:text-xl font-bold underline underline-offset-4 decoration-2">
                 Sản phẩm
             </h1>
 
-            <div className="hidden md:flex md:gap-6">
+            <nav aria-label="Bộ lọc và tìm kiếm" className="hidden md:flex md:gap-6">
                 <div className="relative" ref={categoryRef}>
                     <button
                         onClick={() => setOpenDropdown(openDropdown === 'category' ? null : 'category')}
+                        aria-expanded={openDropdown === 'category'}
+                        aria-haspopup="listbox"
                         className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-xs md:text-base transition-colors ${openDropdown === 'category' || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
                         <span>{currentCategorySlug ? currentCategoryName : "Danh mục"}</span>
                         {currentCategorySlug ? (
-                            <X className="w-4 h-4 hover:text-red-500" onClick={(e) => {
+                            <X className="w-4 h-4 hover:text-red-500" aria-label="Xóa lọc danh mục" onClick={(e) => {
                                 e.stopPropagation();
                                 updateParams('category', null);
                             }} />
                         ) : (
-                            <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'category' ? 'rotate-180' : ''}`} />
+                            <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'category' ? 'rotate-180' : ''}`} aria-hidden="true" />
                         )}
                     </button>
 
                     {openDropdown === 'category' && (
-                        <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 z-10">
-                            <button
-                                onClick={() => updateParams('category', null)}
-                                className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between ${!currentCategorySlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
-                            >
-                                Tất cả
-                                {!currentCategorySlug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
-                            </button>
-                            {categories.map((cat) => (
+                        <ul role="listbox" aria-label="Chọn danh mục" className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 p-0 m-0 list-none">
+                            <li role="option" aria-selected={!currentCategorySlug}>
                                 <button
-                                    key={cat.slug}
-                                    onClick={() => updateParams('category', cat.slug)}
-                                    className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCategorySlug === cat.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                    onClick={() => updateParams('category', null)}
+                                    className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between ${!currentCategorySlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                                 >
-                                    {cat.title}
-                                    {currentCategorySlug === cat.slug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
+                                    Tất cả
+                                    {!currentCategorySlug && <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
                                 </button>
+                            </li>
+                            {categories.map((cat) => (
+                                <li key={cat.slug} role="option" aria-selected={currentCategorySlug === cat.slug}>
+                                    <button
+                                        onClick={() => updateParams('category', cat.slug)}
+                                        className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCategorySlug === cat.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                    >
+                                        {cat.title}
+                                        {currentCategorySlug === cat.slug && <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
+                                    </button>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     )}
                 </div>
 
                 <div className="relative" ref={collectionRef}>
                     <button
                         onClick={() => setOpenDropdown(openDropdown === 'collection' ? null : 'collection')}
+                        aria-expanded={openDropdown === 'collection'}
+                        aria-haspopup="listbox"
                         className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-xs md:text-base transition-colors ${openDropdown === 'collection' || currentCollectionSlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
                         <span>{currentCollectionSlug ? currentCollectionName : "Bộ sưu tập"}</span>
                         {currentCollectionSlug ? (
-                            <X className="w-4 h-4 hover:text-red-500" onClick={(e) => {
+                            <X className="w-4 h-4 hover:text-red-500" aria-label="Xóa lọc bộ sưu tập" onClick={(e) => {
                                 e.stopPropagation();
                                 updateParams('collection', null);
                             }} />
                         ) : (
-                            <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'collection' ? 'rotate-180' : ''}`} />
+                            <ChevronDown className={`w-4 h-4 transition-transform duration-200 ${openDropdown === 'collection' ? 'rotate-180' : ''}`} aria-hidden="true" />
                         )}
                     </button>
                     {openDropdown === 'collection' && (
-                        <div className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 z-10">
-                            <button
-                                onClick={() => updateParams('collection', null)}
-                                className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between ${!currentCollectionSlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
-                            >
-                                Tất cả
-                                {!currentCollectionSlug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
-                            </button>
-                            {(collections || []).map((col) => (
+                        <ul role="listbox" aria-label="Chọn bộ sưu tập" className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 p-0 m-0 list-none">
+                            <li role="option" aria-selected={!currentCollectionSlug}>
                                 <button
-                                    key={col.slug}
-                                    onClick={() => updateParams('collection', col.slug)}
-                                    className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCollectionSlug === col.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                    onClick={() => updateParams('collection', null)}
+                                    className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between ${!currentCollectionSlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                                 >
-                                    {col.title}
-                                    {currentCollectionSlug === col.slug && <span className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
+                                    Tất cả
+                                    {!currentCollectionSlug && <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
                                 </button>
+                            </li>
+                            {(collections || []).map((col) => (
+                                <li key={col.slug} role="option" aria-selected={currentCollectionSlug === col.slug}>
+                                    <button
+                                        onClick={() => updateParams('collection', col.slug)}
+                                        className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between cursor-pointer ${currentCollectionSlug === col.slug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
+                                    >
+                                        {col.title}
+                                        {currentCollectionSlug === col.slug && <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
+                                    </button>
+                                </li>
                             ))}
-                        </div>
+                        </ul>
                     )}
                 </div>
 
-                <div className="flex items-center justify-center gap-1 md:gap-2 px-3 py-1.5 md:px-4 md:py-2 border border-gray-300 rounded-full">
-                    <Search className="w-4 h-4" />
+                <form role="search" onSubmit={(e) => e.preventDefault()} className="flex items-center justify-center gap-1 md:gap-2 px-3 py-1.5 md:px-4 md:py-2 border border-gray-300 rounded-full">
+                    <Search className="w-4 h-4" aria-hidden="true" />
                     <input
                         type="search"
                         placeholder="Tìm kiếm sản phẩm..."
+                        aria-label="Tìm kiếm sản phẩm"
                         className="text-xs md:text-base outline-none bg-transparent"
                         value={searchTerm || ""}
                         onChange={(e) => setSearchTerm(e.target.value)}
                     />
-                </div>
-            </div>
+                </form>
+            </nav>
             <div className="md:hidden">
                 <button onClick={() => setIsMobileFilterOpen(true)}
+                    aria-label="Mở bộ lọc trên thiết bị di động"
+                    aria-expanded={isMobileFilterOpen}
                     className="flex items-center justify-center gap-2 rounded-full font-medium">
-                    <Filter className="w-4 h-4" />
+                    <Filter className="w-4 h-4" aria-hidden="true" />
                     <span>Bộ lọc</span>
                 </button>
             </div>
@@ -187,6 +199,6 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                 categories={categories}
                 collections={collections}
             />
-        </div>
+        </header>
     );
 }
