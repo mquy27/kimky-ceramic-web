@@ -2,11 +2,11 @@ import { PortableText, PortableTextComponents } from '@portabletext/react'
 
 const myPortableTextComponents: PortableTextComponents = {
     block: {
-        h1: ({ children }) => <h1 className="text-4xl md:text-5xl font-bold my-6 text-gray-900">{children}</h1>,
-        h2: ({ children }) => <h2 className="text-3xl md:text-4xl font-semibold my-5 text-gray-800 border-b pb-2">{children}</h2>,
-        h3: ({ children }) => <h3 className="text-2xl md:text-3xl font-semibold my-4 text-gray-800">{children}</h3>,
-        h4: ({ children }) => <h4 className="text-xl md:text-2xl font-medium my-3 text-gray-800">{children}</h4>,
-        normal: ({ children }) => <p className="leading-7 text-gray-700 text-lg">{children}</p>,
+        h1: ({ children }) => <h1 className="text-4xl md:text-5xl md:my-4 font-bold text-gray-900">{children}</h1>,
+        h2: ({ children }) => <h2 className="text-3xl md:text-4xl md:my-4 font-semibold text-gray-800 border-b pb-2">{children}</h2>,
+        h3: ({ children }) => <h3 className="text-2xl md:text-3xl md:my-4 font-semibold text-gray-800">{children}</h3>,
+        h4: ({ children }) => <h4 className="text-xl md:text-2xl md:my-4 font-medium text-gray-800">{children}</h4>,
+        normal: ({ children }) => <p className="leading-7 mb-4 text-gray-700 text-lg">{children}</p>,
         blockquote: ({ children }) => <blockquote className="border-l-4 pl-4 italic my-6 border-indigo-500 bg-gray-50 p-4 rounded-r-lg text-gray-700">{children}</blockquote>,
     },
     list: {
@@ -35,7 +35,7 @@ interface TextBlockProps {
 export default function TextBlock({ content }: TextBlockProps) {
     if (!content) return null;
     return (
-        <div className="flex flex-col items-center text-center mb-10">
+        <div className="flex flex-col px-2.5 items-center text-center mt-5 md:mt-16">
             <PortableText value={content} components={myPortableTextComponents} />
         </div>
     )

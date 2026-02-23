@@ -17,7 +17,18 @@ export default function BlogCard({ post, aspectRatio = "aspect-video", className
                         <span className="text-xs font-semibold text-gray-900 tracking-wide uppercase">Nổi bật</span>
                     </div>
                 )}
-                {post.mainImage ? (
+                {post.bannerType === 'video' && post.mainVideo ? (
+                    <video
+                        src={post.mainVideo}
+                        poster={post.mainImage || undefined}
+                        preload="auto"
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className="object-cover w-full h-full"
+                    />
+                ) : post.mainImage ? (
                     <Image
                         src={post.mainImage}
                         alt={post.title}
@@ -27,17 +38,17 @@ export default function BlogCard({ post, aspectRatio = "aspect-video", className
                     />
                 ) : (
                     <div className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-400">
-                        No Image
+                        No Media
                     </div>
                 )}
             </div>
 
             {/* Content Wrapper - Standard Style for all cards */}
-            <div className="flex items-end gap-2 group">
-                <div className="w-0 overflow-hidden group-hover:w-6 md:group-hover:w-6 lg:group-hover:w-8 ease-in-out opacity-0 group-hover:opacity-100 group-hover:mr-2 transition-all duration-300">
+            <div className="relative flex items-end">
+                <div className="absolute left-0 bottom-0 pb-[2px] opacity-0 -translate-x-4 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
                     <ChevronRight className="w-6 h-6 md:w-6 md:h-6 lg:w-8 lg:h-8" />
                 </div>
-                <div className="flex flex-col gap-2">
+                <div className="flex flex-col gap-2 transition-transform duration-300 group-hover:translate-x-8 lg:group-hover:translate-x-10 w-full pr-8 lg:pr-10">
                     <span className="text-base text-secondary leading-normal line-clamp-2 pb-1">
                         {post.description}
                     </span>

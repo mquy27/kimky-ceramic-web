@@ -1,7 +1,7 @@
 'use client';
 
 import Image from 'next/image';
-import { PortableText } from '@portabletext/react';
+import { PortableText, PortableTextComponents } from '@portabletext/react';
 import { motion } from 'framer-motion';
 
 interface TwoColumnProps {
@@ -11,29 +11,35 @@ interface TwoColumnProps {
     reverse?: boolean;
 }
 
+const components: PortableTextComponents = {
+    block: {
+        normal: ({ children }) => <p className="mb-4">{children}</p>,
+    },
+};
+
 export default function TwoColumn({ title, content, image, reverse }: TwoColumnProps) {
     return (
-        <div className="container mx-auto px-4 my-16 max-w-7xl">
-            <div className={`flex flex-col md:flex-row gap-8 lg:gap-16 items-center ${reverse ? 'md:flex-row-reverse' : ''}`}>
+        <div className="container mx-auto mt-5 md:mt-16 max-w-7xl">
+            <div className={`flex flex-col p-2.5 md:flex-row gap-6 lg:gap-16 items-center ${reverse ? 'flex-col-reverse md:flex-row-reverse' : ''}`}>
 
                 {/* Text Content */}
                 <div className="w-full md:w-1/2">
-                    {title && <h2 className="text-2xl md:text-3xl font-bold mb-6 text-gray-900">{title}</h2>}
+                    {title && <h2 className="text-2xl md:text-3xl font-bold my-4 text-gray-900">{title}</h2>}
                     <div className="text-gray-700 text-lg leading-relaxed">
-                        <PortableText value={content} />
+                        <PortableText value={content} components={components} />
                     </div>
                 </div>
 
                 {/* Image */}
-                <div className="w-full md:w-1/2">
-                    <motion.div
-                        initial={{ opacity: 0, scale: 0.95 }}
-                        whileInView={{ opacity: 1, scale: 1 }}
-                        viewport={{ once: true, margin: "-50px" }}
-                        transition={{ duration: 0.6 }}
-                        className="relative aspect-[4/3] md:aspect-[5/4] w-full rounded-2xl overflow-hidden"
-                    >
-                        {image && (
+                <div className={`w-full md:w-1/2 ${!image ? 'hidden md:block' : ''}`}>
+                    {image && (
+                        <motion.div
+                            initial={{ opacity: 0, scale: 0.95 }}
+                            whileInView={{ opacity: 1, scale: 1 }}
+                            viewport={{ once: true, margin: "-50px" }}
+                            transition={{ duration: 0.6 }}
+                            className="relative aspect-[4/3] md:aspect-[5/4] w-full h-fit md:h-[680px] rounded-2xl overflow-hidden"
+                        >
                             <Image
                                 src={image}
                                 alt={title || 'Two Column Image'}
@@ -41,8 +47,8 @@ export default function TwoColumn({ title, content, image, reverse }: TwoColumnP
                                 className="object-cover"
                                 sizes="(max-width: 768px) 100vw, 50vw"
                             />
-                        )}
-                    </motion.div>
+                        </motion.div>
+                    )}
                 </div>
             </div>
         </div>

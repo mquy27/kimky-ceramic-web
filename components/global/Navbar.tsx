@@ -4,11 +4,37 @@ import Link from 'next/link';
 import Image from 'next/image';
 import kimkyLogo from '@/public/kimky-logo.png';
 import { Menu, X, Phone, ArrowRight, Mail, MessageCircle, ChevronDown, ChevronUp, ArrowDown, Facebook, MessageSquare } from "lucide-react";
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 
 export default function Navbar() {
     const [open, setOpen] = useState(false);
     const [expandedItem, setExpandedItem] = useState<string | null>(null);
+    const [isVisible, setIsVisible] = useState(true);
+    const menuOpenRef = useRef(open);
+
+    useEffect(() => {
+        menuOpenRef.current = open;
+    }, [open]);
+
+    useEffect(() => {
+        let lastScrollY = window.scrollY;
+
+        const handleScroll = () => {
+            const currentScrollY = window.scrollY;
+
+            if (currentScrollY > lastScrollY && currentScrollY > 50) {
+                if (!menuOpenRef.current) setIsVisible(false);
+            } else if (currentScrollY < lastScrollY) {
+                setIsVisible(true);
+            }
+
+            lastScrollY = currentScrollY;
+        };
+
+        window.addEventListener('scroll', handleScroll, { passive: true });
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, []);
+
     const menuItems = [
         { label: "Câu chuyện", href: "/blog" },
         { label: "Đặt riêng", href: "/custom" },
@@ -27,63 +53,65 @@ export default function Navbar() {
     ];
 
     return (
-        <nav className="flex items-center justify-between flex-wrap bg-primary h-20 px-4 min-[769px]:px-[120px] relative z-50">
-            <div className="flex items-center justify-between w-full min-[769px]:w-auto">
-                <Link href="/" className="flex items-center gap-2">
-                    <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={70} height={70} />
-                    <div className='flex flex-col items-center'>
-                        <p className='text-button font-lora text-2xl font-bold'>Kim Kỳ</p>
-                        <p className='text-secondary font-noto-sans text-base font-medium'>Ceramic</p>
-                    </div>
-                </Link>
-                <button
-                    className="min-[769px]:hidden text-secondary p-2"
-                    onClick={() => setOpen(!open)}
-                    aria-expanded={open}
-                    aria-label="Toggle navigation menu"
-                >
-                    {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-                </button>
-            </div>
+        <>
+            <header className={`flex items-center justify-between flex-wrap bg-primary h-20 px-4 min-[769px]:px-[120px] sticky top-0 z-50 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
+                <div className="flex items-center justify-between w-full min-[769px]:w-auto">
+                    <Link href="/" className="flex items-center gap-2">
+                        <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={70} height={70} />
+                        <div className='flex flex-col items-center'>
+                            <p className='text-button font-lora text-2xl font-bold'>Kim Kỳ</p>
+                            <p className='text-secondary font-noto-sans text-base font-medium'>Ceramic</p>
+                        </div>
+                    </Link>
+                    <button
+                        className="min-[769px]:hidden text-secondary p-2"
+                        onClick={() => setOpen(!open)}
+                        aria-expanded={open}
+                        aria-label="Toggle navigation menu"
+                    >
+                        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+                    </button>
+                </div>
 
-            {/* Desktop Menu */}
-            <nav aria-label="Desktop Navigation" className='hidden min-[769px]:flex items-center text-secondary font-noto-sans text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto'>
-                <ul className="flex gap-4">
-                    {menuItems.map((link) => (
-                        <li key={link.label} className="relative group">
-                            <Link
-                                href={link.href}
-                                data-text={link.label}
-                                className="menu-link min-[769px]:hover:font-bold px-4 py-2 border-none rounded-full bg-button text-white transition-all inline-block"
-                            >
-                                {link.label}
-                            </Link>
+                {/* Desktop Menu */}
+                <nav aria-label="Desktop Navigation" className='hidden min-[769px]:flex items-center text-secondary font-noto-sans text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto'>
+                    <ul className="flex gap-4">
+                        {menuItems.map((link) => (
+                            <li key={link.label} className="relative group">
+                                <Link
+                                    href={link.href}
+                                    data-text={link.label}
+                                    className="menu-link min-[769px]:hover:font-bold px-4 py-2 border-none rounded-full bg-button text-white transition-all inline-block"
+                                >
+                                    {link.label}
+                                </Link>
 
-                            {link.children && (
-                                <ul className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left overflow-hidden z-[60]">
-                                    {link.children.map((child, index) => (
-                                        <li key={child.label} className={index !== 0 ? "border-t border-gray-100" : ""}>
-                                            <Link
-                                                href={child.href}
-                                                className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors font-medium text-sm"
-                                            >
-                                                <span className="text-button">
-                                                    {child.icon}
-                                                </span>
-                                                {child.label}
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
-                            )}
-                        </li>
-                    ))}
-                </ul>
-            </nav>
+                                {link.children && (
+                                    <ul className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left overflow-hidden z-[60]">
+                                        {link.children.map((child, index) => (
+                                            <li key={child.label} className={index !== 0 ? "border-t border-gray-100" : ""}>
+                                                <Link
+                                                    href={child.href}
+                                                    className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors font-medium text-sm"
+                                                >
+                                                    <span className="text-button">
+                                                        {child.icon}
+                                                    </span>
+                                                    {child.label}
+                                                </Link>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                )}
+                            </li>
+                        ))}
+                    </ul>
+                </nav>
 
-            <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto'>
-                <p className='text-secondary font-lora text-lg font-medium'>Made in VietNam</p>
-            </div>
+                <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto'>
+                    <p className='text-secondary font-lora text-lg font-medium'>Made in VietNam</p>
+                </div>
+            </header>
 
             {/* Tablet Menu Overlay */}
             <div
@@ -163,6 +191,6 @@ export default function Navbar() {
                     </ul>
                 </nav>
             </div>
-        </nav>
+        </>
     );
 }

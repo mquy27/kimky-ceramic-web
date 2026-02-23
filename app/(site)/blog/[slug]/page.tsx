@@ -86,7 +86,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
                 </div>
             </div> */}
 
-            <div className="container mx-auto px-4 lg:px-6">
+            <div className="">
                 <RenderBody content={post.content} />
             </div>
         </article>

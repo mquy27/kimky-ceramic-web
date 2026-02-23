@@ -23,7 +23,7 @@ export default function RenderBody({ content }: RenderBodyProps) {
                     case 'textBlock':
                         return <TextBlock key={key} content={block.content} />;
                     case 'heroImage':
-                        return <HeroImage key={key} image={block.image} caption={block.caption} layout={block.layout} />;
+                        return <HeroImage key={key} mediaType={block.mediaType} video={block.video} image={block.image} caption={block.caption} layout={block.layout} />;
                     case 'twoColumn':
                         return <TwoColumn key={key} title={block.title} content={block.content} image={block.image} reverse={block.reverse} />;
                     case 'mosaicGallery':

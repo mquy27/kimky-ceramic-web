@@ -15,7 +15,7 @@ export default function MosaicGallery({ images, layoutType }: MosaicGalleryProps
     const displayImages = images.slice(0, 3);
 
     return (
-        <div className="container mx-auto px-4 my-12 max-w-6xl">
+        <div className="container mx-auto px-2.5 mt-5 md:mt-16 max-w-6xl">
             {layoutType === 'scattered' ? (
                 <div className="grid grid-cols-1 md:grid-cols-12 md:grid-rows-12 gap-4 h-auto md:h-[800px]">
                     {/* Image 1 - Top Leftish */}

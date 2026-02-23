@@ -49,12 +49,35 @@ export default defineType({
             options: { source: 'title' },
         }),
         defineField({
+            name: 'bannerType',
+            title: 'Loại Banner (Hình ảnh / Video)',
+            type: 'string',
+            options: {
+                list: [
+                    { title: 'Hình ảnh', value: 'image' },
+                    { title: 'Video', value: 'video' }
+                ],
+                layout: 'radio'
+            },
+            initialValue: 'image',
+        }),
+        defineField({
             name: 'mainImage',
             title: 'Ảnh đại diện',
+            description: 'Nếu chọn Banner là Video, ảnh này đóng vai trò làm Poster (ảnh hiển thị mồi trong lúc chờ load video).',
             type: 'image',
             options: {
                 hotspot: true,
             },
+        }),
+        defineField({
+            name: 'mainVideo',
+            title: 'Video đại diện (Banner)',
+            type: 'file',
+            options: {
+                accept: 'video/*'
+            },
+            hidden: ({ document }) => document?.bannerType !== 'video'
         }),
         defineField({
             name: 'content',

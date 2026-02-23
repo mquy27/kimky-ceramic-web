@@ -185,7 +185,9 @@ export const ALL_POSTS_QUERY = groq`
         title,
         description,
         "slug": slug.current,
+        bannerType,
         "mainImage": mainImage.asset->url,
+        "mainVideo": mainVideo.asset->url,
         _createdAt,
         isFeatured
     }
@@ -198,7 +200,9 @@ export const POST_DETAILS_QUERY = groq`
         title,
         description,
         "slug": slug.current,
+        bannerType,
         "mainImage": mainImage.asset->url,
+        "mainVideo": mainVideo.asset->url,
         _createdAt,
         content[]{
             ...,
@@ -206,7 +210,9 @@ export const POST_DETAILS_QUERY = groq`
                 content
             },
             _type == 'heroImage' => {
+                mediaType,
                 "image": image.asset->url,
+                "video": video.asset->url,
                 caption,
                 layout
             },

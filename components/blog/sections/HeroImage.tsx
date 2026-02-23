@@ -4,31 +4,46 @@ import Image from 'next/image';
 import { motion } from 'framer-motion';
 
 interface HeroImageProps {
-    image: string;
+    image?: string;
+    video?: string;
+    mediaType?: 'image' | 'video';
     caption?: string;
     layout?: 'full' | 'half';
 }
 
-export default function HeroImage({ image, caption, layout = 'full' }: HeroImageProps) {
-    if (!image) return null;
+export default function HeroImage({ image, video, mediaType = 'image', caption, layout = 'full' }: HeroImageProps) {
+    if (mediaType === 'image' && !image) return null;
+    if (mediaType === 'video' && !video) return null;
 
     return (
-        <section className={`my-8 ${layout === 'half' ? 'container mx-auto px-4 max-w-4xl' : 'w-full'}`}>
+        <section className={`mb-8 ${layout === 'half' ? 'w-full px-2.5' : 'w-full'}`}>
             <motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6 }}
-                className={`relative ${layout === 'half' ? 'aspect-[16/9]' : 'aspect-[21/9] md:aspect-[3/1]'} w-full`}
+                className={`relative ${layout === 'half' ? 'aspect-video' : 'aspect-[21/9] md:aspect-[3/1] h-svh'} w-full overflow-hidden`}
             >
-                <Image
-                    src={image}
-                    alt={caption || 'Hero Image'}
-                    fill
-                    className="object-cover lg:h-[900px] rounded-xl"
-                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
-                />
-                <div className="absolute inset-0 bg-black/20 rounded-xl pointer-events-none" />
+                {mediaType === 'image' && image && (
+                    <Image
+                        src={image}
+                        alt={caption || 'Hero Image'}
+                        fill
+                        className={`object-cover lg:h-[900px] ${layout === 'half' ? 'rounded-xl' : ''}`}
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
+                    />
+                )}
+                {mediaType === 'video' && video && (
+                    <video
+                        src={video}
+                        autoPlay
+                        loop
+                        muted
+                        playsInline
+                        className={`w-full h-full object-cover lg:h-[900px] ${layout === 'half' ? 'rounded-xl' : ''}`}
+                    />
+                )}
+                <div className={`absolute inset-0 bg-black/20 pointer-events-none ${layout === 'half' ? 'rounded-xl' : ''}`} />
             </motion.div>
         </section>
     );

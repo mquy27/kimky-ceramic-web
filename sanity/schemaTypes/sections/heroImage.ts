@@ -7,12 +7,35 @@ export default defineType({
     type: 'object',
     fields: [
         defineField({
+            name: 'mediaType',
+            title: 'Loại media',
+            type: 'string',
+            options: {
+                list: [
+                    { title: 'Hình ảnh', value: 'image' },
+                    { title: 'Video', value: 'video' },
+                ],
+                layout: 'radio',
+            },
+            initialValue: 'image',
+        }),
+        defineField({
             name: 'image',
             title: 'Ảnh chính',
             type: 'image',
             options: {
                 hotspot: true,
             },
+            hidden: ({ parent }) => parent?.mediaType === 'video',
+        }),
+        defineField({
+            name: 'video',
+            title: 'Video',
+            type: 'file',
+            options: {
+                accept: 'video/*',
+            },
+            hidden: ({ parent }) => parent?.mediaType !== 'video',
         }),
         defineField({
             name: 'caption',

@@ -11,7 +11,7 @@ export default function Footer() {
     const [isSupportOpen, setIsSupportOpen] = useState(false);
     const [isAboutOpen, setIsAboutOpen] = useState(false);
     return (
-        <footer className="bg-gray-200 py-16 px-4 min-[769px]:px-[120px] relative [text-shadow:0_2px_4px_rgb(0_0_0/1)]">
+        <footer className="bg-gray-200 mt-10 md:mt-16 py-16 px-4 min-[769px]:px-[120px] relative [text-shadow:0_2px_4px_rgb(0_0_0/1)]">
             <Image src={footerBg} alt="Footer Background" fill className="object-cover" priority />
             <div className="absolute inset-0 bg-black/40 z-10"></div>
             <div className="grid grid-cols-1 min-[769px]:grid-cols-12 gap-8 relative z-20">
