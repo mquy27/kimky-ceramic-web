@@ -233,3 +233,22 @@ export const POST_DETAILS_QUERY = groq`
         }
     }
 `
+
+// post pagination
+export const PAGINATED_POSTS_QUERY = groq`
+    *[_type == "post"] | order(_createdAt desc) [$start..$end] {
+        _id,
+        title,
+        description,
+        "slug": slug.current,
+        bannerType,
+        "mainImage": mainImage.asset->url,
+        "mainVideo": mainVideo.asset->url,
+        _createdAt,
+        isFeatured
+    }
+`
+
+export const PAGINATED_POSTS_COUNT_QUERY = groq`
+    count(*[_type == "post"])
+`

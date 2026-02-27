@@ -1,6 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
-import { ChevronRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
+
 interface BlogCardProps {
     post: any;
     aspectRatio?: string;
@@ -46,7 +47,7 @@ export default function BlogCard({ post, aspectRatio = "aspect-video", className
             {/* Content Wrapper - Standard Style for all cards */}
             <div className="relative flex items-end">
                 <div className="absolute left-0 bottom-0 pb-[2px] opacity-0 -translate-x-4 group-hover:translate-x-0 group-hover:opacity-100 transition-all duration-300">
-                    <ChevronRight className="w-6 h-6 md:w-6 md:h-6 lg:w-8 lg:h-8" />
+                    <ArrowRight className="w-6 h-6 md:w-6 md:h-6 lg:w-8 lg:h-8" />
                 </div>
                 <div className="flex flex-col gap-2 transition-transform duration-300 group-hover:translate-x-8 lg:group-hover:translate-x-10 w-full pr-8 lg:pr-10">
                     <span className="text-base text-secondary leading-normal line-clamp-2 pb-1">

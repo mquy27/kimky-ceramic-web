@@ -29,6 +29,7 @@ export default function HeroImage({ image, video, mediaType = 'image', caption, 
                         src={image}
                         alt={caption || 'Hero Image'}
                         fill
+                        priority
                         className={`object-cover lg:h-[900px] ${layout === 'half' ? 'rounded-xl' : ''}`}
                         sizes="(max-width: 768px) 100vw, (max-width: 1200px) 100vw, 100vw"
                     />
