@@ -10,6 +10,17 @@ import mosaicGallery from './sections/mosaicGallery'
 import quote from './sections/quote'
 import post from './post'
 
+// Home Page Schemas
+import homePage from './homePage'
+import homeHero from './homeBlocks/homeHero'
+import homeBanner from './homeBlocks/homeBanner'
+import homeMagazine from './homeBlocks/homeMagazine'
+import homeSplitBanner from './homeBlocks/homeSplitBanner'
+
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [product, category, productPage, collection, post, textBlock, heroImage, twoColumn, mosaicGallery, quote],
+  types: [
+    product, category, productPage, collection, post,
+    textBlock, heroImage, twoColumn, mosaicGallery, quote,
+    homePage, homeHero, homeBanner, homeMagazine, homeSplitBanner
+  ],
 }
