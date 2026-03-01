@@ -279,7 +279,10 @@ export const HOME_PAGE_QUERY = groq`
             _id,
             title,
             "slug": slug.current,
-            "imageUrl": mainImage.asset->url
+            bannerType,
+            "imageUrl": mainImage.asset->url,
+            "videoUrl": mainVideo.asset->url,
+            description
         }
       },
 

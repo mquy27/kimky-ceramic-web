@@ -6,53 +6,67 @@ export default function HeroBento({ data }: { data: any }) {
     if (!data) return null;
 
     return (
-        <section className="mb-8 md:mb-16">
-            <div className="grid grid-cols-1 md:grid-cols-12 gap-4 md:gap-8 h-auto md:h-[600px]">
-                {/* Cột trái: Văn bản */}
-                <div className="md:col-span-6 bg-[#F8F5F0] rounded-2xl flex flex-col justify-center items-start p-8 md:p-16 h-full"> {/* Match the color from the design */}
-                    <div className="w-16 h-16 bg-blue-900 rounded-full flex items-center justify-center mb-8 text-white font-bold text-2xl">
-                        K
-                    </div>
-                    <h1 className="text-5xl md:text-7xl font-bold text-blue-900 mb-6 font-serif">
+        <section className="mb-5 lg:mb-10">
+            <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 h-auto md:h-[500px]">
+                <div className="md:col-span-4 flex flex-col justify-center items-start h-full">
+                    <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-blue-900 mb-6 font-lora leading-tight italic">
                         {data.heading}
                     </h1>
-                    <p className="text-lg md:text-xl text-gray-700 mb-8 max-w-md font-light">
+                    <p className="text-base lg:text-2xl text-gray-700 mb-8 max-w-md font-noto-sans">
                         {data.subheading}
                     </p>
                     {data.buttonText && (
                         <Link
-                            href={data.buttonLink || "/product"}
-                            className="inline-flex items-center justify-center gap-2 bg-blue-900 hover:bg-blue-800 text-white rounded-full px-8 py-3 text-sm font-medium transition-colors"
+                            href={data.buttonLink || "/blog"}
+                            className="inline-flex group items-center justify-center gap-2 bg-blue-900 w-[200px] text-white rounded-full px-4 py-3 text-base lg:text-xl font-medium transition-colors"
                         >
                             {data.buttonText}
-                            <ArrowRight className="w-4 h-4" />
+                            <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-300" />
                         </Link>
                     )}
                 </div>
 
-                {/* Cột phải: Hình ảnh dọc */}
-                <div className="md:col-span-6 h-[400px] md:h-full rounded-2xl overflow-hidden relative group">
-                    {data.rightImageUrl ? (
-                        <>
-                            <Image
-                                src={data.rightImageUrl}
-                                alt={data.rightImageCaption || "Image"}
-                                fill
-                                className="object-cover group-hover:scale-105 transition-transform duration-700"
-                                priority
-                            />
-                            {/* Chữ nhỏ trên ảnh */}
+                {/* right col: product list */}
+                <div className="md:col-span-8 h-[390px] md:h-[500px] overflow-hidden relative">
+                    {data.topProducts && data.topProducts.length > 0 ? (
+                        <div className={`grid h-full gap-2 ${data.topProducts.length >= 2 ? 'grid-cols-2' : 'grid-cols-1'
+                            } ${data.topProducts.length >= 3 ? 'grid-rows-2' : 'grid-rows-1'
+                            }`}>
+                            {data.topProducts.slice(0, 4).map((product: any, index: number) => (
+                                <Link
+                                    key={product._id || index}
+                                    href={`/product/${product.categorySlug}/${product.slug}`}
+                                    className={`relative block group overflow-hidden rounded-xl ${data.topProducts.length === 3 && index === 0 ? 'col-span-2 row-span-1 md:col-span-1 md:row-span-2' : ''
+                                        } w-full h-full`}
+                                >
+                                    <Image
+                                        src={product.imageUrl}
+                                        alt={product.name || "Product Image"}
+                                        fill
+                                        className="object-cover"
+                                        priority={index === 0}
+                                    />
+                                    <div className="absolute inset-0 bg-linear-to-t from-black/30 to-transparent" />
+                                    <div className="absolute bottom-2 md:bottom-4 lg:bottom-6 left-2 md:left-4 lg:left-6 right-2 md:right-4 lg:right-6 z-10 transform opacity-100 transition-all duration-300">
+                                        <div className="px-4 py-2 rounded-xl flex items-center group">
+                                            <ArrowRight className="w-0 h-8 group-hover:w-8 text-white shrink-0 transition-all duration-300" />
+                                            <span className="font-medium text-white truncate text-lg md:text-2xl">{product.name}</span>
+
+                                        </div>
+                                    </div>
+                                </Link>
+                            ))}
                             {data.rightImageCaption && (
-                                <div className="absolute top-6 left-6 z-10">
-                                    <span className="bg-white/90 backdrop-blur text-sm px-4 py-2 font-medium rounded-full">
+                                <div className="absolute top-6 left-6 z-20 pointer-events-none">
+                                    <span className="bg-white/90 backdrop-blur text-sm px-4 py-2 font-medium rounded-full text-gray-900 shadow-sm">
                                         {data.rightImageCaption}
                                     </span>
                                 </div>
                             )}
-                        </>
+                        </div>
                     ) : (
-                        <div className="w-full h-full bg-gray-200 flex items-center justify-center">
-                            [Chưa có ảnh Hero]
+                        <div className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-500 rounded-2xl">
+                            [Chưa có sản phẩm]
                         </div>
                     )}
                 </div>
