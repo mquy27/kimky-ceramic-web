@@ -29,7 +29,7 @@ export default function WideBanner({ data }: { data: any }) {
                                     priority
                                 />
                             )}
-                            <div className='absolute inset-0 bg-black/10'></div>
+                            <div className='absolute inset-0 bg-linear-to-t from-black/50 to-transparent'></div>
                             <div className='absolute bottom-2 md:bottom-4 lg:bottom-6 left-2 md:left-4 lg:left-6 right-2 md:right-4 lg:right-6 z-10 transform opacity-100 transition-all duration-300'>
                                 <div className='px-4 py-2 rounded-xl flex items-center group'>
                                     <div className='flex flex-col gap-2 md:gap-4 w-full'>
