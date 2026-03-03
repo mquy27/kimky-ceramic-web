@@ -39,7 +39,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                 </button>
             )}
             <Link href={`/product/${product.categorySlug}/${product.slug}`} className="flex flex-col h-full w-full" itemProp="url" title={`Xem chi tiết ${product.name}`}>
-                <figure className="relative w-full aspect-4/5 md:aspect-3/4 overflow-hidden rounded-xl bg-secondary mb-3 m-0 shrink-0">
+                <figure className="relative w-full aspect-4/5 overflow-hidden rounded-xl bg-secondary mb-3 m-0 shrink-0">
                     {product.imageUrl ? (
                         <Image
                             src={product.imageUrl}
