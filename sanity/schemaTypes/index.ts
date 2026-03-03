@@ -17,10 +17,14 @@ import homeBanner from './homeBlocks/homeBanner'
 import homeMagazine from './homeBlocks/homeMagazine'
 import homeSplitBanner from './homeBlocks/homeSplitBanner'
 
+// Global settings
+import footerSettings from './global/footer'
+
 export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
     product, category, productPage, collection, post,
     textBlock, heroImage, twoColumn, mosaicGallery, quote,
-    homePage, homeHero, homeBanner, homeMagazine, homeSplitBanner
+    homePage, homeHero, homeBanner, homeMagazine, homeSplitBanner,
+    footerSettings
   ],
 }

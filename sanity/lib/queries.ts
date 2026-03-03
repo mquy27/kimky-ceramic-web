@@ -319,3 +319,32 @@ export const HOME_PAGE_QUERY = groq`
     }
   }
 `
+
+// query link cho navigation
+export const NAV_DROPDOWN_QUERY = groq`{
+    "categories": *[_type == "category"] | order(_createdAt desc)[0..4] { title, "slug": slug.current },
+    "collections": *[_type == "collection"] | order(_createdAt desc)[0..4] { title, "slug": slug.current }
+}`
+
+// query data cho Footer
+export const FOOTER_QUERY = groq`
+  *[_type == "footerSettings"][0] {
+    "backgroundImage": backgroundImage.asset->url,
+    "logo": logo.asset->url,
+    slogan,
+    phones,
+    email,
+    officeAddress,
+    officeLink,
+    factoryAddress,
+    factoryLink,
+    workshopAddress,
+    workshopLink,
+    facebook,
+    instagram,
+    tiktok,
+    zalo,
+    whatsapp,
+    copyright
+  }
+`
