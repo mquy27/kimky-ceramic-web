@@ -37,8 +37,8 @@ export default function Navbar() {
 
     const menuItems = [
         { label: "Câu chuyện", href: "/blog" },
-        { label: "Đặt riêng", href: "/custom" },
         { label: "Bộ sưu tập", href: "/product" },
+        { label: "Độc bản", href: "/custom" },
         { label: "Workshop", href: "/workshop" },
         {
             label: "Liên hệ",
@@ -109,7 +109,7 @@ export default function Navbar() {
                 </nav>
 
                 <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto'>
-                    <p className='text-secondary font-lora text-lg font-medium'>Made in VietNam</p>
+                    <p className='text-secondary font-lora text-lg font-medium'>Handmade in VietNam</p>
                 </div>
             </header>
 

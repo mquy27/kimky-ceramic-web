@@ -3,6 +3,7 @@ import { HOME_PAGE_QUERY } from "@/sanity/lib/queries";
 import HeroBento from "@/components/home/HeroBento";
 import WideBanner from "@/components/home/WideBanner";
 import MagazineGrid from "@/components/home/MagazineGrid";
+import NewArrivals from "@/components/home/NewArrivals";
 
 export default async function Home() {
     const { data } = await sanityFetch({ query: HOME_PAGE_QUERY });
@@ -25,6 +26,8 @@ export default async function Home() {
                         return <WideBanner key={index} data={section} />;
                     case 'homeMagazine':
                         return <MagazineGrid key={index} data={section} />;
+                    case 'homeSplitBanner':
+                        return <NewArrivals key={index} data={section} />;
                     default:
                         return null;
                 }

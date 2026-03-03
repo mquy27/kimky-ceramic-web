@@ -68,7 +68,7 @@ export default function ProductList({ initialProducts, categorySlug, collectionS
                     disabled={isLoading}
                     aria-label="Tải thêm sản phẩm"
 
-                    className="cursor-pointer text-secondary hover:text-black font-medium underline underline-offset-4 transition-colors duration-300 text-xl md:text-3xl flex items-center gap-2"
+                    className="cursor-pointer text-secondary font-bold hover:text-black underline underline-offset-4 transition-colors duration-300 text-xl md:text-3xl flex items-center gap-2"
                 >
                     {isLoading ? (
                         <>

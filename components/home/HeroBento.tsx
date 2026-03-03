@@ -6,7 +6,7 @@ export default function HeroBento({ data }: { data: any }) {
     if (!data) return null;
 
     return (
-        <section className="mb-5 lg:mb-10">
+        <section className="mb-5 lg:mb-10 font-noto-sans">
             <div className="grid grid-cols-1 md:grid-cols-12 gap-5 md:gap-10 h-auto md:h-[500px]">
                 <div className="md:col-span-4 flex flex-col justify-center items-start h-full">
                     <h1 className="text-4xl md:text-5xl lg:text-7xl font-bold text-blue-900 mb-6 font-lora leading-tight italic">
