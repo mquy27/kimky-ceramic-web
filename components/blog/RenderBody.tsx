@@ -21,11 +21,11 @@ export default function RenderBody({ content }: RenderBodyProps) {
 
                 switch (block._type) {
                     case 'textBlock':
-                        return <TextBlock key={key} content={block.content} />;
+                        return <TextBlock key={key} content={block.content} layout={block.layout} width={block.width} heading={block.heading} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} />;
                     case 'heroImage':
                         return <HeroImage key={key} mediaType={block.mediaType} video={block.video} image={block.image} caption={block.caption} layout={block.layout} />;
                     case 'twoColumn':
-                        return <TwoColumn key={key} title={block.title} content={block.content} image={block.image} reverse={block.reverse} />;
+                        return <TwoColumn key={key} title={block.title} content={block.content} image={block.image} reverse={block.reverse} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} />;
                     case 'mosaicGallery':
                         return <MosaicGallery key={key} images={block.images} layoutType={block.layoutType} />;
                     case 'quote':

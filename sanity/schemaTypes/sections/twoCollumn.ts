@@ -18,6 +18,39 @@ export default defineType({
             of: [{ type: 'block' }]
         }),
         defineField({
+            name: 'hasCta',
+            title: 'Kèm nút bấm / Link liên kết?',
+            type: 'boolean',
+            initialValue: false,
+        }),
+        defineField({
+            name: 'ctaText',
+            title: 'Chữ trên nút (Link Text)',
+            type: 'string',
+            hidden: ({ parent }) => !parent?.hasCta,
+        }),
+        defineField({
+            name: 'ctaUrl',
+            title: 'Đường dẫn (URL)',
+            type: 'string',
+            hidden: ({ parent }) => !parent?.hasCta,
+        }),
+        defineField({
+            name: 'ctaStyle',
+            title: 'Kiểu hiển thị Link',
+            type: 'string',
+            options: {
+                list: [
+                    { title: 'Dòng kẻ ngang có mũi tên (Giống IKEA)', value: 'arrowLine' },
+                    { title: 'Nút bấm tròn (Button)', value: 'button' },
+                    { title: 'Chữ gạch chân (Underline)', value: 'underline' }
+                ],
+                layout: 'radio'
+            },
+            initialValue: 'arrowLine',
+            hidden: ({ parent }) => !parent?.hasCta,
+        }),
+        defineField({
             name: 'image',
             title: 'Hình ảnh',
             type: 'image',

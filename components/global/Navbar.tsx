@@ -37,9 +37,30 @@ export default function Navbar() {
 
     const menuItems = [
         { label: "Câu chuyện", href: "/blog" },
+<<<<<<< Updated upstream
         { label: "Đặt riêng", href: "/custom" },
         { label: "Bộ sưu tập", href: "/product" },
         { label: "Workshop", href: "/workshop" },
+=======
+        {
+            label: "Bộ sưu tập",
+            href: "/product",
+            children: [
+                {
+                    label: "Danh mục",
+                    href: "/product",
+                    subItems: navData?.categories?.map((c: any) => ({ label: c.title, href: `/product/${c.slug}` })) || []
+                },
+                {
+                    label: "Bộ sưu tập nổi bật",
+                    href: "/product",
+                    subItems: navData?.collections?.map((c: any) => ({ label: c.title, href: `/collection/${c.slug}` })) || []
+                }
+            ]
+        },
+        { label: "Độc bản", href: "/blog/custom" },
+        { label: "Workshop", href: "/blog/workshop" },
+>>>>>>> Stashed changes
         {
             label: "Liên hệ",
             href: "/contact",

@@ -91,12 +91,17 @@ export default function Footer() {
                                 </Link>
                             </li>
                             <li>
+<<<<<<< Updated upstream
                                 <Link href="/product" className="text-white text-base hover:underline transition-colors">
                                     Bộ sưu tập
+=======
+                                <Link href="/blog/custom" className="text-white text-base hover:underline transition-colors">
+                                    Độc bản
+>>>>>>> Stashed changes
                                 </Link>
                             </li>
                             <li>
-                                <Link href="/workshop" className="text-white text-base hover:underline transition-colors">
+                                <Link href="/blog/workshop" className="text-white text-base hover:underline transition-colors">
                                     Workshop
                                 </Link>
                             </li>

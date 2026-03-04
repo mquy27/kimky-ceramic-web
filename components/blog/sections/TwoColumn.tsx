@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
+import CTAButton from './CTAButton';
 import { motion } from 'framer-motion';
 
 interface TwoColumnProps {
@@ -9,6 +10,10 @@ interface TwoColumnProps {
     content: any[];
     image: string;
     reverse?: boolean;
+    hasCta?: boolean;
+    ctaText?: string;
+    ctaUrl?: string;
+    ctaStyle?: 'arrowLine' | 'button' | 'underline';
 }
 
 const components: PortableTextComponents = {
@@ -17,7 +22,7 @@ const components: PortableTextComponents = {
     },
 };
 
-export default function TwoColumn({ title, content, image, reverse }: TwoColumnProps) {
+export default function TwoColumn({ title, content, image, reverse, hasCta, ctaText, ctaUrl, ctaStyle }: TwoColumnProps) {
     return (
         <div className="container mx-auto mt-5 md:mt-16 max-w-7xl">
             <div className={`flex flex-col p-2.5 md:flex-row gap-6 lg:gap-16 items-center ${reverse ? 'flex-col-reverse md:flex-row-reverse' : ''}`}>
@@ -28,6 +33,7 @@ export default function TwoColumn({ title, content, image, reverse }: TwoColumnP
                     <div className="text-gray-700 text-lg leading-relaxed">
                         <PortableText value={content} components={components} />
                     </div>
+                    {hasCta && ctaText && ctaUrl && <CTAButton ctaText={ctaText} ctaUrl={ctaUrl} ctaStyle={ctaStyle} />}
                 </div>
 
                 {/* Image */}

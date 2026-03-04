@@ -90,6 +90,7 @@ export default defineType({
                 { type: 'twoColumn' },
                 { type: 'mosaicGallery' },
                 { type: 'quote' },
+                { type: 'services' },
             ],
         }),
     ],
