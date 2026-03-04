@@ -7,7 +7,7 @@ const myPortableTextComponents: PortableTextComponents = {
         h2: ({ children }) => <h2 className="text-3xl md:text-4xl md:my-4 font-semibold text-gray-800 border-b pb-2">{children}</h2>,
         h3: ({ children }) => <h3 className="text-2xl md:text-3xl md:my-4 font-semibold text-gray-800">{children}</h3>,
         h4: ({ children }) => <h4 className="text-xl md:text-2xl md:my-4 font-medium text-gray-800">{children}</h4>,
-        normal: ({ children }) => <p className="leading-7 mb-4 text-gray-700 font-medium text-lg">{children}</p>,
+        normal: ({ children }) => <p className="leading-7 mb-4 text-gray-700 text-lg">{children}</p>,
         blockquote: ({ children }) => <blockquote className="border-l-4 pl-4 italic my-6 border-indigo-500 bg-gray-50 p-4 rounded-r-lg text-gray-700">{children}</blockquote>,
     },
     list: {

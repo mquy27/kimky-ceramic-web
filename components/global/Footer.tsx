@@ -6,24 +6,24 @@ import Image from "next/image";
 import { useState } from "react";
 import { Facebook, Instagram, ChevronDown } from 'lucide-react';
 
-export default function Footer() {
+export default function Footer({ data }: { data?: any }) {
     const [isWhyChooseOpen, setIsWhyChooseOpen] = useState(false);
     const [isSupportOpen, setIsSupportOpen] = useState(false);
     const [isAboutOpen, setIsAboutOpen] = useState(false);
     return (
         <footer className="bg-gray-200 mt-10 md:mt-16 py-16 px-4 min-[769px]:px-[120px] relative [text-shadow:0_2px_4px_rgb(0_0_0/1)]">
-            <Image src={footerBg} alt="Footer Background" fill className="object-cover" priority />
+            <Image src={data?.backgroundImage || footerBg} alt="Footer Background" fill className="object-cover" priority />
             <div className="absolute inset-0 bg-black/40 z-10"></div>
             <div className="grid grid-cols-1 min-[769px]:grid-cols-12 gap-8 relative z-20">
                 <div className="min-[769px]:col-span-5">
                     <div className="flex flex-col gap-5" itemScope itemType="https://schema.org/Organization">
                         <div className="flex flex-col gap-2.5">
                             <Link href="/" className="flex items-center justify-center min-[769px]:justify-start gap-2.5">
-                                <Image src={kimkylogo} alt="Kim Kỳ Ceramic Logo" width={60} height={60} itemProp="logo" />
+                                <Image src={data?.logo || kimkylogo} alt="Kim Kỳ Ceramic Logo" width={60} height={60} itemProp="logo" className="rounded-full" />
                                 <span className="text-4xl font-bold font-lora text-white" itemProp="name">Kimky Ceramic</span>
                             </Link>
                             <p className="text-white text-2xl text-center min-[769px]:text-start font-semibold" itemProp="description">
-                                Nghệ thuật - Ứng dụng - Phong cách
+                                {data?.slogan || "Nghệ thuật - Ứng dụng - Phong cách"}
                             </p>
                         </div>
                         <address className="space-y-1 not-italic">
@@ -31,34 +31,45 @@ export default function Footer() {
                             <div className="flex flex-col gap-1">
                                 <p className="text-base font-bold text-white">
                                     Số điện thoại:
-                                    <a href="tel:0901579990" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0901 579 990</a> -
-                                    <a href="tel:0936908590" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0936 908 590</a> -
-                                    <a href="tel:0789377666" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0789 377 666</a>
+                                    {data?.phones && data.phones.length > 0 ? (
+                                        data.phones.map((phone: string, index: number) => (
+                                            <span key={index}>
+                                                <a href={`tel:${phone.replace(/\s/g, '')}`} className="text-base text-gray-100 hover:underline" itemProp="telephone"> {phone}</a>
+                                                {index < data.phones.length - 1 && ' - '}
+                                            </span>
+                                        ))
+                                    ) : (
+                                        <>
+                                            <a href="tel:0901579990" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0901 579 990</a> -
+                                            <a href="tel:0936908590" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0936 908 590</a> -
+                                            <a href="tel:0789377666" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0789 377 666</a>
+                                        </>
+                                    )}
                                 </p>
                                 <p className="text-base text-white font-bold">
-                                    Email: <a href="mailto:kimkyceramic@gmail.com" className="text-base text-gray-100 hover:underline" itemProp="email">kimkyceramic@gmail.com</a>
+                                    Email: <a href={`mailto:${data?.email || 'kimkyceramic@gmail.com'}`} className="text-base text-gray-100 hover:underline" itemProp="email">{data?.email || 'kimkyceramic@gmail.com'}</a>
                                 </p>
                                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
                                     <p className="text-base text-white font-bold">
                                         Địa chỉ văn phòng:
-                                        <a href="https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9" target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
-                                            Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh
+                                        <a href={data?.officeLink || "https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9"} target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
+                                            {data?.officeAddress || 'Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh'}
                                         </a>
                                     </p>
                                 </div>
                                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
                                     <p className="text-base text-white font-bold">
                                         Địa chỉ xưởng sản xuất:
-                                        <a href="https://maps.app.goo.gl/QeBfYS8XRb6VngoK8" target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
-                                            123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh
+                                        <a href={data?.factoryLink || "https://maps.app.goo.gl/QeBfYS8XRb6VngoK8"} target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
+                                            {data?.factoryAddress || '123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh'}
                                         </a>
                                     </p>
                                 </div>
                                 <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
                                     <p className="text-base text-white font-bold">
                                         Địa chỉ workshop:
-                                        <a href="https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9" target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
-                                            Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh
+                                        <a href={data?.workshopLink || "https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9"} target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
+                                            {data?.workshopAddress || 'Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh'}
                                         </a>
                                     </p>
                                 </div>
@@ -91,13 +102,8 @@ export default function Footer() {
                                 </Link>
                             </li>
                             <li>
-<<<<<<< Updated upstream
-                                <Link href="/product" className="text-white text-base hover:underline transition-colors">
-                                    Bộ sưu tập
-=======
                                 <Link href="/blog/custom" className="text-white text-base hover:underline transition-colors">
                                     Độc bản
->>>>>>> Stashed changes
                                 </Link>
                             </li>
                             <li>
@@ -167,25 +173,35 @@ export default function Footer() {
 
             <div className="mt-12 pt-8 border-t border-white relative z-20">
                 <div className="flex flex-col gap-4 min-[769px]:flex-row justify-between items-center">
-                    <p className="text-white text-sm min-[769px]:text-base">© 2026 Kim Kỳ Ceramic. All rights reserved.</p>
+                    <p className="text-white text-sm min-[769px]:text-base">{data?.copyright || '© 2026 Kim Kỳ Ceramic. All rights reserved.'}</p>
                     <div className="flex flex-col min-[769px]:flex-row gap-4 items-center">
                         <p className="text-base text-white font-semibold min-[769px]:border-r border-white min-[769px]:pr-4">Theo dõi chúng tôi</p>
                         <div className="flex gap-4 items-center">
-                            <Link href="https://www.facebook.com/workshopgomkimky" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Facebook">
-                                <Facebook className="w-5 h-5" />
-                            </Link>
-                            <Link href="https://www.instagram.com/workshopgomkimky" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Instagram">
-                                <Instagram className="w-5 h-5" />
-                            </Link>
-                            <Link href="/" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Tiktok">
-                                <TiktokIcon className="w-5 h-5" />
-                            </Link>
-                            <Link href="https://zalo.me/0789377666" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Zalo">
-                                <ZaloIcon className="w-8 h-8" />
-                            </Link>
-                            <Link href="/" className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Whatsapp">
-                                <WhatsappIcon className="w-5 h-5" />
-                            </Link>
+                            {(data?.facebook || !data) && (
+                                <Link href={data?.facebook || "https://www.facebook.com/workshopgomkimky"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Facebook">
+                                    <Facebook className="w-5 h-5" />
+                                </Link>
+                            )}
+                            {(data?.instagram || !data) && (
+                                <Link href={data?.instagram || "https://www.instagram.com/workshopgomkimky"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Instagram">
+                                    <Instagram className="w-5 h-5" />
+                                </Link>
+                            )}
+                            {(data?.tiktok || !data) && (
+                                <Link href={data?.tiktok || "/"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Tiktok">
+                                    <TiktokIcon className="w-5 h-5" />
+                                </Link>
+                            )}
+                            {(data?.zalo || !data) && (
+                                <Link href={data?.zalo || "https://zalo.me/0789377666"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Zalo">
+                                    <ZaloIcon className="w-8 h-8" />
+                                </Link>
+                            )}
+                            {(data?.whatsapp || !data) && (
+                                <Link href={data?.whatsapp || "/"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Whatsapp">
+                                    <WhatsappIcon className="w-5 h-5" />
+                                </Link>
+                            )}
                         </div>
                     </div>
                 </div>

@@ -8,6 +8,7 @@ export function MosaicGalleryPreview(props: any) {
     // Helper to get URL
     const getUrl = (img: any) => {
         try {
+            if (img?._type === 'videoItem' && img?.videoFile?.asset) return urlFor(img.videoFile).width(150).height(150).url()
             if (img && img.asset) return urlFor(img).width(150).height(150).url()
         } catch (e) { }
         return null

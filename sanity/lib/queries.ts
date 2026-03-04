@@ -223,12 +223,32 @@ export const POST_DETAILS_QUERY = groq`
                 reverse
             },
             _type == 'mosaicGallery' => {
-                "images": images[].asset->url,
-                layoutType
+                "images": images[]{
+                    "url": coalesce(asset->url, videoFile.asset->url),
+                    _type,
+                    caption
+                },
+                layoutType,
+                singleLayout
             },
             _type == 'quote' => {
                 text,
                 author
+            },
+            _type == 'services' => {
+                serviceName,
+                description,
+                pricing,
+                ctaText,
+                workflow[]{
+                    title,
+                    description,
+                    duration,
+                    mediaType,
+                    "image": image.asset->url,
+                    "video": video.asset->url,
+                    reverse
+                }
             }
         }
     }
@@ -322,8 +342,8 @@ export const HOME_PAGE_QUERY = groq`
 
 // query link cho navigation
 export const NAV_DROPDOWN_QUERY = groq`{
-    "categories": *[_type == "category"] | order(_createdAt desc)[0..4] { title, "slug": slug.current },
-    "collections": *[_type == "collection"] | order(_createdAt desc)[0..4] { title, "slug": slug.current }
+    "categories": *[_type == "category"] | order(_createdAt desc)[0..4] { title, "slug": slug.current, "imageUrl": image.asset->url },
+    "collections": *[_type == "collection"] | order(_createdAt desc)[0..4] { title, "slug": slug.current, "imageUrl": image.asset->url }
 }`
 
 // query data cho Footer

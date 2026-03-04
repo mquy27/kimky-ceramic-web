@@ -6,7 +6,7 @@ import kimkyLogo from '@/public/kimky-logo.png';
 import { Menu, X, Phone, ArrowRight, Mail, MessageCircle, ChevronDown, ChevronUp, ArrowDown, Facebook, MessageSquare } from "lucide-react";
 import { useState, useEffect, useRef } from 'react';
 
-export default function Navbar() {
+export default function Navbar({ navData }: { navData?: any }) {
     const [open, setOpen] = useState(false);
     const [expandedItem, setExpandedItem] = useState<string | null>(null);
     const [isVisible, setIsVisible] = useState(true);
@@ -37,11 +37,6 @@ export default function Navbar() {
 
     const menuItems = [
         { label: "Câu chuyện", href: "/blog" },
-<<<<<<< Updated upstream
-        { label: "Đặt riêng", href: "/custom" },
-        { label: "Bộ sưu tập", href: "/product" },
-        { label: "Workshop", href: "/workshop" },
-=======
         {
             label: "Bộ sưu tập",
             href: "/product",
@@ -49,26 +44,25 @@ export default function Navbar() {
                 {
                     label: "Danh mục",
                     href: "/product",
-                    subItems: navData?.categories?.map((c: any) => ({ label: c.title, href: `/product/${c.slug}` })) || []
+                    subItems: navData?.categories?.map((c: any) => ({ label: c.title, href: `/product/${c.slug}`, imageUrl: c.imageUrl })) || []
                 },
                 {
                     label: "Bộ sưu tập nổi bật",
                     href: "/product",
-                    subItems: navData?.collections?.map((c: any) => ({ label: c.title, href: `/collection/${c.slug}` })) || []
+                    subItems: navData?.collections?.map((c: any) => ({ label: c.title, href: `/collection/${c.slug}`, imageUrl: c.imageUrl })) || []
                 }
             ]
         },
         { label: "Độc bản", href: "/blog/custom" },
         { label: "Workshop", href: "/blog/workshop" },
->>>>>>> Stashed changes
         {
             label: "Liên hệ",
             href: "/contact",
             children: [
-                { label: "Facebook", href: "https://www.facebook.com/workshopgomkimky", icon: <Facebook className="w-5 h-5" /> },
-                { label: "Whatsapp", href: "tel:0789377666", icon: <MessageSquare className="w-4 h-4" /> },
-                { label: "Zalo", href: "https://zalo.me/0789377666", icon: <MessageCircle className="w-4 h-4" /> },
-                { label: "Hotline", href: "tel:0789377666", icon: <Phone className="w-4 h-4" /> }
+                { label: "Facebook", href: "https://www.facebook.com/workshopgomkimky", icon: <Facebook className="w-5 h-5 text-blue-500" /> },
+                { label: "Whatsapp", href: "tel:0789377666", icon: <MessageSquare className="w-4 h-4 text-green-500" /> },
+                { label: "Zalo", href: "https://zalo.me/0789377666", icon: <MessageCircle className="w-4 h-4 text-blue-500" /> },
+                { label: "Hotline", href: "tel:0789377666", icon: <Phone className="w-4 h-4 text-green-500" /> }
             ]
         },
     ];
@@ -108,18 +102,47 @@ export default function Navbar() {
                                 </Link>
 
                                 {link.children && (
-                                    <ul className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left overflow-hidden z-[60]">
-                                        {link.children.map((child, index) => (
-                                            <li key={child.label} className={index !== 0 ? "border-t border-gray-100" : ""}>
+                                    <ul className="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left z-[60]">
+                                        {link.children.map((child: any, index: number) => (
+                                            <li key={child.label} className={`${index !== 0 ? "border-t border-gray-100" : ""} relative group/sub`}>
                                                 <Link
                                                     href={child.href}
-                                                    className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors font-medium text-sm"
+                                                    className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors rounded-xl font-medium text-sm w-full"
                                                 >
-                                                    <span className="text-button">
-                                                        {child.icon}
-                                                    </span>
-                                                    {child.label}
+                                                    {child.icon && (
+                                                        <span className="text-button shrink-0">
+                                                            {child.icon}
+                                                        </span>
+                                                    )}
+                                                    <span className="flex-1">{child.label}</span>
+                                                    {child.subItems && <ChevronDown className="w-4 h-4 -rotate-90 shrink-0" />}
                                                 </Link>
+
+                                                {child.subItems && child.subItems.length > 0 && (
+                                                    <ul className="absolute left-full top-0 w-64 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 transform origin-top-left overflow-hidden z-70 ml-1">
+                                                        {child.subItems.map((sub: any, subIndex: number) => (
+                                                            <li key={sub.label} className={subIndex !== 0 ? "border-t border-gray-100" : ""}>
+                                                                <Link
+                                                                    href={sub.href}
+                                                                    className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors font-medium text-sm"
+                                                                >
+                                                                    {sub.imageUrl && (
+                                                                        <div className="relative w-8 h-8 rounded overflow-hidden shrink-0">
+                                                                            <Image
+                                                                                src={sub.imageUrl}
+                                                                                alt={sub.label}
+                                                                                fill
+                                                                                sizes="32px"
+                                                                                className="object-cover"
+                                                                            />
+                                                                        </div>
+                                                                    )}
+                                                                    {sub.label}
+                                                                </Link>
+                                                            </li>
+                                                        ))}
+                                                    </ul>
+                                                )}
                                             </li>
                                         ))}
                                     </ul>
@@ -167,33 +190,76 @@ export default function Navbar() {
                             <li key={link.label} className="w-full">
                                 {link.children ? (
                                     <div className="w-full flex flex-col border-b mb-6">
-                                        <button
-                                            className="text-2xl flex items-center justify-between text-secondary font-noto-sans font-bold w-full px-4 py-2"
-                                            onClick={() => setExpandedItem(expandedItem === link.label ? null : link.label)}
-                                        >
-                                            {link.label}
-                                            {expandedItem === link.label ? (
-                                                <ArrowDown className="w-6 h-6" aria-hidden="true" />
-                                            ) : (
-                                                <ArrowRight className="w-6 h-6" aria-hidden="true" />
-                                            )}
-                                        </button>
+                                        <div className="text-2xl flex items-center justify-between text-secondary font-noto-sans font-bold w-full px-4 py-2">
+                                            <Link
+                                                href={link.href}
+                                                className="flex-1 text-left hover:text-black/70 transition-colors"
+                                                onClick={() => setOpen(false)}
+                                            >
+                                                {link.label}
+                                            </Link>
+                                            <button
+                                                className="p-2 -mr-2 cursor-pointer hover:bg-black/5 rounded-full transition-colors"
+                                                onClick={(e) => {
+                                                    e.preventDefault();
+                                                    e.stopPropagation();
+                                                    setExpandedItem(expandedItem === link.label ? null : link.label);
+                                                }}
+                                                aria-label={`Mở rộng ${link.label}`}
+                                            >
+                                                {expandedItem === link.label ? (
+                                                    <ArrowDown className="w-6 h-6" aria-hidden="true" />
+                                                ) : (
+                                                    <ArrowRight className="w-6 h-6" aria-hidden="true" />
+                                                )}
+                                            </button>
+                                        </div>
                                         <div className={`
-                                            flex flex-col overflow-hidden transition-all duration-300 ease-in-out
-                                            ${expandedItem === link.label ? 'max-h-48 opacity-100 mb-4' : 'max-h-0 opacity-0'}
+                                            flex flex-col overflow-y-auto transition-all duration-300 ease-in-out
+                                            ${expandedItem === link.label ? 'max-h-[50vh] opacity-100 mb-4' : 'max-h-0 opacity-0'}
                                         `}>
-                                            {link.children.map((child) => (
-                                                <Link
-                                                    key={child.label}
-                                                    href={child.href}
-                                                    className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-black/5 transition-colors font-medium text-xl"
-                                                    onClick={() => setOpen(false)}
-                                                >
-                                                    <span className="text-button">
-                                                        {child.icon}
-                                                    </span>
-                                                    {child.label}
-                                                </Link>
+                                            {link.children.map((child: any) => (
+                                                <div key={child.label} className="w-full flex flex-col">
+                                                    <Link
+                                                        href={child.href}
+                                                        className="flex items-center gap-3 px-6 py-3 text-secondary hover:bg-black/5 transition-colors font-semibold text-lg"
+                                                        onClick={() => { if (!child.subItems) setOpen(false); }}
+                                                    >
+                                                        {child.icon && (
+                                                            <span className="text-button shrink-0">
+                                                                {child.icon}
+                                                            </span>
+                                                        )}
+                                                        {child.label}
+                                                    </Link>
+                                                    {child.subItems && child.subItems.length > 0 && (
+                                                        <div className="flex flex-col pl-4 border-l-2 border-black/10 ml-6 mr-4 mb-2">
+                                                            {child.subItems.map((sub: any) => (
+                                                                <Link
+                                                                    key={sub.label}
+                                                                    href={sub.href}
+                                                                    className="flex items-center gap-3 px-4 py-2 text-secondary hover:bg-black/5 transition-colors font-normal text-base"
+                                                                    onClick={() => setOpen(false)}
+                                                                >
+                                                                    {sub.imageUrl ? (
+                                                                        <div className="relative w-6 h-6 rounded-md overflow-hidden shrink-0 shadow-sm border border-gray-100">
+                                                                            <Image
+                                                                                src={sub.imageUrl}
+                                                                                alt={sub.label}
+                                                                                fill
+                                                                                sizes="24px"
+                                                                                className="object-cover"
+                                                                            />
+                                                                        </div>
+                                                                    ) : (
+                                                                        <span className="text-black/30 w-6 flex justify-center">-</span>
+                                                                    )}
+                                                                    <span>{sub.label}</span>
+                                                                </Link>
+                                                            ))}
+                                                        </div>
+                                                    )}
+                                                </div>
                                             ))}
                                         </div>
                                     </div>

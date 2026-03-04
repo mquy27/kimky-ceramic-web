@@ -12,10 +12,17 @@ import services from './sections/services'
 import timeLine from './sections/timeLine'
 import post from './post'
 
+// Home Page Schemas
+import homePage from './homePage'
+import homeHero from './homeBlocks/homeHero'
+import homeBanner from './homeBlocks/homeBanner'
+import homeMagazine from './homeBlocks/homeMagazine'
+import homeSplitBanner from './homeBlocks/homeSplitBanner'
+
+// Global settings
+import footerSettings from './global/footer'
+
 export const schema: { types: SchemaTypeDefinition[] } = {
-<<<<<<< Updated upstream
-  types: [product, category, productPage, collection, post, textBlock, heroImage, twoColumn, mosaicGallery, quote],
-=======
   types: [
     product, category, productPage, collection, post,
     textBlock, heroImage, twoColumn, mosaicGallery, quote,
@@ -23,5 +30,4 @@ export const schema: { types: SchemaTypeDefinition[] } = {
     homePage, homeHero, homeBanner, homeMagazine, homeSplitBanner,
     footerSettings
   ],
->>>>>>> Stashed changes
 }

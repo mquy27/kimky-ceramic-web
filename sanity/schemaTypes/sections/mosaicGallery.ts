@@ -3,19 +3,67 @@ import { MosaicGalleryPreview } from '../../components/MosaicGalleryPreview'
 
 export default defineType({
     name: 'mosaicGallery',
-    title: 'Bộ 3 Ảnh (Mosaic)',
+    title: 'Bộ Ảnh / Video (Mosaic)',
     type: 'object',
     fields: [
         defineField({
             name: 'images',
-            title: 'Chọn đúng 3 ảnh',
+            title: 'Chọn 1, 2 hoặc 3 Ảnh / Video',
             type: 'array',
-            of: [{ type: 'image', options: { hotspot: true } }],
-            validation: (rule) => rule.required().min(3).max(3).error('Bắt buộc phải chọn đúng 3 ảnh để lên layout đẹp nhất.')
+            of: [
+                {
+                    type: 'image',
+                    options: { hotspot: true },
+                    title: 'Ảnh',
+                    fields: [
+                        defineField({
+                            name: 'caption',
+                            type: 'string',
+                            title: 'Mô tả (Caption)',
+                            description: 'Văn bản chú thích hiển thị dưới hoặc trên ảnh'
+                        })
+                    ]
+                },
+                {
+                    type: 'object',
+                    title: 'Video',
+                    name: 'videoItem',
+                    fields: [
+                        defineField({
+                            name: 'videoFile',
+                            type: 'file',
+                            title: 'File Video',
+                            options: { accept: 'video/*' }
+                        }),
+                        defineField({
+                            name: 'caption',
+                            type: 'string',
+                            title: 'Mô tả (Caption)',
+                            description: 'Văn bản chú thích hiển thị dưới hoặc trên video'
+                        })
+                    ]
+                }
+            ],
+            validation: (rule) => rule.required().min(1).max(3).error('Bắt buộc phải chọn tối thiểu 1 và tối đa 3 ảnh/video.')
+        }),
+        defineField({
+            name: 'singleLayout',
+            title: 'Layout khi có 1 Ảnh/Video',
+            type: 'string',
+            options: {
+                list: [
+                    { title: 'Nằm giữa (Full Width)', value: 'full' },
+                    { title: 'Nằm giữa (Rộng nửa)', value: 'center' },
+                    { title: 'Nằm trái (Rộng nửa)', value: 'left' },
+                    { title: 'Nằm phải (Rộng nửa)', value: 'right' }
+                ]
+            },
+            initialValue: 'full',
+            hidden: ({ parent }) => !parent?.images || parent.images.length !== 1
         }),
         defineField({
             name: 'layoutType',
-            title: 'Kiểu xếp',
+            title: 'Kiểu xếp khi có 3 Ảnh/Video',
             type: 'string',
             options: {
                 list: [
@@ -24,7 +72,8 @@ export default defineType({
                     { title: 'Bố cục tự do (Scattered)', value: 'scattered' }
                 ]
             },
-            initialValue: 'left-big'
+            initialValue: 'left-big',
+            hidden: ({ parent }) => !parent?.images || parent.images.length !== 3
         })
     ],
     components: {

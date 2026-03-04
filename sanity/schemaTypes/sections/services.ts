@@ -18,30 +18,6 @@ export default defineType({
             rows: 3,
         }),
         defineField({
-            name: 'pricing',
-            title: 'Thông tin giá cả',
-            type: 'object',
-            fields: [
-                defineField({
-                    name: 'price',
-                    title: 'Giá tiền',
-                    type: 'number',
-                }),
-                defineField({
-                    name: 'unit',
-                    title: 'Đơn vị tính',
-                    type: 'string',
-                    description: 'VD: /người, /buổi, /tác phẩm',
-                }),
-                defineField({
-                    name: 'priceNote',
-                    title: 'Ghi chú giá (nếu có)',
-                    type: 'string',
-                    description: 'VD: Đã bao gồm nguyên liệu và nước uống',
-                }),
-            ],
-        }),
-        defineField({
             name: 'workflow',
             title: 'Quy trình thực hiện (Timeline)',
             type: 'array',

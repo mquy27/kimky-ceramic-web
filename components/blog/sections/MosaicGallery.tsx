@@ -3,176 +3,209 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 
+export type MediaItem = string | { url: string; _type?: string; caption?: string };
+
 interface MosaicGalleryProps {
-    images: string[];
-    layoutType: 'left-big' | 'right-big' | 'scattered';
+    images?: MediaItem[];
+    layoutType?: 'left-big' | 'right-big' | 'scattered';
+    singleLayout?: 'full' | 'center' | 'left' | 'right';
 }
 
-export default function MosaicGallery({ images, layoutType }: MosaicGalleryProps) {
-    if (!images || images.length < 3) return null;
+const MediaComponent = ({ item, fill = true, className = '', sizes }: { item: MediaItem, fill?: boolean, className?: string, sizes?: string }) => {
+    const url = typeof item === 'string' ? item : item.url;
+    const isVideo = typeof item === 'object' && item._type === 'file' || url.match(/\.(mp4|webm|ogg)$/i);
+    const caption = typeof item === 'object' ? item.caption : undefined;
 
-    // Use only first 3 images
+    if (isVideo) {
+        return (
+            <video
+                src={url}
+                autoPlay
+                loop
+                muted
+                playsInline
+                className={`object-cover ${fill ? 'w-full h-full absolute inset-0' : 'w-full h-auto'} ${className}`}
+            />
+        );
+    }
+
+    return (
+        <Image
+            src={url}
+            alt={caption || "Gallery Media"}
+            fill={fill}
+            className={`object-cover ${className}`}
+            sizes={sizes}
+        />
+    );
+};
+
+const MosaicItem = ({ item, containerClassName, imageContainerClassName, sizes, delay = 0 }: { item: MediaItem, containerClassName: string, imageContainerClassName: string, sizes?: string, delay?: number }) => {
+    const caption = typeof item === 'object' ? item.caption : undefined;
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, ease: "easeOut", delay }}
+            className={`flex flex-col gap-3 md:gap-4 ${containerClassName}`}
+        >
+            <div className={imageContainerClassName}>
+                <MediaComponent item={item} sizes={sizes} />
+            </div>
+            {caption && (
+                <div className="text-gray-800 text-sm md:text-base leading-relaxed whitespace-pre-line mt-1">
+                    {caption}
+                </div>
+            )}
+        </motion.div>
+    );
+};
+
+export default function MosaicGallery({ images, layoutType = 'left-big', singleLayout = 'center' }: MosaicGalleryProps) {
+    if (!images || images.length === 0) return null;
+
+    // Use only first 3 items maximum
     const displayImages = images.slice(0, 3);
+    const count = displayImages.length;
+
+    // Setup classes for 1 item
+    let singleWrapperClasses = "flex w-full";
+    let singleContainerClasses = "w-full";
+    let singleImageContainerClasses = "relative w-full h-[400px] md:h-[600px] group overflow-hidden rounded-2xl shrink-0";
+
+    if (singleLayout === 'center') {
+        singleWrapperClasses = "flex w-full justify-center";
+        singleContainerClasses = "w-full md:w-1/2";
+    } else if (singleLayout === 'left') {
+        singleWrapperClasses = "flex w-full justify-start";
+        singleContainerClasses = "w-full md:w-1/2";
+    } else if (singleLayout === 'right') {
+        singleWrapperClasses = "flex w-full justify-end";
+        singleContainerClasses = "w-full md:w-1/2";
+    } else {
+        // full
+        singleWrapperClasses = "flex w-full";
+        singleContainerClasses = "w-full";
+        singleImageContainerClasses = "relative w-full h-[400px] md:h-[800px] group overflow-hidden rounded-2xl shrink-0";
+    }
 
     return (
         <div className="container mx-auto px-2.5 mt-5 md:mt-16 max-w-6xl">
-            {layoutType === 'scattered' ? (
-                <div className="grid grid-cols-1 md:grid-cols-12 md:grid-rows-12 gap-4 h-auto md:h-[800px]">
-                    {/* Image 1 - Top Leftish */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, ease: "easeOut" }}
-                        className="relative h-[300px] md:h-full w-full md:col-start-1 md:col-end-6 md:row-start-1 md:row-end-6 group overflow-hidden rounded-2xl md:translate-y-8"
-                    >
-                        <Image
-                            src={displayImages[0]}
-                            alt="Gallery 1"
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+            {count === 1 && (
+                <div className={singleWrapperClasses}>
+                    <MosaicItem
+                        item={displayImages[0]}
+                        containerClassName={singleContainerClasses}
+                        imageContainerClassName={singleImageContainerClasses}
+                        sizes="(max-width: 768px) 100vw, 100vw"
+                    />
+                </div>
+            )}
+
+            {count === 2 && (
+                <div className="flex flex-col md:flex-row gap-6 md:gap-4 h-auto">
+                    <MosaicItem
+                        item={displayImages[0]}
+                        containerClassName="w-full md:w-1/2 h-auto"
+                        imageContainerClassName="relative w-full h-[300px] md:h-[600px] group overflow-hidden rounded-2xl shrink-0"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                    />
+                    <MosaicItem
+                        item={displayImages[1]}
+                        containerClassName="w-full md:w-1/2 h-auto"
+                        imageContainerClassName="relative w-full h-[300px] md:h-[600px] group overflow-hidden rounded-2xl shrink-0"
+                        sizes="(max-width: 768px) 100vw, 50vw"
+                        delay={0.1}
+                    />
+                </div>
+            )}
+
+            {count === 3 && (
+                layoutType === 'scattered' ? (
+                    <div className="grid grid-cols-1 md:grid-cols-12 md:grid-rows-12 gap-8 md:gap-4 h-auto md:h-[800px]">
+                        {/* Image 1 - Top Leftish */}
+                        <MosaicItem
+                            item={displayImages[0]}
+                            containerClassName="md:col-start-1 md:col-end-6 md:row-start-1 md:row-end-6 md:translate-y-8 min-h-0"
+                            imageContainerClassName="relative h-[300px] md:h-auto w-full md:flex-1 group overflow-hidden rounded-2xl shrink-0 md:shrink"
                             sizes="(max-width: 768px) 100vw, 33vw"
                         />
-                    </motion.div>
 
-                    {/* Image 2 - Bottom Leftish */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                        className="relative h-[300px] md:h-full w-full md:col-start-2 md:col-end-7 md:row-start-7 md:row-end-13 group overflow-hidden rounded-2xl md:-translate-y-8"
-                    >
-                        <Image
-                            src={displayImages[1]}
-                            alt="Gallery 2"
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        {/* Image 2 - Bottom Leftish */}
+                        <MosaicItem
+                            item={displayImages[1]}
+                            containerClassName="md:col-start-2 md:col-end-7 md:row-start-7 md:row-end-13 md:-translate-y-8 min-h-0"
+                            imageContainerClassName="relative h-[300px] md:h-auto w-full md:flex-1 group overflow-hidden rounded-2xl shrink-0 md:shrink"
                             sizes="(max-width: 768px) 100vw, 33vw"
+                            delay={0.1}
                         />
-                    </motion.div>
 
-                    {/* Image 3 - Right Big */}
-                    <motion.div
-                        initial={{ opacity: 0, y: 30 }}
-                        whileInView={{ opacity: 1, y: 0 }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
-                        className="relative h-[300px] md:h-full w-full md:col-start-8 md:col-end-13 md:row-start-2 md:row-end-12 group overflow-hidden rounded-2xl shadow-xl z-10"
-                    >
-                        <Image
-                            src={displayImages[2]}
-                            alt="Gallery 3"
-                            fill
-                            className="object-cover transition-transform duration-500 group-hover:scale-105"
+                        {/* Image 3 - Right Big */}
+                        <MosaicItem
+                            item={displayImages[2]}
+                            containerClassName="md:col-start-8 md:col-end-13 md:row-start-2 md:row-end-12 min-h-0"
+                            imageContainerClassName="relative h-[300px] md:h-auto w-full md:flex-1 group overflow-hidden rounded-2xl shadow-xl shrink-0 md:shrink z-10"
                             sizes="(max-width: 768px) 100vw, 50vw"
+                            delay={0.2}
                         />
-                    </motion.div>
-                </div>
-            ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 h-auto md:h-[800px]">
-                    {layoutType === 'left-big' ? (
-                        <>
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, ease: "easeOut" }}
-                                className="relative h-[300px] md:h-full w-full group overflow-hidden rounded-2xl"
-                            >
-                                <Image
-                                    src={displayImages[0]}
-                                    alt="Gallery 1"
-                                    fill
-                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                    </div>
+                ) : (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-4 h-auto md:h-[800px]">
+                        {layoutType === 'left-big' ? (
+                            <>
+                                <MosaicItem
+                                    item={displayImages[0]}
+                                    containerClassName="h-auto md:h-full min-h-0"
+                                    imageContainerClassName="relative h-[300px] md:h-auto md:flex-1 w-full group overflow-hidden rounded-2xl shrink-0 md:shrink"
                                     sizes="(max-width: 768px) 100vw, 50vw"
                                 />
-                            </motion.div>
-                            <div className="flex flex-col gap-4 h-full">
-                                <motion.div
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                                    className="relative h-[200px] md:h-1/2 w-full group overflow-hidden rounded-2xl"
-                                >
-                                    <Image
-                                        src={displayImages[1]}
-                                        alt="Gallery 2"
-                                        fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                <div className="flex flex-col gap-8 md:gap-4 h-full min-h-0">
+                                    <MosaicItem
+                                        item={displayImages[1]}
+                                        containerClassName="h-auto md:flex-1 min-h-0"
+                                        imageContainerClassName="relative h-[200px] md:h-auto md:flex-1 w-full group overflow-hidden rounded-2xl shrink-0 md:shrink"
                                         sizes="(max-width: 768px) 100vw, 50vw"
+                                        delay={0.1}
                                     />
-                                </motion.div>
-                                <motion.div
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
-                                    className="relative h-[200px] md:h-1/2 w-full group overflow-hidden rounded-2xl"
-                                >
-                                    <Image
-                                        src={displayImages[2]}
-                                        alt="Gallery 3"
-                                        fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                    <MosaicItem
+                                        item={displayImages[2]}
+                                        containerClassName="h-auto md:flex-1 min-h-0"
+                                        imageContainerClassName="relative h-[200px] md:h-auto md:flex-1 w-full group overflow-hidden rounded-2xl shrink-0 md:shrink"
                                         sizes="(max-width: 768px) 100vw, 50vw"
+                                        delay={0.2}
                                     />
-                                </motion.div>
-                            </div>
-                        </>
-                    ) : (
-                        <>
-                            <div className="flex flex-col gap-4 h-full order-2 md:order-1">
-                                <motion.div
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.6, ease: "easeOut", delay: 0.1 }}
-                                    className="relative h-[200px] md:h-1/2 w-full group overflow-hidden rounded-2xl"
-                                >
-                                    <Image
-                                        src={displayImages[1]}
-                                        alt="Gallery 2"
-                                        fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                </div>
+                            </>
+                        ) : (
+                            <>
+                                <div className="flex flex-col gap-8 md:gap-4 h-full min-h-0 order-2 md:order-1">
+                                    <MosaicItem
+                                        item={displayImages[1]}
+                                        containerClassName="h-auto md:flex-1 min-h-0"
+                                        imageContainerClassName="relative h-[200px] md:h-auto md:flex-1 w-full group overflow-hidden rounded-2xl shrink-0 md:shrink"
                                         sizes="(max-width: 768px) 100vw, 50vw"
+                                        delay={0.1}
                                     />
-                                </motion.div>
-                                <motion.div
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ duration: 0.6, ease: "easeOut", delay: 0.2 }}
-                                    className="relative h-[200px] md:h-1/2 w-full group overflow-hidden rounded-2xl"
-                                >
-                                    <Image
-                                        src={displayImages[2]}
-                                        alt="Gallery 3"
-                                        fill
-                                        className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                    <MosaicItem
+                                        item={displayImages[2]}
+                                        containerClassName="h-auto md:flex-1 min-h-0"
+                                        imageContainerClassName="relative h-[200px] md:h-auto md:flex-1 w-full group overflow-hidden rounded-2xl shrink-0 md:shrink"
                                         sizes="(max-width: 768px) 100vw, 50vw"
+                                        delay={0.2}
                                     />
-                                </motion.div>
-                            </div>
-                            <motion.div
-                                initial={{ opacity: 0, y: 30 }}
-                                whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
-                                transition={{ duration: 0.6, ease: "easeOut" }}
-                                className="relative h-[300px] md:h-full w-full order-1 md:order-2 group overflow-hidden rounded-2xl"
-                            >
-                                <Image
-                                    src={displayImages[0]}
-                                    alt="Gallery 1"
-                                    fill
-                                    className="object-cover transition-transform duration-500 group-hover:scale-105"
+                                </div>
+                                <MosaicItem
+                                    item={displayImages[0]}
+                                    containerClassName="h-auto md:h-full min-h-0 order-1 md:order-2"
+                                    imageContainerClassName="relative h-[300px] md:h-auto md:flex-1 w-full group overflow-hidden rounded-2xl shrink-0 md:shrink"
                                     sizes="(max-width: 768px) 100vw, 50vw"
                                 />
-                            </motion.div>
-                        </>
-                    )}
-                </div>
+                            </>
+                        )}
+                    </div>
+                )
             )}
         </div>
     )

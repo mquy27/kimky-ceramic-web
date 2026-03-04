@@ -3,6 +3,7 @@ import HeroImage from "./sections/HeroImage";
 import TwoColumn from "./sections/TwoColumn";
 import MosaicGallery from "./sections/MosaicGallery";
 import Quote from "./sections/Quote";
+import Service from "./sections/Service";
 
 interface RenderBodyProps {
     content: any[];
@@ -27,9 +28,11 @@ export default function RenderBody({ content }: RenderBodyProps) {
                     case 'twoColumn':
                         return <TwoColumn key={key} title={block.title} content={block.content} image={block.image} reverse={block.reverse} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} />;
                     case 'mosaicGallery':
-                        return <MosaicGallery key={key} images={block.images} layoutType={block.layoutType} />;
+                        return <MosaicGallery key={key} images={block.images} layoutType={block.layoutType} singleLayout={block.singleLayout} />;
                     case 'quote':
                         return <Quote key={key} text={block.text} author={block.author} />;
+                    case 'services':
+                        return <Service key={key} serviceName={block.serviceName} description={block.description} pricing={block.pricing} workflow={block.workflow} ctaText={block.ctaText} />;
                     default:
                         // Useful for debugging if a new block type is added but not handled
                         console.warn('Unknown block type:', block._type);

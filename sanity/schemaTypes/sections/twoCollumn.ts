@@ -41,9 +41,9 @@ export default defineType({
             type: 'string',
             options: {
                 list: [
-                    { title: 'Dòng kẻ ngang có mũi tên (Giống IKEA)', value: 'arrowLine' },
-                    { title: 'Nút bấm tròn (Button)', value: 'button' },
-                    { title: 'Chữ gạch chân (Underline)', value: 'underline' }
+                    { title: 'Dòng kẻ ngang có mũi tên', value: 'arrowLine' },
+                    { title: 'Nút bấm tròn', value: 'button' },
+                    { title: 'Chữ gạch chân', value: 'underline' }
                 ],
                 layout: 'radio'
             },

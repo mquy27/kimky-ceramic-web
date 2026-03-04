@@ -11,8 +11,8 @@ export default defineType({
             type: 'string',
             options: {
                 list: [
-                    { title: 'Căn giữa - Dàn trải (Giống Ảnh 1)', value: 'centered' },
-                    { title: 'Căn trái - Chia cột (Giống Ảnh 2)', value: 'leftAligned' },
+                    { title: 'Căn giữa - Dàn trải', value: 'centered' },
+                    { title: 'Căn trái - Chia cột', value: 'leftAligned' },
                     { title: 'Tối giản (Minimal)', value: 'minimal' },
                 ],
                 layout: 'radio',
@@ -67,9 +67,9 @@ export default defineType({
             type: 'string',
             options: {
                 list: [
-                    { title: 'Dòng kẻ ngang có mũi tên (Giống IKEA)', value: 'arrowLine' },
-                    { title: 'Nút bấm tròn (Button)', value: 'button' },
-                    { title: 'Chữ gạch chân (Underline)', value: 'underline' }
+                    { title: 'Dòng kẻ ngang có mũi tên', value: 'arrowLine' },
+                    { title: 'Nút bấm tròn', value: 'button' },
+                    { title: 'Chữ gạch chân', value: 'underline' }
                 ],
                 layout: 'radio'
             },
