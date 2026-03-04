@@ -252,3 +252,99 @@ export const PAGINATED_POSTS_QUERY = groq`
 export const PAGINATED_POSTS_COUNT_QUERY = groq`
     count(*[_type == "post"])
 `
+
+// Query Trang Chủ (Page Builder)
+export const HOME_PAGE_QUERY = groq`
+  *[_type == "homePage"][0] {
+    title,
+    sections[] {
+      _type,
+      
+      _type == "homeHero" => {
+        heading,
+        subheading,
+        buttonText,
+        buttonLink,
+        rightImageCaption,
+        "topProducts": topProducts[]-> {
+            _id,
+            name,
+            "slug": slug.current,
+            "imageUrl": images[0].asset->url
+        }
+      },
+
+      _type == "homeBanner" => {
+        "post": selectedPost-> {
+            _id,
+            title,
+            "slug": slug.current,
+            bannerType,
+            "imageUrl": mainImage.asset->url,
+            "videoUrl": mainVideo.asset->url,
+            description
+        }
+      },
+
+      _type == "homeMagazine" => {
+        title,
+        layout,
+        "posts": selectedPosts[]-> {
+            _id,
+            title,
+            "slug": slug.current,
+            bannerType,
+            "imageUrl": mainImage.asset->url,
+            "videoUrl": mainVideo.asset->url,
+            description
+        }
+      },
+
+      _type == "homeSplitBanner" => {
+        heading,
+        subheading,
+        "patternUrl": patterns.asset->url,
+        "products": selectedProducts[]-> {
+          _id,
+          name,
+          "slug": slug.current,
+          "category": category->title,
+          "categorySlug": category->slug.current,
+          "imageUrl": images[0].asset->url,
+          isBestSeller,
+          specs,
+          price
+        }
+      }
+    }
+  }
+`
+
+// query link cho navigation
+export const NAV_DROPDOWN_QUERY = groq`{
+    "categories": *[_type == "category"] | order(_createdAt desc)[0..4] { title, "slug": slug.current },
+    "collections": *[_type == "collection"] | order(_createdAt desc)[0..4] { title, "slug": slug.current }
+}`
+
+// query data cho Footer
+export const FOOTER_QUERY = groq`
+  *[_type == "footerSettings"][0] {
+    "backgroundImage": backgroundImage.asset->url,
+    "logo": logo.asset->url,
+    slogan,
+    phones,
+    email,
+    officeAddress,
+    officeLink,
+    factoryAddress,
+    factoryLink,
+    workshopAddress,
+    workshopLink,
+    facebook,
+    instagram,
+    tiktok,
+    zalo,
+    whatsapp,
+    copyright
+  }
+`

@@ -38,8 +38,8 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                     <Eye className="w-4 h-4 md:w-5 md:h-5 text-gray-500" aria-hidden="true" />
                 </button>
             )}
-            <Link href={`/product/${product.categorySlug}/${product.slug}`} className="block h-full" itemProp="url" title={`Xem chi tiết ${product.name}`}>
-                <figure className="relative aspect-square overflow-hidden rounded-xl bg-secondary mb-3 m-0">
+            <Link href={`/product/${product.categorySlug}/${product.slug}`} className="flex flex-col h-full w-full" itemProp="url" title={`Xem chi tiết ${product.name}`}>
+                <figure className="relative w-full aspect-4/5 overflow-hidden rounded-xl bg-secondary mb-3 m-0 shrink-0">
                     {product.imageUrl ? (
                         <Image
                             src={product.imageUrl}
@@ -61,7 +61,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                         <h3 className="text-sm md:text-base lg:text-lg font-semibold text-secondary truncate" itemProp="name">
                             {product.name}
                         </h3>
-                        <p className="text-xs md:text-sm lg:text-base text-secondary" itemProp="category">
+                        <p className="text-xs md:text-sm lg:text-base text-secondary font-medium" itemProp="category">
                             {product.category}
                         </p>
                     </div>

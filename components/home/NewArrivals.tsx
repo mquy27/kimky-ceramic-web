@@ -1,0 +1,77 @@
+"use client"
+
+import Link from "next/link";
+import Image from 'next/image'
+import ProductCard from "../product/ProductCard";
+import { useRef } from "react";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+
+export default function NewArrivals({ data }: { data: any }) {
+    const scrollContainerRef = useRef<HTMLDivElement>(null);
+
+    if (!data) return null;
+
+    const scrollLeft = () => {
+        if (scrollContainerRef.current) {
+            scrollContainerRef.current.scrollBy({ left: -300, behavior: 'smooth' });
+        }
+    };
+
+    const scrollRight = () => {
+        if (scrollContainerRef.current) {
+            scrollContainerRef.current.scrollBy({ left: 300, behavior: 'smooth' });
+        }
+    };
+
+    return (
+        <section className="mb-5 lg:mb-10 relative">
+            <div className="relative w-full h-auto overflow-hidden rounded-xl p-4 lg:p-8">
+                <Image
+                    src={data.patternUrl}
+                    alt={data.title || 'Banner'}
+                    fill
+                    className="object-cover"
+                />
+                <div className="absolute inset-0 bg-black/50 z-0"></div>
+
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-4 relative z-10 w-full">
+                    <div className="col-span-1 md:col-span-4 flex flex-col items-start justify-center p-4 lg:p-0">
+                        <h2 className="text-3xl lg:text-5xl text-white font-bold mb-4">{data.heading}</h2>
+                        <p className="text-white text-base lg:text-lg opacity-90 max-w-sm">{data.subheading}</p>
+                    </div>
+
+                    <div className="col-span-1 md:col-span-8 w-full overflow-hidden h-auto relative flex flex-col">
+                        <div
+                            ref={scrollContainerRef}
+                            className="flex flex-row items-stretch overflow-x-auto overflow-y-hidden gap-5 pb-6 pt-2 w-full snap-x snap-mandatory [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
+                        >
+                            {data.products?.map((product: any) => (
+                                <div key={product._id} className="w-[200px] md:w-[250px] shrink-0 snap-start bg-white rounded-xl overflow-hidden [&_figure]:rounded-none! [&_figure]:mb-0! [&_a>div]:p-4 shadow-md">
+                                    <ProductCard product={product} />
+                                </div>
+                            ))}
+                        </div>
+
+                        {/* Pagination Buttons */}
+                        <div className="flex gap-3 justify-end md:pr-4">
+                            <button
+                                onClick={scrollLeft}
+                                aria-label="Cuộn trái"
+                                className="w-10 h-10 md:w-12 md:h-12 bg-[#dfa442] hover:bg-[#c68f35] rounded-full flex items-center justify-center text-white transition-colors cursor-pointer"
+                            >
+                                <ChevronLeft className="w-5 h-5 md:w-6 md:h-6" />
+                            </button>
+                            <button
+                                onClick={scrollRight}
+                                aria-label="Cuộn phải"
+                                className="w-10 h-10 md:w-12 md:h-12 bg-[#dfa442] hover:bg-[#c68f35] rounded-full flex items-center justify-center text-white transition-colors cursor-pointer"
+                            >
+                                <ChevronRight className="w-5 h-5 md:w-6 md:h-6" />
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    )
+}
