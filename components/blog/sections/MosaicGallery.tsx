@@ -146,7 +146,7 @@ export default function MosaicGallery({ images, layoutType = 'left-big', singleL
                         <MosaicItem
                             item={displayImages[2]}
                             containerClassName="md:col-start-8 md:col-end-13 md:row-start-2 md:row-end-12 min-h-0"
-                            imageContainerClassName="relative h-[300px] md:h-auto w-full md:flex-1 group overflow-hidden rounded-2xl shadow-xl shrink-0 md:shrink z-10"
+                            imageContainerClassName="relative h-[300px] md:h-auto w-full md:flex-1 group overflow-hidden rounded-2xl shrink-0 md:shrink"
                             sizes="(max-width: 768px) 100vw, 50vw"
                             delay={0.2}
                         />
