@@ -2,7 +2,7 @@
 import { useState } from "react";
 import BlogCard from "./BlogCard";
 import ScrollReveal from "../ui/ScrollReveal";
-import { fetchMorePosts } from "@/app/(site)/blog/action";
+import { fetchMorePosts } from "@/app/(site)/[locale]/blog/action";
 
 export default function BlogList({ initialPosts }: { initialPosts: any[] }) {
     const [posts, setPosts] = useState(initialPosts);

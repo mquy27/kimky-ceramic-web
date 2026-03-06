@@ -5,6 +5,12 @@ export default defineType({
     title: 'Sản phẩm',
     type: 'document',
     fields: [
+        defineField({
+            name: 'language',
+            type: 'string',
+            readOnly: true,
+            hidden: true,
+        }),
         //tag - category
         defineField({
             name: 'category',

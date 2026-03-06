@@ -5,8 +5,12 @@ import Image from 'next/image';
 import kimkyLogo from '@/public/kimky-logo.png';
 import { Menu, X, Phone, ArrowRight, Mail, MessageCircle, ChevronDown, ChevronUp, ArrowDown, Facebook, MessageSquare } from "lucide-react";
 import { useState, useEffect, useRef } from 'react';
+import LanguageSwitcher from './LanguageSwitcher';
+
+import { useTranslations } from 'next-intl';
 
 export default function Navbar({ navData }: { navData?: any }) {
+    const t = useTranslations('Navbar');
     const [open, setOpen] = useState(false);
     const [expandedItem, setExpandedItem] = useState<string | null>(null);
     const [isVisible, setIsVisible] = useState(true);
@@ -36,27 +40,27 @@ export default function Navbar({ navData }: { navData?: any }) {
     }, []);
 
     const menuItems = [
-        { label: "Câu chuyện", href: "/blog" },
+        { label: t('blog'), href: "/blog" },
         {
-            label: "Bộ sưu tập",
+            label: t('collections'),
             href: "/product",
             children: [
                 {
-                    label: "Danh mục",
+                    label: t('category'),
                     href: "/product",
                     subItems: navData?.categories?.map((c: any) => ({ label: c.title, href: `/product/${c.slug}`, imageUrl: c.imageUrl })) || []
                 },
                 {
-                    label: "Bộ sưu tập nổi bật",
+                    label: t('featuredCollection'),
                     href: "/product",
                     subItems: navData?.collections?.map((c: any) => ({ label: c.title, href: `/collection/${c.slug}`, imageUrl: c.imageUrl })) || []
                 }
             ]
         },
-        { label: "Độc bản", href: "/blog/custom" },
-        { label: "Workshop", href: "/blog/workshop" },
+        { label: t('custom'), href: "/blog/custom" },
+        { label: t('workshop'), href: "/blog/workshop" },
         {
-            label: "Liên hệ",
+            label: t('contact'),
             href: "/contact",
             children: [
                 { label: "Facebook", href: "https://www.facebook.com/workshopgomkimky", icon: <Facebook className="w-5 h-5 text-blue-500" /> },
@@ -152,8 +156,9 @@ export default function Navbar({ navData }: { navData?: any }) {
                     </ul>
                 </nav>
 
-                <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto'>
+                <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto gap-2'>
                     <p className='text-secondary font-lora text-lg font-medium'>Made in VietNam</p>
+                    <LanguageSwitcher />
                 </div>
             </header>
 
@@ -175,6 +180,7 @@ export default function Navbar({ navData }: { navData?: any }) {
                 aria-label="Mobile Navigation Menu"
             >
                 <div className="flex justify-end py-6 px-2">
+                    <LanguageSwitcher />
                     <button
                         onClick={() => setOpen(false)}
                         className="text-secondary p-2 hover:bg-black/5 rounded-full transition-colors"

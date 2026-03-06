@@ -14,22 +14,27 @@ import { Metadata } from "next";
 export const revalidate = 60;
 
 interface ProductPageProps {
+    params: Promise<{ locale: string }>
     searchParams: Promise<{ [key: string]: string | string[] | undefined }>
 }
 
-export async function generateMetadata({ searchParams }: ProductPageProps): Promise<Metadata> {
+export async function generateMetadata({ searchParams, params }: ProductPageProps): Promise<Metadata> {
     const resolvedSearchParams = await searchParams;
+    const { locale } = await params;
     const categorySlug = typeof resolvedSearchParams.category === 'string' ? resolvedSearchParams.category : null;
     const collectionSlug = typeof resolvedSearchParams.collection === 'string' ? resolvedSearchParams.collection : null;
     const searchSlug = typeof resolvedSearchParams.search === 'string' ? resolvedSearchParams.search : null;
 
     const query = groq`{
-        "category": *[_type == "category" && slug.current == $categorySlug][0].title,
-        "collection": *[_type == "collection" && slug.current == $collectionSlug][0].title,
-        "settings": *[_type == "productPage"][0] { title, description, "image": bannerImage.asset->url }
+        "category": *[_type == "category" && slug.current == $categorySlug && language == $locale][0].title,
+        "collection": *[_type == "collection" && slug.current == $collectionSlug && language == $locale][0].title,
+        "settings": coalesce(
+            *[_type == "productPage" && language == $locale][0],
+            *[_type == "productPage"][0]
+        ) { title, description, "image": bannerImage.asset->url }
     }`;
 
-    const data = await client.fetch(query, { categorySlug, collectionSlug });
+    const data = await client.fetch(query, { categorySlug, collectionSlug, locale });
 
     let title = data.settings?.title || "Sản phẩm";
     const description = data.settings?.description || "Danh sách sản phẩm gốm sứ thủ công Kim Kỳ Ceramics.";
@@ -55,8 +60,10 @@ export async function generateMetadata({ searchParams }: ProductPageProps): Prom
     }
 }
 
-export default async function ProductPage({ searchParams }: ProductPageProps) {
+export default async function ProductPage({ searchParams, params }: ProductPageProps) {
     const resolvedSearchParams = await searchParams;
+    const { locale } = await params;
+
     const rawCategory = resolvedSearchParams.category;
     const categorySlug = (typeof rawCategory === 'string' && rawCategory !== '') ? rawCategory : null;
 
@@ -66,8 +73,8 @@ export default async function ProductPage({ searchParams }: ProductPageProps) {
     const rawSearch = resolvedSearchParams.search;
     const searchSlug = (typeof rawSearch === 'string' && rawSearch !== '') ? rawSearch : null;
 
-    const { settings, categories, collections } = await client.fetch(PRODUCT_PAGE_INITIAL_QUERY);
-    const initialProducts = await client.fetch(PRODUCT_LIST_QUERY, { categorySlug, collectionSlug, searchSlug, start: 0, end: 8 });
+    const { settings, categories, collections } = await client.fetch(PRODUCT_PAGE_INITIAL_QUERY, { locale });
+    const initialProducts = await client.fetch(PRODUCT_LIST_QUERY, { categorySlug, collectionSlug, searchSlug, start: 0, end: 8, locale });
 
     return (
         <div className="font-noto-sans">

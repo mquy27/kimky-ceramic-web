@@ -1,0 +1,18 @@
+{
+    "Navbar": {
+        "home": "Home",
+        "products": "Products",
+        "collections": "Collections",
+        "blog": "Our Story",
+        "about": "About Us",
+        "contact": "Contact",
+        "custom": "Custom Art",
+        "workshop": "Workshop",
+        "category": "Categories",
+        "featuredCollection": "Featured Collections"
+    },
+    "LanguageSwitcher": {
+        "vi": "VN",
+        "en": "EN"
+    }
+}

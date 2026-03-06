@@ -1,0 +1,18 @@
+{
+    "Navbar": {
+        "home": "Trang chủ",
+        "products": "Sản phẩm",
+        "collections": "Bộ sưu tập",
+        "blog": "Câu chuyện",
+        "about": "Giới thiệu",
+        "contact": "Liên hệ",
+        "custom": "Độc bản",
+        "workshop": "Workshop",
+        "category": "Danh mục",
+        "featuredCollection": "Bộ sưu tập nổi bật"
+    },
+    "LanguageSwitcher": {
+        "vi": "VN",
+        "en": "EN"
+    }
+}
