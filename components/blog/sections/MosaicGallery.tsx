@@ -128,7 +128,7 @@ export default function MosaicGallery({ images, layoutType = 'left-big', singleL
                         {/* Image 1 - Top Leftish */}
                         <MosaicItem
                             item={displayImages[0]}
-                            containerClassName="md:col-start-1 md:col-end-6 md:row-start-1 md:row-end-6 md:translate-y-8 min-h-0"
+                            containerClassName="md:col-start-1 md:col-end-6 md:row-start-1 md:row-end-7 md:translate-y-8 min-h-0"
                             imageContainerClassName="relative h-[300px] md:h-auto w-full md:flex-1 group overflow-hidden rounded-2xl shrink-0 md:shrink"
                             sizes="(max-width: 768px) 100vw, 33vw"
                         />
@@ -136,7 +136,7 @@ export default function MosaicGallery({ images, layoutType = 'left-big', singleL
                         {/* Image 2 - Bottom Leftish */}
                         <MosaicItem
                             item={displayImages[1]}
-                            containerClassName="md:col-start-2 md:col-end-7 md:row-start-7 md:row-end-13 md:-translate-y-8 min-h-0"
+                            containerClassName="md:col-start-2 md:col-end-7 md:row-start-8 md:row-end-13 md:-translate-y-8 min-h-0"
                             imageContainerClassName="relative h-[300px] md:h-auto w-full md:flex-1 group overflow-hidden rounded-2xl shrink-0 md:shrink"
                             sizes="(max-width: 768px) 100vw, 33vw"
                             delay={0.1}

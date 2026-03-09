@@ -29,7 +29,7 @@ export default function CTAButton({ ctaText, ctaUrl, ctaStyle = 'arrowLine' }: C
 
     if (ctaStyle === 'button') {
         return (
-            <div className="mt-8">
+            <div className="mt-8 flex justify-center w-full">
                 <Link href={formattedUrl} className="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-medium rounded-full text-white bg-black cursor-pointer">
                     {ctaText}
                 </Link>
