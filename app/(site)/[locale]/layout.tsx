@@ -15,8 +15,8 @@ export default async function SiteLayout({
 }) {
     const { locale } = await params;
     const [navResponse, footerResponse] = await Promise.all([
-        sanityFetch({ query: NAV_DROPDOWN_QUERY }),
-        sanityFetch({ query: FOOTER_QUERY })
+        sanityFetch({ query: NAV_DROPDOWN_QUERY, params: { locale } }),
+        sanityFetch({ query: FOOTER_QUERY, params: { locale } })
     ]);
 
     const messages = await getMessages();

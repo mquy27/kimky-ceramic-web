@@ -1,12 +1,12 @@
 
 import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import { NEW_COLLECTIONS_QUERY } from "@/sanity/lib/queries";
 import { client } from "@/sanity/lib/client";
 import { ChevronRight } from "lucide-react";
 
-export default async function CollectionList() {
-    const collections = await client.fetch(NEW_COLLECTIONS_QUERY);
+export default async function CollectionList({ locale = "vi" }: { locale?: string }) {
+    const collections = await client.fetch(NEW_COLLECTIONS_QUERY, { locale });
 
     if (collections.length < 3) return null;
 

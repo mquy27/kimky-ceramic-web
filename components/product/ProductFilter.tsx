@@ -1,6 +1,7 @@
 "use client"
 
 import { useRouter, useSearchParams } from "next/navigation"
+import { useLocale } from "next-intl"
 import { ChevronDown, Search, X } from "lucide-react"
 import { useState, useRef, useEffect } from "react"
 import { Filter } from "lucide-react"
@@ -65,6 +66,8 @@ export default function ProductFilter({ categories, collections, activeCategoryS
         };
     }, [openDropdown]);
 
+    const locale = useLocale();
+
     const updateParams = (key: 'category' | 'collection' | 'search', value: string | null) => {
         const params = new URLSearchParams(searchParams.toString());
 
@@ -73,7 +76,7 @@ export default function ProductFilter({ categories, collections, activeCategoryS
         } else {
             params.delete(key);
         }
-        router.push(`/product?${params.toString()}`, { scroll: false });
+        router.push(`/${locale}/product?${params.toString()}`, { scroll: false });
         setOpenDropdown(null);
     };
 

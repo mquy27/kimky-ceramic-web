@@ -13,12 +13,13 @@ interface ProductDetailPageProps {
     params: Promise<{
         category: string;
         slug: string;
+        locale: string;
     }>
 }
 
 export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
-    const { slug } = await params;
-    const product = await client.fetch(PRODUCT_DETAILS_QUERY, { slug });
+    const { slug, locale } = await params;
+    const product = await client.fetch(PRODUCT_DETAILS_QUERY, { slug, locale });
     const images = product.images || [];
 
     if (!product) {
@@ -111,7 +112,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                     </div>
                 </div>
             </div>
-            <SimilarProduct categorySlug={product.categorySlug} currentSlug={product.slug} />
+            <SimilarProduct categorySlug={product.categorySlug} currentSlug={product.slug} locale={locale} />
         </div>
     );
 }

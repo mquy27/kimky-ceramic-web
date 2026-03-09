@@ -8,16 +8,17 @@ import Link from 'next/link';
 import { ArrowLeft } from 'lucide-react';
 
 interface BlogPostProps {
-    params: {
+    params: Promise<{
         slug: string;
-    }
+        locale: string;
+    }>
 }
 
 export async function generateMetadata({ params }: BlogPostProps) {
-    const { slug } = await params;
+    const { slug, locale } = await params;
     const { data: post } = await sanityFetch({
         query: POST_DETAILS_QUERY,
-        params: { slug }
+        params: { slug, locale }
     });
 
     if (!post) {
@@ -32,10 +33,10 @@ export async function generateMetadata({ params }: BlogPostProps) {
 }
 
 export default async function BlogPostPage({ params }: BlogPostProps) {
-    const { slug } = await params;
+    const { slug, locale } = await params;
     const { data: post } = await sanityFetch({
         query: POST_DETAILS_QUERY,
-        params: { slug }
+        params: { slug, locale }
     });
 
     if (!post) {

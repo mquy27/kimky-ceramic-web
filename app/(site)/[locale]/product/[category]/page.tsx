@@ -8,13 +8,13 @@ import { notFound } from "next/navigation";
 
 const CATEGORY_TITLE_QUERY = `*[_type == "category" && slug.current == $slug][0].title`;
 
-export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
-    const { category } = await params;
+export default async function CategoryPage({ params }: { params: Promise<{ category: string, locale: string }> }) {
+    const { category, locale } = await params;
 
     // Fetch Category Title & Products song song
     const [categoryTitle, initialProducts] = await Promise.all([
         client.fetch(CATEGORY_TITLE_QUERY, { slug: category }),
-        client.fetch(PRODUCT_LIST_QUERY, { categorySlug: category, collectionSlug: null, searchSlug: null, start: 0, end: 8 })
+        client.fetch(PRODUCT_LIST_QUERY, { categorySlug: category, collectionSlug: null, searchSlug: null, start: 0, end: 8, locale })
     ]);
 
     if (!categoryTitle) return notFound();

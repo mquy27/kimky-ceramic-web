@@ -5,8 +5,9 @@ import WideBanner from "@/components/home/WideBanner";
 import MagazineGrid from "@/components/home/MagazineGrid";
 import NewArrivals from "@/components/home/NewArrivals";
 
-export default async function Home() {
-    const { data } = await sanityFetch({ query: HOME_PAGE_QUERY });
+export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
+    const { data } = await sanityFetch({ query: HOME_PAGE_QUERY, params: { locale } });
 
     if (!data) {
         return (

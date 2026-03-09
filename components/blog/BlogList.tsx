@@ -1,10 +1,12 @@
 "use client"
 import { useState } from "react";
+import { useLocale } from "next-intl";
 import BlogCard from "./BlogCard";
 import ScrollReveal from "../ui/ScrollReveal";
 import { fetchMorePosts } from "@/app/(site)/[locale]/blog/action";
 
 export default function BlogList({ initialPosts }: { initialPosts: any[] }) {
+    const locale = useLocale();
     const [posts, setPosts] = useState(initialPosts);
     const [hasMore, setHasMore] = useState(initialPosts.length === 9); // initially true if we loaded 9 posts
     const [isLoading, setIsLoading] = useState(false);
@@ -14,7 +16,7 @@ export default function BlogList({ initialPosts }: { initialPosts: any[] }) {
         setIsLoading(true);
         try {
             const currentLength = posts.length;
-            const newPosts = await fetchMorePosts(currentLength, currentLength + 8); // +8 as index runs inclusive or length changes (same as end = start + limit - 1; where limit=9)
+            const newPosts = await fetchMorePosts(currentLength, currentLength + 8, locale); // +8 as index runs inclusive or length changes (same as end = start + limit - 1; where limit=9)
             // wait, if currentLength is 9, next chunk is [9..17] -> 9 items.
 
             if (newPosts.length === 0) {

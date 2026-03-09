@@ -5,9 +5,10 @@ import { client } from "@/sanity/lib/client"
 interface ProductRelatedProps {
     categorySlug: string;
     currentSlug: string;
+    locale: string;
 }
-export default async function SimilarProduct({ categorySlug, currentSlug }: ProductRelatedProps) {
-    const products = await client.fetch(RELATED_PRODUCTS_QUERY, { categorySlug, currentSlug });
+export default async function SimilarProduct({ categorySlug, currentSlug, locale }: ProductRelatedProps) {
+    const products = await client.fetch(RELATED_PRODUCTS_QUERY, { categorySlug, currentSlug, locale });
     if (products.length === 0) return null;
     return (
         <section aria-labelledby="similar-products-title" className="container mx-auto mt-10 md:mt-20 lg:mt-28 flex flex-col items-start justify-start gap-3 md:gap-8">

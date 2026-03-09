@@ -5,9 +5,9 @@ import Breadcrumb from "@/components/shared/Breadcrumb";
 import ProductList from "@/components/product/ProductList";
 import { Suspense } from "react";
 
-export default async function CollectionPage({ params }: { params: Promise<{ slug: string }> }) {
-    const { slug } = await params;
-    const data = await client.fetch(COLLECTION_PAGE_QUERY, { slug });
+export default async function CollectionPage({ params }: { params: Promise<{ slug: string, locale: string }> }) {
+    const { slug, locale } = await params;
+    const data = await client.fetch(COLLECTION_PAGE_QUERY, { slug, locale });
     const { collection: collectionInfo, products } = data || {};
 
     if (!collectionInfo) return notFound();

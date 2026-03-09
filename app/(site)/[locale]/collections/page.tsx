@@ -8,8 +8,9 @@ import { ChevronRight } from "lucide-react";
 
 export const revalidate = 60;
 
-export default async function allCollectionsPage() {
-    const collections = await client.fetch(ALL_COLLECTIONS_QUERY);
+export default async function allCollectionsPage({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
+    const collections = await client.fetch(ALL_COLLECTIONS_QUERY, { locale });
 
     return (
         <div className="container mx-auto px-2.5 md:px-5 lg:px-30 py-8">

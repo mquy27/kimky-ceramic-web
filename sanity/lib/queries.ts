@@ -2,7 +2,7 @@ import { groq } from "next-sanity";
 
 // 1. Danh sách tất cả product
 export const ALL_PRODUCTS_QUERY = groq`
-    *[_type == "product" && language == $locale] | order(_createdAt desc) {
+    *[_type == "product" && (language == $locale || !defined(language))] | order(_createdAt desc) {
         _id,
         name,
         "slug": slug.current,
@@ -16,7 +16,7 @@ export const ALL_PRODUCTS_QUERY = groq`
 
 // 2. Lấy chi tiết product
 export const PRODUCT_DETAILS_QUERY = groq`
-    *[_type == "product" && slug.current == $slug][0] {
+    *[_type == "product" && (language == $locale || !defined(language)) && slug.current == $slug][0] {
         _id,
         name,
         "slug": slug.current,
@@ -31,7 +31,7 @@ export const PRODUCT_DETAILS_QUERY = groq`
 
 // 3. Lấy danh sách các sản phẩm topbestseller
 export const BEST_SELLER_PRODUCTS_QUERY = groq`
-    *[_type == "product" && isBestSeller == true] | order(_createdAt desc) {
+    *[_type == "product" && (language == $locale || !defined(language)) && isBestSeller == true] | order(_createdAt desc) {
         _id,
         name,
         "slug": slug.current,
@@ -46,7 +46,7 @@ export const BEST_SELLER_PRODUCTS_QUERY = groq`
 // 4. Lấy dữ liệu cho trang Product Page (gồm settings và list products có filter)
 // Query riêng cho ProductList component để hỗ trợ Suspense
 export const PRODUCT_LIST_QUERY = groq`
-    *[_type == "product" && language == $locale && ($categorySlug == null || category->slug.current == $categorySlug) && ($collectionSlug == null || collection->slug.current == $collectionSlug) && ($searchSlug == null || name match $searchSlug + "*")] | order(_createdAt desc) [$start..$end] {
+    *[_type == "product" && (language == $locale || !defined(language)) && ($categorySlug == null || category->slug.current == $categorySlug) && ($collectionSlug == null || collection->slug.current == $collectionSlug) && ($searchSlug == null || name match $searchSlug + "*")] | order(_createdAt desc) [$start..$end] {
         _id,
         name,
         "slug": slug.current,
@@ -62,16 +62,16 @@ export const PRODUCT_LIST_QUERY = groq`
 
 // 4. Lấy dữ liệu cho trang Product Page (chỉ lấy settings và categories để render khung sườn)
 export const PRODUCT_PAGE_INITIAL_QUERY = groq`{
-    "categories": *[_type == "category" && language == $locale] | order(title asc) {
+    "categories": *[_type == "category" && (language == $locale || !defined(language))] | order(title asc) {
         title,
         "slug": slug.current
     },
-    "collections": *[_type == "collection" && language == $locale] | order(title asc) {
+    "collections": *[_type == "collection" && (language == $locale || !defined(language))] | order(title asc) {
         title,
         "slug": slug.current
     },
     "settings": coalesce(
-        *[_type == "productPage" && language == $locale][0],
+        *[_type == "productPage" && (language == $locale || !defined(language))][0],
         *[_type == "productPage"][0]
     ) {
         title,
@@ -112,7 +112,7 @@ export const PRODUCT_PAGE_DATA_QUERY = groq`{
 
 // 5. Lấy danh sách tất cả danh mục
 export const ALL_CATEGORIES_QUERY = groq`
-    *[_type == "category"] | order(title asc) {
+    *[_type == "category" && (language == $locale || !defined(language))] | order(title asc) {
         _id,
         title,
         "slug": slug.current,
@@ -123,7 +123,7 @@ export const ALL_CATEGORIES_QUERY = groq`
 
 // 6. Lấy 3 bộ sưu tập mới nhất
 export const NEW_COLLECTIONS_QUERY = groq`
-    *[_type == "collection"] | order(_createdAt desc)[0..2] {
+    *[_type == "collection" && (language == $locale || !defined(language))] | order(_createdAt desc)[0..2] {
         _id,
         title,
         subtitle,
@@ -134,7 +134,7 @@ export const NEW_COLLECTIONS_QUERY = groq`
 
 // 7. Lấy sản phẩm tương tự (cùng category, trừ sản phẩm hiện tại)
 export const RELATED_PRODUCTS_QUERY = groq`
-    *[_type == "product" && category->slug.current == $categorySlug && slug.current != $currentSlug] | order(_createdAt desc)[0..4] {
+    *[_type == "product" && (language == $locale || !defined(language)) && category->slug.current == $categorySlug && slug.current != $currentSlug] | order(_createdAt desc)[0..4] {
         _id,
         name,
         "slug": slug.current,
@@ -150,13 +150,13 @@ export const RELATED_PRODUCTS_QUERY = groq`
 
 // 8. Lấy dữ liệu trang chi tiết bộ sưu tập (Info + Products)
 export const COLLECTION_PAGE_QUERY = groq`{
-    "collection": *[_type == "collection" && slug.current == $slug][0] {
+    "collection": *[_type == "collection" && (language == $locale || !defined(language)) && slug.current == $slug][0] {
         title,
         subtitle,
         description,
         "imageUrl": image.asset->url
     },
-    "products": *[_type == "product" && collection->slug.current == $slug] | order(_createdAt desc) {
+    "products": *[_type == "product" && (language == $locale || !defined(language)) && collection->slug.current == $slug] | order(_createdAt desc) {
         _id,
         name,
         "slug": slug.current,
@@ -172,7 +172,7 @@ export const COLLECTION_PAGE_QUERY = groq`{
 
 // 9. Lấy danh sách tất cả bộ sưu tập
 export const ALL_COLLECTIONS_QUERY = groq`
-    *[_type == "collection"] | order(_createdAt desc) {
+    *[_type == "collection" && (language == $locale || !defined(language))] | order(_createdAt desc) {
         _id,
         title,
         subtitle,
@@ -183,7 +183,7 @@ export const ALL_COLLECTIONS_QUERY = groq`
 
 // 10. Lấy danh sách tất cả bài viết
 export const ALL_POSTS_QUERY = groq`
-    *[_type == "post"] | order(isFeatured desc, _createdAt desc) {
+    *[_type == "post" && (language == $locale || !defined(language))] | order(isFeatured desc, _createdAt desc) {
         _id,
         title,
         description,
@@ -198,7 +198,7 @@ export const ALL_POSTS_QUERY = groq`
 
 // 11. Lấy chi tiết bài viết
 export const POST_DETAILS_QUERY = groq`
-    *[_type == "post" && slug.current == $slug][0] {
+    *[_type == "post" && (language == $locale || !defined(language)) && slug.current == $slug][0] {
         _id,
         title,
         description,
@@ -259,7 +259,7 @@ export const POST_DETAILS_QUERY = groq`
 
 // post pagination
 export const PAGINATED_POSTS_QUERY = groq`
-    *[_type == "post"] | order(_createdAt desc) [$start..$end] {
+    *[_type == "post" && (language == $locale || !defined(language))] | order(_createdAt desc) [$start..$end] {
         _id,
         title,
         description,
@@ -273,12 +273,12 @@ export const PAGINATED_POSTS_QUERY = groq`
 `
 
 export const PAGINATED_POSTS_COUNT_QUERY = groq`
-    count(*[_type == "post"])
+    count(*[_type == "post" && (language == $locale || !defined(language))])
 `
 
 // Query Trang Chủ (Page Builder)
 export const HOME_PAGE_QUERY = groq`
-  *[_type == "homePage"][0] {
+  *[_type == "homePage" && (language == $locale || !defined(language))][0] {
     title,
     sections[] {
       _type,
@@ -345,8 +345,8 @@ export const HOME_PAGE_QUERY = groq`
 
 // query link cho navigation
 export const NAV_DROPDOWN_QUERY = groq`{
-    "categories": *[_type == "category"] | order(_createdAt desc)[0..4] { title, "slug": slug.current, "imageUrl": image.asset->url },
-    "collections": *[_type == "collection"] | order(_createdAt desc)[0..4] { title, "slug": slug.current, "imageUrl": image.asset->url }
+    "categories": *[_type == "category" && (language == $locale || !defined(language))] | order(_createdAt desc)[0..4] { title, "slug": slug.current, "imageUrl": image.asset->url },
+    "collections": *[_type == "collection" && (language == $locale || !defined(language))] | order(_createdAt desc)[0..4] { title, "slug": slug.current, "imageUrl": image.asset->url }
 }`
 
 // query data cho Footer

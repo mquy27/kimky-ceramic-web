@@ -8,14 +8,15 @@ export const metadata = {
     description: 'Latest stories about the process of creating beautiful ceramic products',
 };
 
-export default async function BlogPage() {
+export default async function BlogPage({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
     const limit = 9;
     const start = 0;
     const end = limit - 1;
 
     //lay du lieu bai viet 9 posts dau tien va tra ve tong so luong de phan trang vo han
     const [postsResponse] = await Promise.all([
-        sanityFetch({ query: PAGINATED_POSTS_QUERY, params: { start, end } })
+        sanityFetch({ query: PAGINATED_POSTS_QUERY, params: { start, end, locale } })
     ]);
     const posts = postsResponse.data;
 

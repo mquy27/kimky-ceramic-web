@@ -3,6 +3,7 @@ import { fetchMoreProducts } from "@/app/action";
 import ProductCard from "./ProductCard";
 import ScrollReveal from "../ui/ScrollReveal";
 import { useState } from "react";
+import { useLocale } from "next-intl";
 import QuickViewModal from "./QuickViewModal";
 
 interface ProductListProps {
@@ -19,12 +20,13 @@ export default function ProductList({ initialProducts, categorySlug, collectionS
 
     //state for quick view
     const [selectedProduct, setSelectedProduct] = useState(null);
+    const locale = useLocale();
     const loadMore = async () => {
         if (isLoading) return;
         setIsLoading(true);
         try {
             const currentLength = products.length;
-            const newProducts = await fetchMoreProducts(currentLength, currentLength + 9, categorySlug, collectionSlug, searchSlug);
+            const newProducts = await fetchMoreProducts(currentLength, currentLength + 9, categorySlug, collectionSlug, searchSlug, locale);
 
             if (newProducts.length === 0) {
                 setHasMore(false);

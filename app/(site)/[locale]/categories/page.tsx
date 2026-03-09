@@ -7,8 +7,9 @@ import Breadcrumb from "@/components/shared/Breadcrumb";
 
 export const revalidate = 60;
 
-export default async function allCategoriesPage() {
-    const categories = await client.fetch(ALL_CATEGORIES_QUERY);
+export default async function allCategoriesPage({ params }: { params: Promise<{ locale: string }> }) {
+    const { locale } = await params;
+    const categories = await client.fetch(ALL_CATEGORIES_QUERY, { locale });
 
     return (
         <div className="container mx-auto px-2.5 md:px-5 lg:px-30 py-8">

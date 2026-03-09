@@ -1,13 +1,14 @@
-import Link from "next/link";
+import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import { client } from "@/sanity/lib/client";
 import { ALL_CATEGORIES_QUERY } from "@/sanity/lib/queries";
 interface CategoryListProps {
     activeSlug?: string;
+    locale?: string;
 }
 
-export default async function CategoryList({ activeSlug }: CategoryListProps) {
-    const categories = await client.fetch(ALL_CATEGORIES_QUERY);
+export default async function CategoryList({ activeSlug, locale = "vi" }: CategoryListProps) {
+    const categories = await client.fetch(ALL_CATEGORIES_QUERY, { locale });
 
     return (
         <section aria-labelledby="category-list-title" className="font-noto-sans">
