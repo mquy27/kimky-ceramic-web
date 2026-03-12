@@ -29,7 +29,7 @@ export default defineConfig({
         { id: 'en', title: 'English' }
       ],
       // Array of schema types you want to enable translation for
-      schemaTypes: ['product', 'post', 'category', 'collection', 'productPage'],
+      schemaTypes: ['product', 'post', 'category', 'collection', 'productPage', 'footerSettings'],
 
       // Optional UI adjustments Configs
       languageField: 'language', // Adds a hidden "language" string field to your documents

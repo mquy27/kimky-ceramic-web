@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Nunito, Nunito_Sans, Lora, Noto_Sans } from "next/font/google";
 import "./globals.css";
+import { SanityLive } from "@/sanity/lib/live";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -40,6 +41,7 @@ export default function RootLayout({
         className={`${notoSans.variable} ${nunito.variable} ${nunitoSans.variable} ${lora.variable} antialiased`}
       >
         {children}
+        <SanityLive />
       </body>
     </html>
   );
