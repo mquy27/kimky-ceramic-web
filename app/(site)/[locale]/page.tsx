@@ -12,7 +12,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     if (!data) {
         return (
             <div className="p-8 min-h-screen flex items-center justify-center">
-                <p>Vui lòng tạo dữ liệu Trang chủ trên Sanity Studio.</p>
+                <p>{locale === 'vi' ? "Vui lòng tạo dữ liệu Trang chủ trên Sanity Studio." : "Please create Home page data on Sanity Studio."}</p>
             </div>
         );
     }

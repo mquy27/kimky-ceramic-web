@@ -4,6 +4,7 @@ import Image from 'next/image';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
 import CTAButton from './CTAButton';
 import { motion } from 'framer-motion';
+import { useLocale } from 'next-intl';
 
 interface TwoColumnProps {
     title?: string;
@@ -23,6 +24,8 @@ const components: PortableTextComponents = {
 };
 
 export default function TwoColumn({ title, content, image, reverse, hasCta, ctaText, ctaUrl, ctaStyle }: TwoColumnProps) {
+    const locale = useLocale();
+    const isVi = locale === 'vi';
     return (
         <div className="container mx-auto mt-5 md:mt-16 max-w-7xl">
             <div className={`flex flex-col p-2.5 md:flex-row gap-6 lg:gap-16 items-center ${reverse ? 'flex-col-reverse md:flex-row-reverse' : ''}`}>
@@ -48,7 +51,7 @@ export default function TwoColumn({ title, content, image, reverse, hasCta, ctaT
                         >
                             <Image
                                 src={image}
-                                alt={title || 'Two Column Image'}
+                                alt={title || (isVi ? 'Hình ảnh minh họa' : 'Two Column Image')}
                                 fill
                                 className="object-cover"
                                 sizes="(max-width: 768px) 100vw, 50vw"

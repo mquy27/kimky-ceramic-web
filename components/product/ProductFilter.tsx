@@ -21,6 +21,8 @@ interface ProductFilterProps {
 }
 
 export default function ProductFilter({ categories, collections, activeCategorySlug, activeCollectionSlug }: ProductFilterProps) {
+    const locale = useLocale();
+    const isVi = locale === 'vi';
     const router = useRouter();
     const searchParams = useSearchParams();
 
@@ -30,10 +32,10 @@ export default function ProductFilter({ categories, collections, activeCategoryS
     const collectionRef = useRef<HTMLDivElement>(null);
 
     const currentCategorySlug = activeCategorySlug || searchParams.get("category");
-    const currentCategoryName = categories.find(c => c.slug === currentCategorySlug)?.title || "Tất cả sản phẩm";
+    const currentCategoryName = categories.find(c => c.slug === currentCategorySlug)?.title || (isVi ? "Tất cả sản phẩm" : "All products");
 
     const currentCollectionSlug = activeCollectionSlug || searchParams.get("collection");
-    const currentCollectionName = collections?.find(c => c.slug === currentCollectionSlug)?.title || "Tất cả bộ sưu tập";
+    const currentCollectionName = collections?.find(c => c.slug === currentCollectionSlug)?.title || (isVi ? "Tất cả bộ sưu tập" : "All collections");
 
     //search state
     const [searchTerm, setSearchTerm] = useState(searchParams.get("search") || "");
@@ -66,8 +68,6 @@ export default function ProductFilter({ categories, collections, activeCategoryS
         };
     }, [openDropdown]);
 
-    const locale = useLocale();
-
     const updateParams = (key: 'category' | 'collection' | 'search', value: string | null) => {
         const params = new URLSearchParams(searchParams.toString());
 
@@ -84,10 +84,10 @@ export default function ProductFilter({ categories, collections, activeCategoryS
         <header aria-labelledby="product-listing-title" className="font-noto-sans flex items-center justify-between py-4 mb-6 border-b border-gray-100">
 
             <h1 id="product-listing-title" className="text-md md:text-xl font-bold underline underline-offset-4 decoration-2">
-                Sản phẩm
+                {isVi ? "Sản phẩm" : "Products"}
             </h1>
 
-            <nav aria-label="Bộ lọc và tìm kiếm" className="hidden md:flex md:gap-6">
+            <nav aria-label={isVi ? "Bộ lọc và tìm kiếm" : "Filters and Search"} className="hidden md:flex md:gap-6">
                 <div className="relative" ref={categoryRef}>
                     <button
                         onClick={() => setOpenDropdown(openDropdown === 'category' ? null : 'category')}
@@ -95,9 +95,9 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                         aria-haspopup="listbox"
                         className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-xs md:text-base transition-colors ${openDropdown === 'category' || currentCategorySlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
-                        <span>{currentCategorySlug ? currentCategoryName : "Danh mục"}</span>
+                        <span>{currentCategorySlug ? currentCategoryName : (isVi ? "Danh mục" : "Category")}</span>
                         {currentCategorySlug ? (
-                            <X className="w-4 h-4 hover:text-red-500" aria-label="Xóa lọc danh mục" onClick={(e) => {
+                            <X className="w-4 h-4 hover:text-red-500" aria-label={isVi ? "Xóa lọc danh mục" : "Clear category filter"} onClick={(e) => {
                                 e.stopPropagation();
                                 updateParams('category', null);
                             }} />
@@ -107,13 +107,13 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                     </button>
 
                     {openDropdown === 'category' && (
-                        <ul role="listbox" aria-label="Chọn danh mục" className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 p-0 m-0 list-none">
+                        <ul role="listbox" aria-label={isVi ? "Chọn danh mục" : "Select category"} className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 p-0 m-0 list-none">
                             <li role="option" aria-selected={!currentCategorySlug}>
                                 <button
                                     onClick={() => updateParams('category', null)}
                                     className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between ${!currentCategorySlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                                 >
-                                    Tất cả
+                                    {isVi ? "Tất cả" : "All"}
                                     {!currentCategorySlug && <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
                                 </button>
                             </li>
@@ -139,9 +139,9 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                         aria-haspopup="listbox"
                         className={`cursor-pointer flex items-center gap-2 px-3 py-1.5 md:px-4 md:py-2 border rounded-full text-xs md:text-base transition-colors ${openDropdown === 'collection' || currentCollectionSlug ? 'border-secondary bg-secondary/5' : 'border-gray-300 hover:border-gray-400'}`}
                     >
-                        <span>{currentCollectionSlug ? currentCollectionName : "Bộ sưu tập"}</span>
+                        <span>{currentCollectionSlug ? currentCollectionName : (isVi ? "Bộ sưu tập" : "Collection")}</span>
                         {currentCollectionSlug ? (
-                            <X className="w-4 h-4 hover:text-red-500" aria-label="Xóa lọc bộ sưu tập" onClick={(e) => {
+                            <X className="w-4 h-4 hover:text-red-500" aria-label={isVi ? "Xóa lọc bộ sưu tập" : "Clear collection filter"} onClick={(e) => {
                                 e.stopPropagation();
                                 updateParams('collection', null);
                             }} />
@@ -150,13 +150,13 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                         )}
                     </button>
                     {openDropdown === 'collection' && (
-                        <ul role="listbox" aria-label="Chọn bộ sưu tập" className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 p-0 m-0 list-none">
+                        <ul role="listbox" aria-label={isVi ? "Chọn bộ sưu tập" : "Select collection"} className="absolute top-full left-0 mt-2 w-48 bg-white rounded-xl shadow-lg border border-gray-100 py-2 z-50 animate-in fade-in zoom-in-95 duration-200 p-0 m-0 list-none">
                             <li role="option" aria-selected={!currentCollectionSlug}>
                                 <button
                                     onClick={() => updateParams('collection', null)}
                                     className={`w-full text-left px-4 py-2 text-xs md:text-base hover:bg-gray-50 flex items-center justify-between ${!currentCollectionSlug ? 'font-semibold text-secondary' : 'text-gray-600'}`}
                                 >
-                                    Tất cả
+                                    {isVi ? "Tất cả" : "All"}
                                     {!currentCollectionSlug && <span aria-hidden="true" className="w-1.5 h-1.5 rounded-full bg-secondary"></span>}
                                 </button>
                             </li>
@@ -179,8 +179,8 @@ export default function ProductFilter({ categories, collections, activeCategoryS
                     <Search className="w-4 h-4" aria-hidden="true" />
                     <input
                         type="search"
-                        placeholder="Tìm kiếm sản phẩm..."
-                        aria-label="Tìm kiếm sản phẩm"
+                        placeholder={isVi ? "Tìm kiếm sản phẩm..." : "Search products..."}
+                        aria-label={isVi ? "Tìm kiếm sản phẩm" : "Search products"}
                         className="text-xs md:text-base outline-none bg-transparent"
                         value={searchTerm || ""}
                         onChange={(e) => setSearchTerm(e.target.value)}
@@ -189,11 +189,11 @@ export default function ProductFilter({ categories, collections, activeCategoryS
             </nav>
             <div className="md:hidden">
                 <button onClick={() => setIsMobileFilterOpen(true)}
-                    aria-label="Mở bộ lọc trên thiết bị di động"
+                    aria-label={isVi ? "Mở bộ lọc trên thiết bị di động" : "Open filters on mobile"}
                     aria-expanded={isMobileFilterOpen}
                     className="flex items-center justify-center gap-2 rounded-full font-medium">
                     <Filter className="w-4 h-4" aria-hidden="true" />
-                    <span>Bộ lọc</span>
+                    <span>{isVi ? "Bộ lọc" : "Filters"}</span>
                 </button>
             </div>
             <MobileFilterDrawer

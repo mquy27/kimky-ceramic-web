@@ -85,8 +85,7 @@ export default function Navbar({ navData }: { navData?: any }) {
                     <button
                         className="min-[769px]:hidden text-secondary p-2"
                         onClick={() => setOpen(!open)}
-                        aria-expanded={open}
-                        aria-label="Toggle navigation menu"
+                        aria-label={t('toggleNavMenu')}
                     >
                         {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
                     </button>
@@ -157,7 +156,7 @@ export default function Navbar({ navData }: { navData?: any }) {
                 </nav>
 
                 <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto gap-2'>
-                    <p className='text-secondary font-lora text-lg font-medium'>Made in VietNam</p>
+                    <p className='text-secondary font-lora text-lg font-medium'>{t('madeIn')}</p>
                     <LanguageSwitcher />
                 </div>
             </header>
@@ -177,14 +176,14 @@ export default function Navbar({ navData }: { navData?: any }) {
             `}
                 role="dialog"
                 aria-modal="true"
-                aria-label="Mobile Navigation Menu"
+                aria-label={t('mobileNav')}
             >
                 <div className="flex justify-end py-6 px-2">
                     <LanguageSwitcher />
                     <button
                         onClick={() => setOpen(false)}
                         className="text-secondary p-2 hover:bg-black/5 rounded-full transition-colors"
-                        aria-label="Close menu"
+                        aria-label={t('closeMenu')}
                     >
                         <X className="w-6 h-6" aria-hidden="true" />
                     </button>
@@ -211,7 +210,7 @@ export default function Navbar({ navData }: { navData?: any }) {
                                                     e.stopPropagation();
                                                     setExpandedItem(expandedItem === link.label ? null : link.label);
                                                 }}
-                                                aria-label={`Mở rộng ${link.label}`}
+                                                aria-label={t('expand')}
                                             >
                                                 {expandedItem === link.label ? (
                                                     <ArrowDown className="w-6 h-6" aria-hidden="true" />

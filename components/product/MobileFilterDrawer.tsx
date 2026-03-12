@@ -1,7 +1,10 @@
+
 "use client"
 import { useState, useEffect } from "react";
 import { X } from "lucide-react";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useLocale } from "next-intl";
+
 interface MobileFilterDrawerProps {
     isOpen: boolean;
     onClose: () => void;
@@ -10,10 +13,12 @@ interface MobileFilterDrawerProps {
 }
 
 export default function MobileFilterDrawer({ isOpen, onClose, categories, collections }: MobileFilterDrawerProps) {
+    const locale = useLocale();
+    const isVi = locale === 'vi';
     const router = useRouter();
     const searchParams = useSearchParams();
 
-    //Draft Staete
+    //Draft State
     const [draftCategory, setDraftCategory] = useState<string | null>(null);
     const [draftCollection, setDraftCollection] = useState<string | null>(null);
 
@@ -29,7 +34,7 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
         }
     }, [isOpen, searchParams])
 
-    //appy function
+    //apply function
     const applyFilter = () => {
         const params = new URLSearchParams(searchParams.toString());
         if (draftCategory) {
@@ -42,7 +47,7 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
         } else {
             params.delete("collection");
         }
-        router.push(`/product?${params.toString()}`, { scroll: false });
+        router.push(`/${locale}/product?${params.toString()}`, { scroll: false });
         onClose();
     }
 
@@ -66,8 +71,8 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
             <article className="w-full md:max-w-md bg-white h-full md:h-auto flex flex-col animate-in slide-in-from-bottom duration-300">
                 {/* header */}
                 <header className="flex items-center justify-between p-4 border-b border-gray-100">
-                    <h2 id="mobile-filter-title" className="text-lg font-bold">Bộ lọc sản phẩm</h2>
-                    <button onClick={onClose} aria-label="Đóng bảng lọc" className="p-2 hover:text-red-500 transition-colors cursor-pointer">
+                    <h2 id="mobile-filter-title" className="text-lg font-bold">{isVi ? "Bộ lọc sản phẩm" : "Product Filters"}</h2>
+                    <button onClick={onClose} aria-label={isVi ? "Đóng bảng lọc" : "Close filter panel"} className="p-2 hover:text-red-500 transition-colors cursor-pointer">
                         <X className="w-4 h-4" aria-hidden="true" />
                     </button>
                 </header>
@@ -75,15 +80,15 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
                 <div className="flex-1 overflow-y-auto p-4 space-y-6">
                     {/* category */}
                     <section aria-labelledby="filter-category-title">
-                        <h3 id="filter-category-title" className="font-semibold mb-3 text-secondary">Danh mục</h3>
-                        <div className="flex flex-wrap gap-2" role="group" aria-label="Chọn danh mục sản phẩm">
+                        <h3 id="filter-category-title" className="font-semibold mb-3 text-secondary">{isVi ? "Danh mục" : "Category"}</h3>
+                        <div className="flex flex-wrap gap-2" role="group" aria-label={isVi ? "Chọn danh mục sản phẩm" : "Select product category"}>
                             <button
                                 aria-pressed={!draftCategory}
                                 onClick={() => setDraftCategory(null)}
                                 className={`px-4 py-2 rounded-full text-sm border transition-all cursor-pointer ${!draftCategory ? 'bg-secondary text-white border-secondary' : 'border-gray-200 text-gray-600'
                                     }`}
                             >
-                                Tất cả
+                                {isVi ? "Tất cả" : "All"}
                             </button>
                             {(shouldShowAllCategories ? categories : categories.slice(0, VISIBLE_ITEMS_COUNT)).map((cat) => (
                                 <button
@@ -102,19 +107,19 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
                                     aria-expanded={shouldShowAllCategories}
                                     className="px-4 py-2 rounded-full text-sm border border-dashed border-gray-300 text-gray-500 hover:text-secondary hover:border-secondary transition-colors cursor-pointer"
                                 >
-                                    {shouldShowAllCategories ? "Thu gọn" : `Xem thêm (+${categories.length - VISIBLE_ITEMS_COUNT})`}
+                                    {shouldShowAllCategories ? (isVi ? "Thu gọn" : "Show less") : `${isVi ? "Xem thêm" : "Show more"} (+${categories.length - VISIBLE_ITEMS_COUNT})`}
                                 </button>
                             )}
                         </div>
                     </section>
                     {/* collection */}
                     <section aria-labelledby="filter-collection-title">
-                        <h3 id="filter-collection-title" className="font-semibold mb-3 text-secondary">Bộ sưu tập</h3>
-                        <div className="flex flex-wrap gap-3" role="group" aria-label="Chọn bộ sưu tập">
+                        <h3 id="filter-collection-title" className="font-semibold mb-3 text-secondary">{isVi ? "Bộ sưu tập" : "Collection"}</h3>
+                        <div className="flex flex-wrap gap-3" role="group" aria-label={isVi ? "Chọn bộ sưu tập" : "Select collection"}>
                             <button aria-pressed={!draftCollection} onClick={() => setDraftCollection(null)}
                                 className={`px-4 py-2 rounded-full text-sm border transition-all cursor-pointer ${!draftCollection ? 'bg-secondary text-white border-secondary' : 'border-gray-200 text-gray-600'
                                     }`}>
-                                Tất cả
+                                {isVi ? "Tất cả" : "All"}
                             </button>
                             {(shouldShowAllCollections ? collections : collections.slice(0, VISIBLE_ITEMS_COUNT)).map((col) => (
                                 <button
@@ -132,7 +137,7 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
                                     aria-expanded={shouldShowAllCollections}
                                     className="px-4 py-2 rounded-full text-sm border border-dashed border-gray-300 text-gray-500 hover:text-secondary hover:border-secondary transition-colors cursor-pointer"
                                 >
-                                    {shouldShowAllCollections ? "Thu gọn" : `Xem thêm (+${collections.length - VISIBLE_ITEMS_COUNT})`}
+                                    {shouldShowAllCollections ? (isVi ? "Thu gọn" : "Show less") : `${isVi ? "Xem thêm" : "Show more"} (+${collections.length - VISIBLE_ITEMS_COUNT})`}
                                 </button>
                             )}
                         </div>
@@ -143,13 +148,13 @@ export default function MobileFilterDrawer({ isOpen, onClose, categories, collec
                         onClick={handleReset}
                         className="flex-1 py-3 px-4 border border-gray-200 rounded-xl font-medium text-gray-600 hover:bg-gray-50 cursor-pointer"
                     >
-                        Xóa chọn
+                        {isVi ? "Xóa chọn" : "Reset"}
                     </button>
                     <button
                         onClick={applyFilter}
                         className="flex-1 py-3 px-4 bg-secondary text-white rounded-xl font-bold shadow-lg shadow-secondary/20 hover:bg-secondary/90 cursor-pointer"
                     >
-                        Áp dụng ({[draftCategory, draftCollection].filter(Boolean).length})
+                        {isVi ? "Áp dụng" : "Apply"} ({[draftCategory, draftCollection].filter(Boolean).length})
                     </button>
                 </footer>
             </article>

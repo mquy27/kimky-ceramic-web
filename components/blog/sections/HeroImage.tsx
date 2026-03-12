@@ -3,6 +3,8 @@
 import Image from 'next/image';
 import { motion } from 'framer-motion';
 
+import { useLocale } from 'next-intl';
+
 interface HeroImageProps {
     image?: string;
     video?: string;
@@ -12,6 +14,8 @@ interface HeroImageProps {
 }
 
 export default function HeroImage({ image, video, mediaType = 'image', caption, layout = 'full' }: HeroImageProps) {
+    const locale = useLocale();
+    const isVi = locale === 'vi';
     if (mediaType === 'image' && !image) return null;
     if (mediaType === 'video' && !video) return null;
 
@@ -27,7 +31,7 @@ export default function HeroImage({ image, video, mediaType = 'image', caption, 
                 {mediaType === 'image' && image && (
                     <Image
                         src={image}
-                        alt={caption || 'Hero Image'}
+                        alt={caption || (isVi ? 'Ảnh đại diện' : 'Hero Image')}
                         fill
                         priority
                         className={`object-cover lg:h-[900px] ${layout === 'half' ? 'rounded-xl' : ''}`}

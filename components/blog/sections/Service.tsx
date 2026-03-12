@@ -1,3 +1,4 @@
+import { useLocale } from "next-intl";
 import CTAButton from "./CTAButton";
 import Timeline from "./Timeline";
 
@@ -14,6 +15,7 @@ interface ServiceProps {
 }
 
 export default function Service({ serviceName, description, pricing, workflow, ctaText }: ServiceProps) {
+    const locale = useLocale();
     return (
         <section className="container mx-auto mt-5 md:mt-16 max-w-7xl">
             <div className="max-w-3xl mx-auto text-center">

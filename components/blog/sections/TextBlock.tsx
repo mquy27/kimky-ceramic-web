@@ -1,4 +1,6 @@
 import { PortableText, PortableTextComponents } from '@portabletext/react'
+import { useLocale } from 'next-intl';
+import { Link } from '@/i18n/routing';
 import CTAButton from './CTAButton'
 
 const myPortableTextComponents: PortableTextComponents = {

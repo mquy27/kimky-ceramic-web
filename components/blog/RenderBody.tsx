@@ -15,7 +15,7 @@ export default function RenderBody({ content }: RenderBodyProps) {
     }
 
     return (
-        <article className="flex flex-col">
+        <div className="flex flex-col" itemProp="articleBody">
             {content.map((block: any, index: number) => {
                 // Use block._key as unique key if available, otherwise index
                 const key = block._key || `block-${index}`;
@@ -39,6 +39,6 @@ export default function RenderBody({ content }: RenderBodyProps) {
                         return null;
                 }
             })}
-        </article>
+        </div>
     );
 }

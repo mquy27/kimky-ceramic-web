@@ -9,7 +9,12 @@
         "custom": "Độc bản",
         "workshop": "Workshop",
         "category": "Danh mục",
-        "featuredCollection": "Bộ sưu tập nổi bật"
+        "featuredCollection": "Bộ sưu tập nổi bật",
+        "madeIn": "Made in Việt Nam",
+        "mobileNav": "Danh mục điều hướng",
+        "closeMenu": "Đóng menu",
+        "expand": "Mở rộng",
+        "toggleNavMenu": "Chuyển đổi menu điều hướng"
     },
     "LanguageSwitcher": {
         "vi": "VN",

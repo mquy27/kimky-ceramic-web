@@ -129,11 +129,11 @@ export default async function ProductPage({ searchParams, params }: ProductPageP
             </div>
 
             <div className="mb-8 block">
-                <CategoryList locale={locale} />
+                <CategoryList />
             </div>
 
             <div className="mb-12 block">
-                <CollectionList locale={locale} />
+                <CollectionList />
             </div>
 
             <div className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-8">

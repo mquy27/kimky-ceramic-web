@@ -2,6 +2,7 @@
 
 import Image from 'next/image';
 import { motion } from 'framer-motion';
+import { useLocale } from 'next-intl';
 
 export type MediaItem = string | { url: string; _type?: string; caption?: string };
 
@@ -12,6 +13,8 @@ interface MosaicGalleryProps {
 }
 
 const MediaComponent = ({ item, fill = true, className = '', sizes }: { item: MediaItem, fill?: boolean, className?: string, sizes?: string }) => {
+    const locale = useLocale();
+    const isVi = locale === 'vi';
     const url = typeof item === 'string' ? item : item.url;
     const isVideo = typeof item === 'object' && item._type === 'file' || url.match(/\.(mp4|webm|ogg)$/i);
     const caption = typeof item === 'object' ? item.caption : undefined;
@@ -32,7 +35,7 @@ const MediaComponent = ({ item, fill = true, className = '', sizes }: { item: Me
     return (
         <Image
             src={url}
-            alt={caption || "Gallery Media"}
+            alt={caption || (isVi ? "Hình ảnh bộ sưu tập" : "Gallery Media")}
             fill={fill}
             className={`object-cover ${className}`}
             sizes={sizes}

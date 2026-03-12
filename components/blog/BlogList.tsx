@@ -32,16 +32,27 @@ export default function BlogList({ initialPosts }: { initialPosts: any[] }) {
         }
     };
 
+    const isVi = locale === 'vi';
+    const noPostsLabel = isVi ? "Chưa có bài viết nào." : "No posts found.";
+    const loadMoreLabel = isVi ? "Xem thêm" : "Load more";
+    const loadingLabel = isVi ? "Đang tải..." : "Loading...";
+    const loadMoreAria = isVi ? "Tải thêm bài viết" : "Load more posts";
+    const allLoadedLabel = isVi ? "Đã hiển thị hết bài viết" : "All posts displayed";
+
     if (!posts || posts.length === 0) {
         return (
             <div className="text-center text-gray-500 py-12 col-span-12">
-                Chưa có bài viết nào.
+                {noPostsLabel}
             </div>
         );
     }
 
     return (
-        <div className="flex flex-col items-center">
+        <div 
+            className="flex flex-col items-center"
+            itemScope 
+            itemType="https://schema.org/Blog"
+        >
             <div className="grid grid-cols-1 md:grid-cols-12 gap-y-12 gap-x-8 w-full mb-15">
                 {posts.map((post: any, index: number) => {
                     let spanClass = "md:col-span-4";
@@ -67,7 +78,7 @@ export default function BlogList({ initialPosts }: { initialPosts: any[] }) {
                 <button
                     onClick={loadMore}
                     disabled={isLoading}
-                    aria-label="Tải thêm bài viết"
+                    aria-label={loadMoreAria}
                     className="cursor-pointer w-[300px] h-14 text-white px-3 py-2 bg-black rounded-full text-sm font-medium flex items-center justify-center gap-2 mt-16 mb-30"
                 >
                     {isLoading ? (
@@ -76,13 +87,16 @@ export default function BlogList({ initialPosts }: { initialPosts: any[] }) {
                                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
                                 <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
+                            <span className="sr-only">{loadingLabel}</span>
                         </>
                     ) : (
-                        "Xem thêm"
+                        loadMoreLabel
                     )}
                 </button>
             ) : (
-                <p role="status" aria-live="polite" className="text-black text-sm mt-16 mb-30">Đã hiển thị hết bài viết</p>
+                <p role="status" aria-live="polite" className="text-black text-sm mt-16 mb-30">
+                    {allLoadedLabel}
+                </p>
             )}
         </div>
     );

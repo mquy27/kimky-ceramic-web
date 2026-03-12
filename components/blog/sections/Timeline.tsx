@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { useLocale } from 'next-intl';
 
 interface TimelineProps {
     title?: string;
@@ -21,6 +22,8 @@ export default function Timeline({
     reverse = false,
     stepIndex = 1
 }: TimelineProps) {
+    const locale = useLocale();
+    const isVi = locale === 'vi';
     return (
         <div className={`flex flex-col md:flex-row p-2.5 gap-6 lg:gap-16 items-center ${reverse ? 'md:flex-row-reverse' : ''}`}>
             {/* Nội dung */}
@@ -60,7 +63,7 @@ export default function Timeline({
                         ) : (image ? (
                             <Image
                                 src={image}
-                                alt={title || "Timeline image"}
+                                alt={title || (isVi ? "Hình ảnh quy trình" : "Timeline image")}
                                 fill
                                 sizes="(max-width: 768px) 100vw, 50vw"
                                 className="object-cover w-full h-full"
