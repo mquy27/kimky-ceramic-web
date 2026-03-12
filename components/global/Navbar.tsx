@@ -61,7 +61,7 @@ export default function Navbar({ navData }: { navData?: any }) {
         { label: t('workshop'), href: "/blog/workshop" },
         {
             label: t('contact'),
-            href: "/contact",
+            href: "/blog/contact",
             children: [
                 { label: "Facebook", href: "https://www.facebook.com/workshopgomkimky", icon: <Facebook className="w-5 h-5 text-blue-500" /> },
                 { label: "Whatsapp", href: "tel:0789377666", icon: <MessageSquare className="w-4 h-4 text-green-500" /> },
