@@ -52,7 +52,21 @@ export default defineType({
             name: 'slug',
             title: 'Slug',
             type: 'slug',
-            options: { source: 'title' },
+            options: {
+                source: 'title',
+                isUnique: async (slug, context) => {
+                    const { document, getClient } = context;
+                    const client = getClient({ apiVersion: '2023-01-01' });
+                    const id = document?._id.replace(/^drafts\./, '');
+                    const type = document?._type;
+                    const language = document?.language;
+
+                    const query = `count(*[_type == $type && slug.current == $slug && language == $language && !(_id in [$id, "drafts." + $id])])`;
+                    const params = { type, slug, language, id };
+                    const count = await client.fetch(query, params);
+                    return count === 0;
+                }
+            },
         }),
         defineField({
             name: 'bannerType',

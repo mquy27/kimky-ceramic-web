@@ -1,4 +1,5 @@
-import { client } from "@/sanity/lib/client";
+
+import { sanityFetch } from "@/sanity/lib/live";
 import { groq } from "next-sanity";
 import { PRODUCT_PAGE_INITIAL_QUERY, PRODUCT_LIST_QUERY } from "@/sanity/lib/queries";
 import { Filter, ChevronDown } from "lucide-react";
@@ -8,7 +9,6 @@ import CollectionList from "@/components/home/CollectionList";
 import ProductFilter from "@/components/product/ProductFilter";
 import ProductList from "@/components/product/ProductList";
 import { Suspense } from "react";
-
 import { Metadata } from "next";
 
 export const revalidate = 60;
@@ -25,37 +25,52 @@ export async function generateMetadata({ searchParams, params }: ProductPageProp
     const collectionSlug = typeof resolvedSearchParams.collection === 'string' ? resolvedSearchParams.collection : null;
     const searchSlug = typeof resolvedSearchParams.search === 'string' ? resolvedSearchParams.search : null;
 
-    const query = groq`{
-        "category": *[_type == "category" && slug.current == $categorySlug && language == $locale][0].title,
-        "collection": *[_type == "collection" && slug.current == $collectionSlug && language == $locale][0].title,
+    const metadataQuery = groq`{
+        "category": *[_type == "category" && slug.current == $categorySlug && (language == $locale || !defined(language))][0].title,
+        "collection": *[_type == "collection" && slug.current == $collectionSlug && (language == $locale || !defined(language))][0].title,
         "settings": coalesce(
-            *[_type == "productPage" && language == $locale][0],
+            *[_type == "productPage" && (language == $locale || !defined(language))][0],
             *[_type == "productPage"][0]
         ) { title, description, "image": bannerImage.asset->url }
     }`;
 
-    const data = await client.fetch(query, { categorySlug, collectionSlug, locale });
+    const { data } = await sanityFetch({ 
+        query: metadataQuery, 
+        params: { categorySlug, collectionSlug, locale } 
+    });
 
-    let title = data.settings?.title || "Sản phẩm";
-    const description = data.settings?.description || "Danh sách sản phẩm gốm sứ thủ công Kim Kỳ Ceramics.";
+    const isVi = locale === 'vi';
+    let title = data.settings?.title || (isVi ? "Sản phẩm" : "Products");
+    const description = data.settings?.description || (isVi ? "Danh sách sản phẩm gốm sứ thủ công Kim Kỳ Ceramics." : "List of handcrafted ceramic products by Kim Ky Ceramics.");
 
     if (searchSlug) {
-        title = `Tìm kiếm: "${searchSlug}"`;
+        title = isVi ? `Tìm kiếm: "${searchSlug}"` : `Search: "${searchSlug}"`;
     } else if (data.category && data.collection) {
-        title = `${data.category} - BST ${data.collection}`;
+        title = `${data.category} - ${isVi ? 'BST' : 'Collection'} ${data.collection}`;
     } else if (data.category) {
         title = data.category;
     } else if (data.collection) {
-        title = `BST ${data.collection}`;
+        title = `${isVi ? 'BST' : 'Collection'} ${data.collection}`;
     }
 
+    const fullTitle = `${title} | Kim Kỳ Ceramics`;
+
     return {
-        title: `${title} | Kim Kỳ Ceramics`,
+        title: fullTitle,
         description,
+        alternates: {
+            canonical: `/${locale}/product`,
+            languages: {
+                'vi-VN': '/vi/product',
+                'en-US': '/en/product',
+            },
+        },
         openGraph: {
-            title: `${title} | Kim Kỳ Ceramics`,
+            title: fullTitle,
             description,
-            images: data.settings?.image ? [data.settings.image] : [],
+            images: data.settings?.image ? [{ url: data.settings.image }] : [],
+            locale: isVi ? 'vi_VN' : 'en_US',
+            type: 'website',
         }
     }
 }
@@ -73,8 +88,12 @@ export default async function ProductPage({ searchParams, params }: ProductPageP
     const rawSearch = resolvedSearchParams.search;
     const searchSlug = (typeof rawSearch === 'string' && rawSearch !== '') ? rawSearch : null;
 
-    const { settings, categories, collections } = await client.fetch(PRODUCT_PAGE_INITIAL_QUERY, { locale });
-    const initialProducts = await client.fetch(PRODUCT_LIST_QUERY, { categorySlug, collectionSlug, searchSlug, start: 0, end: 8, locale });
+    const [{ data: initialData }, { data: initialProducts }] = await Promise.all([
+        sanityFetch({ query: PRODUCT_PAGE_INITIAL_QUERY, params: { locale } }),
+        sanityFetch({ query: PRODUCT_LIST_QUERY, params: { categorySlug, collectionSlug, searchSlug, start: 0, end: 8, locale } })
+    ]);
+    
+    const { settings, categories, collections } = initialData;
 
     return (
         <div className="font-noto-sans">

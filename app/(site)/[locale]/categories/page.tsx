@@ -1,25 +1,63 @@
 
-import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
 import { ALL_CATEGORIES_QUERY } from "@/sanity/lib/queries";
 import Link from "next/link";
 import Image from "next/image";
 import Breadcrumb from "@/components/shared/Breadcrumb";
+import { Metadata } from 'next';
 
 export const revalidate = 60;
 
-export default async function allCategoriesPage({ params }: { params: Promise<{ locale: string }> }) {
+interface CategoriesPageProps {
+    params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: CategoriesPageProps): Promise<Metadata> {
     const { locale } = await params;
-    const categories = await client.fetch(ALL_CATEGORIES_QUERY, { locale });
+    const isVi = locale === 'vi';
+
+    const title = isVi ? 'Danh mục Sản phẩm - Kim Kỳ Ceramics' : 'Product Categories - Kim Ky Ceramics';
+    const description = isVi
+        ? 'Khám phá bộ sưu tập gốm nghệ thuật đa dạng tại Kim Kỳ Ceramics qua các danh mục sản phẩm đặc sắc.'
+        : 'Explore the diverse collection of artistic ceramics at Kim Ky Ceramics through our featured product categories.';
+
+    return {
+        title,
+        description,
+        alternates: {
+            canonical: `/${locale}/categories`,
+            languages: {
+                'vi-VN': '/vi/categories',
+                'en-US': '/en/categories',
+            },
+        },
+        openGraph: {
+            title,
+            description,
+            type: 'website',
+            locale: locale === 'vi' ? 'vi_VN' : 'en_US',
+        }
+    };
+}
+
+export default async function allCategoriesPage({ params }: CategoriesPageProps) {
+    const { locale } = await params;
+    const isVi = locale === 'vi';
+
+    const { data: categories } = await sanityFetch({
+        query: ALL_CATEGORIES_QUERY,
+        params: { locale }
+    });
 
     return (
         <div className="container mx-auto px-2.5 md:px-5 lg:px-30 py-8">
             <Breadcrumb items={[
-                { label: "Sản phẩm", href: "/product" },
-                { label: "Danh mục", href: "/categories" }
+                { label: isVi ? "Sản phẩm" : "Products", href: "/product" },
+                { label: isVi ? "Danh mục" : "Categories", href: "/categories" }
             ]} />
 
-            <h1 className="text-3xl md:text-4xl font-bold mb-8 text-gray-900 border-l-4 border-secondary pl-4">
-                Danh mục sản phẩm
+            <h1 className="text-3xl md:text-5xl font-bold mb-12 text-gray-900 border-l-4 border-secondary pl-4">
+                {isVi ? "Danh mục sản phẩm" : "Product Categories"}
             </h1>
 
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 md:gap-8">
@@ -35,7 +73,8 @@ export default async function allCategoriesPage({ params }: { params: Promise<{ 
                                     src={cat.imageUrl}
                                     alt={cat.title}
                                     fill
-                                    className="object-cover group-hover:scale-110 transition-transform duration-500"
+                                    className="object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                                    sizes="(max-width: 768px) 50vw, 25vw"
                                 />
                             ) : (
                                 <div className="w-full h-full bg-gray-200 flex items-center justify-center text-gray-400">
@@ -52,7 +91,7 @@ export default async function allCategoriesPage({ params }: { params: Promise<{ 
 
             {categories.length === 0 && (
                 <div className="text-center text-gray-500 py-20">
-                    Chưa có danh mục nào.
+                    {isVi ? "Chưa có danh mục nào." : "No categories found."}
                 </div>
             )}
         </div>

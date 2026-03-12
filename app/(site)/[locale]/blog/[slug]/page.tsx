@@ -14,7 +14,9 @@ interface BlogPostProps {
     }>
 }
 
-export async function generateMetadata({ params }: BlogPostProps) {
+import { Metadata } from "next";
+
+export async function generateMetadata({ params }: BlogPostProps): Promise<Metadata> {
     const { slug, locale } = await params;
     const { data: post } = await sanityFetch({
         query: POST_DETAILS_QUERY,
@@ -23,12 +25,46 @@ export async function generateMetadata({ params }: BlogPostProps) {
 
     if (!post) {
         return {
-            title: 'Not Found',
+            title: locale === 'vi' ? 'Không tìm thấy bài viết' : 'Post Not Found',
         }
     }
 
+    const title = `${post.title} - Kim Ky Ceramic`;
+    const description = post.description || (locale === 'vi' 
+        ? `Khám phá bài viết: ${post.title} tại Kim Kỳ Ceramics.` 
+        : `Discover ${post.title} at Kim Ky Ceramics.`);
+
     return {
-        title: `${post.title} - Kim Ky Ceramic`,
+        title,
+        description,
+        alternates: {
+            canonical: `/${locale}/blog/${slug}`,
+            languages: {
+                'vi-VN': `/vi/blog/${slug}`,
+                'en-US': `/en/blog/${slug}`,
+            },
+        },
+        openGraph: {
+            title,
+            description,
+            type: 'article',
+            publishedTime: post._createdAt,
+            locale: locale === 'vi' ? 'vi_VN' : 'en_US',
+            images: post.mainImage ? [
+                {
+                    url: post.mainImage,
+                    width: 1200,
+                    height: 630,
+                    alt: post.title,
+                }
+            ] : [],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title,
+            description,
+            images: post.mainImage ? [post.mainImage] : [],
+        }
     }
 }
 
@@ -49,13 +85,25 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
         headline: post.title,
         image: post.mainImage ? [post.mainImage] : [],
         datePublished: post._createdAt,
-        dateModified: post._createdAt,
+        dateModified: post._updatedAt || post._createdAt,
         description: post.description,
         author: {
             '@type': 'Organization',
             name: 'Kim Kỳ Ceramics',
             url: 'https://kimkyceramic.com'
         },
+        publisher: {
+            '@type': 'Organization',
+            name: 'Kim Kỳ Ceramics',
+            logo: {
+                '@type': 'ImageObject',
+                url: 'https://kimkyceramic.com/logo.png' // Adjust to actual logo path if known
+            }
+        },
+        mainEntityOfPage: {
+            '@type': 'WebPage',
+            '@id': `https://kimkyceramic.com/${locale}/blog/${slug}`
+        }
     }
 
     return (

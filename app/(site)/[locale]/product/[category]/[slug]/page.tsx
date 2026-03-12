@@ -1,4 +1,5 @@
-import { client } from "@/sanity/lib/client";
+
+import { sanityFetch } from "@/sanity/lib/live";
 import { PRODUCT_DETAILS_QUERY } from "@/sanity/lib/queries";
 import { PortableText } from "@portabletext/react";
 import { notFound } from "next/navigation";
@@ -7,6 +8,8 @@ import SimilarProduct from "@/components/product/SimilarProduct";
 import ProductGallery from "@/components/product/ProductGallery";
 import Link from "next/link";
 import { Phone } from "lucide-react";
+import { Metadata } from "next";
+
 export const revalidate = 60;
 
 interface ProductDetailPageProps {
@@ -17,26 +20,67 @@ interface ProductDetailPageProps {
     }>
 }
 
-export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
-    const { slug, locale } = await params;
-    const product = await client.fetch(PRODUCT_DETAILS_QUERY, { slug, locale });
-    const images = product.images || [];
+export async function generateMetadata({ params }: ProductDetailPageProps): Promise<Metadata> {
+    const { slug, locale, category } = await params;
+    const { data: product } = await sanityFetch({ 
+        query: PRODUCT_DETAILS_QUERY, 
+        params: { slug, locale } 
+    });
 
     if (!product) {
-        return notFound();
+        return {
+            title: locale === 'vi' ? 'Không tìm thấy sản phẩm' : 'Product Not Found',
+        }
     }
 
-    const toPlainText = (blocks: any = []) => {
-        if (!blocks || !Array.isArray(blocks)) return "";
-        return blocks
-            .map((block: any) => {
-                if (block._type !== 'block' || !block.children) {
-                    return ''
-                }
-                return block.children.map((child: any) => child.text).join('')
-            })
-            .join('\n\n')
+    const title = `${product.name} | Kim Kỳ Ceramics`;
+    const description = product.description_product 
+        ? toPlainText(product.description_product).substring(0, 160) 
+        : (locale === 'vi' ? `Mua ngay ${product.name} chất lượng cao tại Kim Kỳ Ceramics.` : `Buy high-quality ${product.name} at Kim Ky Ceramics.`);
+
+    return {
+        title,
+        description,
+        alternates: {
+            canonical: `/${locale}/product/${category}/${slug}`,
+            languages: {
+                'vi-VN': `/vi/product/${category}/${slug}`,
+                'en-US': `/en/product/${category}/${slug}`,
+            },
+        },
+        openGraph: {
+            title,
+            description,
+            type: 'article',
+            locale: locale === 'vi' ? 'vi_VN' : 'en_US',
+            images: product.images?.[0] ? [{ url: product.images[0] }] : [],
+        }
     }
+}
+
+const toPlainText = (blocks: any = []) => {
+    if (!blocks || !Array.isArray(blocks)) return "";
+    return blocks
+        .map((block: any) => {
+            if (block._type !== 'block' || !block.children) {
+                return ''
+            }
+            return block.children.map((child: any) => child.text).join('')
+        })
+        .join('\n\n')
+}
+
+export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
+    const { slug, locale, category: categoryParam } = await params;
+    const isVi = locale === 'vi';
+    const { data: product } = await sanityFetch({ 
+        query: PRODUCT_DETAILS_QUERY, 
+        params: { slug, locale } 
+    });
+    
+    if (!product) return notFound();
+
+    const images = product.images || [];
 
     const jsonLd = {
         '@context': 'https://schema.org',
@@ -52,8 +96,11 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             '@type': 'Offer',
             availability: 'https://schema.org/InStock',
             priceCurrency: 'VND',
-            price: '0'
-        }
+            price: product.price || '0',
+            url: `https://kimkyceramic.com/${locale}/product/${categoryParam}/${slug}`
+        },
+        category: product.category,
+        sku: product._id
     }
 
     return (
@@ -63,7 +110,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                 dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
             />
             <Breadcrumb items={[
-                { label: "Sản phẩm", href: "/product" },
+                { label: isVi ? "Sản phẩm" : "Products", href: "/product" },
                 { label: product.category, href: `/product/${product.categorySlug}` },
                 { label: product.name, href: `/product/${product.categorySlug}/${product.slug}` }
             ]} />
@@ -84,19 +131,25 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                             <ul className="space-y-3 text-gray-600">
                                 {product.specs.dimensions && (
                                     <li className="flex items-center gap-3">
-                                        <span className="font-semibold text-gray-800 min-w-[100px]">Kích thước:</span>
+                                        <span className="font-semibold text-gray-800 min-w-[100px]">
+                                            {isVi ? "Kích thước:" : "Dimensions:"}
+                                        </span>
                                         <span>{product.specs.dimensions}</span>
                                     </li>
                                 )}
                                 {product.specs.material && (
                                     <li className="flex items-center gap-3">
-                                        <span className="font-semibold text-gray-800 min-w-[100px]">Chất liệu:</span>
+                                        <span className="font-semibold text-gray-800 min-w-[100px]">
+                                            {isVi ? "Chất liệu:" : "Material:"}
+                                        </span>
                                         <span>{product.specs.material}</span>
                                     </li>
                                 )}
                                 {product.specs.collection && (
                                     <li className="flex items-center gap-3">
-                                        <span className="font-semibold text-gray-800 min-w-[100px]">Bộ sưu tập:</span>
+                                        <span className="font-semibold text-gray-800 min-w-[100px]">
+                                            {isVi ? "Bộ sưu tập:" : "Collection:"}
+                                        </span>
                                         <span>{product.specs.collection}</span>
                                     </li>
                                 )}
@@ -105,7 +158,9 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
                         {product.description_product && (
                             <div className="prose prose-gray max-w-none text-gray-600 border-t pt-6">
-                                <h3 className="text-lg font-bold text-gray-800 mb-2">Mô tả chi tiết</h3>
+                                <h3 className="text-lg font-bold text-gray-800 mb-2">
+                                    {isVi ? "Mô tả chi tiết" : "Detailed Description"}
+                                </h3>
                                 <PortableText value={product.description_product} />
                             </div>
                         )}

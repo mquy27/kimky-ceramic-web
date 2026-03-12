@@ -25,7 +25,9 @@ export const PRODUCT_DETAILS_QUERY = groq`
         "images": images[].asset->url,
         description_product,
         specs,
-        isBestSeller
+        price,
+        isBestSeller,
+        _updatedAt
     }
 `
 
@@ -117,7 +119,8 @@ export const ALL_CATEGORIES_QUERY = groq`
         title,
         "slug": slug.current,
         "imageUrl": image.asset->url,
-        description
+        description,
+        _updatedAt
     }
 `
 
@@ -154,7 +157,8 @@ export const COLLECTION_PAGE_QUERY = groq`{
         title,
         subtitle,
         description,
-        "imageUrl": image.asset->url
+        "imageUrl": image.asset->url,
+        _updatedAt
     },
     "products": *[_type == "product" && (language == $locale || !defined(language)) && collection->slug.current == $slug] | order(_createdAt desc) {
         _id,
@@ -177,7 +181,9 @@ export const ALL_COLLECTIONS_QUERY = groq`
         title,
         subtitle,
         "slug": slug.current,
-        "imageUrl": image.asset->url
+        "imageUrl": image.asset->url,
+        description,
+        _updatedAt
     }
 `
 
@@ -207,6 +213,7 @@ export const POST_DETAILS_QUERY = groq`
         "mainImage": mainImage.asset->url,
         "mainVideo": mainVideo.asset->url,
         _createdAt,
+        _updatedAt,
         content[]{
             ...,
             _type == 'textBlock' => {

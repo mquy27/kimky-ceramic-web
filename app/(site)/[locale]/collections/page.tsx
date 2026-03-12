@@ -1,25 +1,59 @@
 
-import { client } from "@/sanity/lib/client";
+import { sanityFetch } from "@/sanity/lib/live";
 import { ALL_COLLECTIONS_QUERY } from "@/sanity/lib/queries";
 import Link from "next/link";
 import Image from "next/image";
 import Breadcrumb from "@/components/shared/Breadcrumb";
 import { ChevronRight } from "lucide-react";
+import { Metadata } from "next";
 
 export const revalidate = 60;
 
-export default async function allCollectionsPage({ params }: { params: Promise<{ locale: string }> }) {
+interface CollectionsPageProps {
+    params: Promise<{ locale: string }>;
+}
+
+export async function generateMetadata({ params }: CollectionsPageProps): Promise<Metadata> {
     const { locale } = await params;
-    const collections = await client.fetch(ALL_COLLECTIONS_QUERY, { locale });
+    const isVi = locale === 'vi';
+    
+    const title = isVi ? 'Bộ sưu tập Gốm - Kim Kỳ Ceramics' : 'Ceramic Collections - Kim Ky Ceramics';
+    const description = isVi 
+        ? 'Khám phá những bộ sưu tập gốm nghệ thuật độc đáo và sang trọng tại Kim Kỳ Ceramics.' 
+        : 'Explore unique and elegant ceramic collections at Kim Ky Ceramics.';
+
+    return {
+        title,
+        description,
+        alternates: {
+            canonical: `/${locale}/collections`,
+            languages: {
+                'vi-VN': '/vi/collections',
+                'en-US': '/en/collections',
+            },
+        },
+        openGraph: {
+            title,
+            description,
+            type: 'website',
+            locale: locale === 'vi' ? 'vi_VN' : 'en_US',
+        }
+    };
+}
+
+export default async function allCollectionsPage({ params }: CollectionsPageProps) {
+    const { locale } = await params;
+    const isVi = locale === 'vi';
+    const { data: collections } = await sanityFetch({ query: ALL_COLLECTIONS_QUERY, params: { locale } });
 
     return (
         <div className="container mx-auto px-2.5 md:px-5 lg:px-30 py-8">
             <Breadcrumb items={[
-                { label: "Bộ sưu tập", href: "/collections" }
+                { label: isVi ? "Bộ sưu tập" : "Collections", href: "/collections" }
             ]} />
 
             <h1 className="text-3xl md:text-4xl font-bold mb-8 text-gray-900 border-l-4 border-secondary pl-4">
-                Tất cả Bộ sưu tập
+                {isVi ? "Tất cả Bộ sưu tập" : "All Collections"}
             </h1>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -63,7 +97,7 @@ export default async function allCollectionsPage({ params }: { params: Promise<{
 
             {collections.length === 0 && (
                 <div className="text-center text-gray-500 py-20">
-                    Chưa có bộ sưu tập nào.
+                    {isVi ? "Chưa có bộ sưu tập nào." : "No collections found."}
                 </div>
             )}
         </div>
