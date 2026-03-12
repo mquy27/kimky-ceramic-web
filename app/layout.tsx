@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Nunito, Nunito_Sans, Lora, Noto_Sans } from "next/font/google";
 import "./globals.css";
 import { SanityLive } from "@/sanity/lib/live";
+import { Analytics } from "@vercel/analytics/react";
 
 const lora = Lora({
   subsets: ["latin"],
@@ -42,6 +43,7 @@ export default function RootLayout({
       >
         {children}
         <SanityLive />
+        <Analytics />
       </body>
     </html>
   );
