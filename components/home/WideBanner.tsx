@@ -21,6 +21,7 @@ export default function WideBanner({ data }: { data: any }) {
                         {data.post.bannerType === 'video' && data.post.videoUrl ? (
                             <video
                                 src={data.post.videoUrl}
+                                poster={data.post.imageUrl}
                                 autoPlay
                                 muted
                                 loop

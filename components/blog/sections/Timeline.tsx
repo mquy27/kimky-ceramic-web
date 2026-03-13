@@ -54,6 +54,7 @@ export default function Timeline({
                         {mediaType === 'video' && video ? (
                             <video
                                 src={video}
+                                poster={image}
                                 loop
                                 muted
                                 playsInline

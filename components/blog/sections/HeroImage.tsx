@@ -41,6 +41,7 @@ export default function HeroImage({ image, video, mediaType = 'image', caption, 
                 {mediaType === 'video' && video && (
                     <video
                         src={video}
+                        poster={image}
                         autoPlay
                         loop
                         muted

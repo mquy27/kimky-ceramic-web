@@ -19,6 +19,7 @@ export default function MagazineGrid({ data }: { data: any }) {
             {post.bannerType === 'video' && post.videoUrl ? (
                 <video
                     src={post.videoUrl}
+                    poster={post.imageUrl}
                     autoPlay
                     muted
                     loop

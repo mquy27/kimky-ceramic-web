@@ -7,7 +7,8 @@ export const ALL_PRODUCTS_QUERY = groq`
         name,
         "slug": slug.current,
         "category": category->title,
-        "image": images[0].asset->url,
+        "categorySlug": category->slug.current,
+        "imageUrl": images[0].asset->url,
         isBestSeller,
         specs,
         description_product
@@ -38,7 +39,8 @@ export const BEST_SELLER_PRODUCTS_QUERY = groq`
         name,
         "slug": slug.current,
         "category": category->title,
-        "image": images[0].asset->url,
+        "categorySlug": category->slug.current,
+        "imageUrl": images[0].asset->url,
         isBestSeller,
         specs,
         description_product
@@ -300,6 +302,8 @@ export const HOME_PAGE_QUERY = groq`
             _id,
             name,
             "slug": slug.current,
+            "category": category->title,
+            "categorySlug": category->slug.current,
             "imageUrl": images[0].asset->url
         }
       },
