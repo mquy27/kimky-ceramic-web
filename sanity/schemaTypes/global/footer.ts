@@ -11,6 +11,12 @@ export default defineType({
     ],
     fields: [
         defineField({
+            name: 'language',
+            type: 'string',
+            readOnly: true,
+            hidden: true,
+        }),
+        defineField({
             name: 'title',
             title: 'Tên trang (Dành cho Admin)',
             type: 'string',

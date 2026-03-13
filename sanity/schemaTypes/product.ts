@@ -17,6 +17,14 @@ export default defineType({
             title: 'Loại sản phẩm',
             type: 'reference',
             to: [{ type: 'category' }],
+            options: {
+                filter: ({ document }) => {
+                    return {
+                        filter: 'language == $language',
+                        params: { language: document.language }
+                    }
+                }
+            },
             validation: (rule) => rule.required(),
         }),
         //collection
@@ -25,6 +33,14 @@ export default defineType({
             title: 'Thuộc Bộ sưu tập (Optional)',
             type: 'reference',
             to: [{ type: 'collection' }],
+            options: {
+                filter: ({ document }) => {
+                    return {
+                        filter: 'language == $language',
+                        params: { language: document.language }
+                    }
+                }
+            },
             description: 'Sản phẩm này thuộc chủ đề nào?',
         }),
         //name - title

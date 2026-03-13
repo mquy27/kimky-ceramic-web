@@ -29,7 +29,21 @@ export default defineType({
             name: 'topProducts',
             title: 'Các Sản Phẩm Top Bán Chạy',
             type: 'array',
-            of: [{ type: 'reference', to: [{ type: 'product' }] }]
+            of: [
+                {
+                    type: 'reference',
+                    to: [{ type: 'product' }],
+                    options: {
+                        filter: ({ document }) => {
+                            const lang = (document as any).language;
+                            return {
+                                filter: 'language == $language',
+                                params: { language: lang }
+                            }
+                        }
+                    }
+                }
+            ]
         }),
         defineField({
             name: 'rightImageCaption',

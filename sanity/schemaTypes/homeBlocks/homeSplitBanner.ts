@@ -26,7 +26,21 @@ export default defineType({
             title: 'Chọn các sản phẩm hiển thị trên nền',
             description: 'Các sản phẩm này sẽ được hiển thị dạng thẻ trượt (Carousel) đè lên hình nền.',
             type: 'array',
-            of: [{ type: 'reference', to: [{ type: 'product' }] }]
+            of: [
+                {
+                    type: 'reference',
+                    to: [{ type: 'product' }],
+                    options: {
+                        filter: ({ document }) => {
+                            const lang = (document as any).language;
+                            return {
+                                filter: 'language == $language',
+                                params: { language: lang }
+                            }
+                        }
+                    }
+                }
+            ]
         }),
     ],
     preview: {

@@ -29,7 +29,21 @@ export default defineType({
             description: 'Tối đa 2 bài viết cho một khối lưới',
             type: 'array',
             validation: (rule) => rule.max(2),
-            of: [{ type: 'reference', to: [{ type: 'post' }] }]
+            of: [
+                {
+                    type: 'reference',
+                    to: [{ type: 'post' }],
+                    options: {
+                        filter: ({ document }) => {
+                            const lang = (document as any).language;
+                            return {
+                                filter: 'language == $language',
+                                params: { language: lang }
+                            }
+                        }
+                    }
+                }
+            ]
         })
     ],
     preview: {

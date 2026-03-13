@@ -58,33 +58,7 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                         <span className="text-amber-500 text-xs md:text-sm font-bold rounded-full uppercase tracking-wider">{product.category}</span>
                         <h2 id="modal-title" className="text-xl md:text-3xl font-bold text-button mt-2">{product.name}</h2>
                     </header>
-                    {/* product specs */}
-                    <div className="mt-4 space-y-2 text-sm text-secondary grow">
-                        {product.specs ? (
-                            <ul className="space-y-1">
-                                {product.specs.dimensions && (
-                                    <li className="flex items-start gap-2">
-                                        <span className="font-semibold text-black min-w-[80px]">{isVi ? "Kích thước:" : "Dimensions:"}</span>
-                                        <span>{product.specs.dimensions}</span>
-                                    </li>
-                                )}
-                                {product.specs.material && (
-                                    <li className="flex items-start gap-2">
-                                        <span className="font-semibold text-black min-w-[80px]">{isVi ? "Chất liệu:" : "Material:"}</span>
-                                        <span>{product.specs.material}</span>
-                                    </li>
-                                )}
-                                {product.specs.collection && (
-                                    <li className="flex items-start gap-2">
-                                        <span className="font-semibold text-black min-w-[80px]">{isVi ? "Bộ sưu tập:" : "Collection:"}</span>
-                                        <span>{product.specs.collection}</span>
-                                    </li>
-                                )}
-                            </ul>
-                        ) : (
-                            <p className="italic text-gray-400">{isVi ? "Đang cập nhật thông số..." : "Updating specifications..."}</p>
-                        )}
-                    </div>
+
                     <div className="mt-4 space-y-2 text-sm text-secondary grow">
                         {product.description_product ? (
                             <PortableText value={product.description_product} />

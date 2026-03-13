@@ -10,7 +10,16 @@ export default defineType({
             title: 'Chọn bài viết để hiển thị Banner',
             description: 'Ảnh bìa và tiêu đề của bài viết sẽ được tự động lấy làm Banner ngang',
             type: 'reference',
-            to: [{ type: 'post' }]
+            to: [{ type: 'post' }],
+            options: {
+                filter: ({ document }) => {
+                    const lang = (document as any).language;
+                    return {
+                        filter: 'language == $language',
+                        params: { language: lang }
+                    }
+                }
+            }
         }),
     ],
     preview: {
