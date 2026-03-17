@@ -10,9 +10,9 @@ export default function MagazineGrid({ data }: { data: any }) {
     if (!data) return null;
 
     const renderPost = (post: any, index: number, extraClass: string = '') => (
-        <Link 
-            key={post._id || index} 
-            href={`/blog/${post.slug}`} 
+        <Link
+            key={post._id || index}
+            href={`/blog/${post.slug}`}
             className={`relative block group overflow-hidden rounded-xl w-full h-[393px] md:h-full ${extraClass}`}
             aria-label={isVi ? `Xem chi tiết bài viết: ${post.title}` : `Read article: ${post.title}`}
         >
@@ -38,7 +38,7 @@ export default function MagazineGrid({ data }: { data: any }) {
             )}
             <div className='absolute inset-0 bg-linear-to-t from-black/50 to-transparent'></div>
             <div className='absolute bottom-2 md:bottom-4 lg:bottom-6 left-2 md:left-4 lg:left-6 right-2 md:right-4 lg:right-6 z-10 transform opacity-100 transition-all duration-300'>
-                <div className='px-4 py-2 rounded-xl flex items-center group'>
+                <div className='lg:px-4 lg:py-2 rounded-xl flex items-center group'>
                     <div className='flex flex-col gap-2 md:gap-4 w-full'>
                         <div className='flex items-end group-hover:gap-2 w-full'>
                             <ArrowRight className='w-0 h-8 group-hover:w-8 text-white shrink-0 transition-all duration-300 mr-2' />
@@ -64,7 +64,7 @@ export default function MagazineGrid({ data }: { data: any }) {
 
                 {data.layout === 'asymmetric' && (
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 h-full w-full">
-                        {data.posts && data.posts.map((post: any, index: number) => 
+                        {data.posts && data.posts.map((post: any, index: number) =>
                             renderPost(post, index, index === 0 ? 'md:col-span-2' : 'md:col-span-1')
                         )}
                     </div>
