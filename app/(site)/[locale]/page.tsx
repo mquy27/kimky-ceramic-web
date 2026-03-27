@@ -18,7 +18,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
     }
 
     return (
-        <main className="px-4 max-w-7xl mx-auto lg:mx-[120px] mt-20">
+        <main className="px-4 max-w-7xl mx-auto mt-20">
             {data.sections?.map((section: any, index: number) => {
                 switch (section._type) {
                     case 'homeHero':

@@ -50,7 +50,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
     const isVi = locale === 'vi';
 
     return (
-        <section className="w-full px-4 lg:px-6 2xl:px-30 py-16">
+        <section className="w-full px-4 max-w-7xl mx-auto py-16">
             <div className="flex flex-col items-start lg:mt-20 mb-8">
                 <h1 className="text-5xl lg:text-7xl font-bold text-gray-900 mb-2">
                     {isVi ? 'Câu chuyện và hành trình' : 'Stories & Journeys'}

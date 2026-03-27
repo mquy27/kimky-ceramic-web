@@ -73,91 +73,93 @@ export default function Navbar({ navData }: { navData?: any }) {
 
     return (
         <>
-            <header className={`flex items-center justify-between flex-wrap bg-primary h-20 px-4 min-[769px]:px-[120px] sticky top-0 z-50 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
-                <div className="flex items-center justify-between w-full min-[769px]:w-auto">
-                    <Link href="/" className="flex items-center gap-2">
-                        <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={70} height={70} />
-                        <div className='flex flex-col items-center'>
-                            <p className='text-button font-lora text-2xl font-bold'>Kim Kỳ</p>
-                            <p className='text-secondary font-noto-sans text-base font-medium'>Ceramic</p>
-                        </div>
-                    </Link>
-                    <button
-                        className="min-[769px]:hidden text-secondary p-2"
-                        onClick={() => setOpen(!open)}
-                        aria-label={t('toggleNavMenu')}
-                    >
-                        {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
-                    </button>
-                </div>
+            <header className={`bg-primary sticky top-0 z-50 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
+                <div className="max-w-7xl mx-auto h-20 px-4 min-[769px]:px-0 flex items-center justify-between flex-wrap w-full">
+                    <div className="flex items-center justify-between w-full min-[769px]:w-auto">
+                        <Link href="/" className="flex items-center gap-2">
+                            <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={70} height={70} />
+                            <div className='flex flex-col items-center'>
+                                <p className='text-button font-lora text-2xl font-bold'>Kim Kỳ</p>
+                                <p className='text-secondary font-noto-sans text-base font-medium'>Ceramic</p>
+                            </div>
+                        </Link>
+                        <button
+                            className="min-[769px]:hidden text-secondary p-2"
+                            onClick={() => setOpen(!open)}
+                            aria-label={t('toggleNavMenu')}
+                        >
+                            {open ? <X aria-hidden="true" /> : <Menu aria-hidden="true" />}
+                        </button>
+                    </div>
 
-                {/* Desktop Menu */}
-                <nav aria-label="Desktop Navigation" className='hidden min-[769px]:flex items-center text-secondary font-noto-sans text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto'>
-                    <ul className="flex gap-4">
-                        {menuItems.map((link) => (
-                            <li key={link.label} className="relative group">
-                                <Link
-                                    href={link.href}
-                                    data-text={link.label}
-                                    className="menu-link min-[769px]:hover:font-bold px-4 py-2 border-none rounded-full bg-button text-white transition-all inline-block"
-                                >
-                                    {link.label}
-                                </Link>
+                    {/* Desktop Menu */}
+                    <nav aria-label="Desktop Navigation" className='hidden min-[769px]:flex items-center text-secondary font-noto-sans text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto'>
+                        <ul className="flex gap-4">
+                            {menuItems.map((link) => (
+                                <li key={link.label} className="relative group">
+                                    <Link
+                                        href={link.href}
+                                        data-text={link.label}
+                                        className="menu-link min-[769px]:hover:font-bold px-4 py-2 border-none rounded-full bg-button text-white transition-all inline-block"
+                                    >
+                                        {link.label}
+                                    </Link>
 
-                                {link.children && (
-                                    <ul className="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left z-[60]">
-                                        {link.children.map((child: any, index: number) => (
-                                            <li key={child.label} className={`${index !== 0 ? "border-t border-gray-100" : ""} relative group/sub`}>
-                                                <Link
-                                                    href={child.href}
-                                                    className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors rounded-xl font-medium text-sm w-full"
-                                                >
-                                                    {child.icon && (
-                                                        <span className="text-button shrink-0">
-                                                            {child.icon}
-                                                        </span>
+                                    {link.children && (
+                                        <ul className="absolute top-full left-0 mt-2 w-64 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform origin-top-left z-[60]">
+                                            {link.children.map((child: any, index: number) => (
+                                                <li key={child.label} className={`${index !== 0 ? "border-t border-gray-100" : ""} relative group/sub`}>
+                                                    <Link
+                                                        href={child.href}
+                                                        className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors rounded-xl font-medium text-sm w-full"
+                                                    >
+                                                        {child.icon && (
+                                                            <span className="text-button shrink-0">
+                                                                {child.icon}
+                                                            </span>
+                                                        )}
+                                                        <span className="flex-1">{child.label}</span>
+                                                        {child.subItems && <ChevronDown className="w-4 h-4 -rotate-90 shrink-0" />}
+                                                    </Link>
+
+                                                    {child.subItems && child.subItems.length > 0 && (
+                                                        <ul className="absolute left-full top-0 w-64 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 transform origin-top-left overflow-hidden z-70 ml-1">
+                                                            {child.subItems.map((sub: any, subIndex: number) => (
+                                                                <li key={sub.label} className={subIndex !== 0 ? "border-t border-gray-100" : ""}>
+                                                                    <Link
+                                                                        href={sub.href}
+                                                                        className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors font-medium text-sm"
+                                                                    >
+                                                                        {sub.imageUrl && (
+                                                                            <div className="relative w-8 h-8 rounded overflow-hidden shrink-0">
+                                                                                <Image
+                                                                                    src={sub.imageUrl}
+                                                                                    alt={sub.label}
+                                                                                    fill
+                                                                                    sizes="32px"
+                                                                                    className="object-cover"
+                                                                                />
+                                                                            </div>
+                                                                        )}
+                                                                        {sub.label}
+                                                                    </Link>
+                                                                </li>
+                                                            ))}
+                                                        </ul>
                                                     )}
-                                                    <span className="flex-1">{child.label}</span>
-                                                    {child.subItems && <ChevronDown className="w-4 h-4 -rotate-90 shrink-0" />}
-                                                </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    )}
+                                </li>
+                            ))}
+                        </ul>
+                    </nav>
 
-                                                {child.subItems && child.subItems.length > 0 && (
-                                                    <ul className="absolute left-full top-0 w-64 bg-white rounded-xl shadow-lg opacity-0 invisible group-hover/sub:opacity-100 group-hover/sub:visible transition-all duration-300 transform origin-top-left overflow-hidden z-70 ml-1">
-                                                        {child.subItems.map((sub: any, subIndex: number) => (
-                                                            <li key={sub.label} className={subIndex !== 0 ? "border-t border-gray-100" : ""}>
-                                                                <Link
-                                                                    href={sub.href}
-                                                                    className="flex items-center gap-3 px-4 py-3 text-secondary hover:bg-gray-50 transition-colors font-medium text-sm"
-                                                                >
-                                                                    {sub.imageUrl && (
-                                                                        <div className="relative w-8 h-8 rounded overflow-hidden shrink-0">
-                                                                            <Image
-                                                                                src={sub.imageUrl}
-                                                                                alt={sub.label}
-                                                                                fill
-                                                                                sizes="32px"
-                                                                                className="object-cover"
-                                                                            />
-                                                                        </div>
-                                                                    )}
-                                                                    {sub.label}
-                                                                </Link>
-                                                            </li>
-                                                        ))}
-                                                    </ul>
-                                                )}
-                                            </li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </li>
-                        ))}
-                    </ul>
-                </nav>
-
-                <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto gap-2'>
-                    <p className='text-secondary font-lora text-lg font-medium'>{t('madeIn')}</p>
-                    <LanguageSwitcher />
+                    <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto gap-2'>
+                        <p className='text-secondary font-lora text-lg font-medium'>{t('madeIn')}</p>
+                        <LanguageSwitcher />
+                    </div>
                 </div>
             </header>
 

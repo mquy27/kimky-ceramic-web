@@ -26,7 +26,9 @@ export default function HeroImage({ image, video, mediaType = 'image', caption, 
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-100px" }}
                 transition={{ duration: 0.6 }}
-                className={`relative ${layout === 'half' ? 'aspect-video' : 'aspect-[21/9] md:aspect-[3/1] h-svh'} w-full overflow-hidden`}
+                className={`relative ${layout === 'half' 
+                    ? 'aspect-video' 
+                    : (mediaType === 'video' ? 'h-svh' : 'aspect-21/9 md:aspect-3/1')} w-full overflow-hidden`}
             >
                 {mediaType === 'image' && image && (
                     <Image
@@ -46,7 +48,7 @@ export default function HeroImage({ image, video, mediaType = 'image', caption, 
                         loop
                         muted
                         playsInline
-                        className={`w-full h-full object-cover lg:h-[900px] ${layout === 'half' ? 'rounded-xl' : ''}`}
+                        className={`w-full h-full object-cover ${layout === 'half' ? 'rounded-xl' : ''}`}
                     />
                 )}
                 <div className={`absolute inset-0 bg-black/20 pointer-events-none ${layout === 'half' ? 'rounded-xl' : ''}`} />

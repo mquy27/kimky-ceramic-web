@@ -15,7 +15,7 @@ export default function Footer({ data }: { data?: any }) {
     const [isSupportOpen, setIsSupportOpen] = useState(false);
     const [isAboutOpen, setIsAboutOpen] = useState(false);
     return (
-        <footer className="bg-gray-200 mt-10 md:mt-16 py-16 px-4 min-[769px]:px-[120px] relative overflow-hidden [text-shadow:0_2px_4px_rgb(0_0_0/1)]">
+        <footer className="bg-gray-200 mt-10 md:mt-16 py-16 relative overflow-hidden [text-shadow:0_2px_4px_rgb(0_0_0/1)]">
             <div className="absolute inset-x-0 top-0 z-10 min-h-[1000px] w-full pointer-events-none">
                 <Image 
                     src={data?.backgroundImage || footerBg} 
@@ -26,6 +26,7 @@ export default function Footer({ data }: { data?: any }) {
                 />
             </div>
             <div className="absolute inset-0 bg-black/40 z-10"></div>
+            <div className="max-w-7xl mx-auto px-4 w-full">
             <div className="grid grid-cols-1 min-[769px]:grid-cols-12 gap-8 relative z-20">
                 <div className="min-[769px]:col-span-5">
                     <div className="flex flex-col gap-5" itemScope itemType="https://schema.org/Organization">
@@ -202,8 +203,9 @@ export default function Footer({ data }: { data?: any }) {
                         </div>
                     </div>
                 </div>
+                </div>
             </div>
-        </footer >
+        </footer>
     );
 }
 
