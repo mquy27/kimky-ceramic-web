@@ -136,11 +136,11 @@ export default async function ProductPage({ searchParams, params }: ProductPageP
                 <CollectionList />
             </div>
 
-            <div className="max-w-7xl mx-auto px-4 mb-8">
+            <div className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-8">
                 <ProductFilter categories={categories} collections={collections} />
             </div>
 
-            <section className="max-w-7xl mx-auto px-4 mb-20">
+            <section className="container mx-auto px-2.5 md:px-5 lg:px-30 mb-20">
                 <Suspense key={`${categorySlug}-${collectionSlug}-${searchSlug}`} fallback={<div className="h-96 flex items-center justify-center text-gray-500">Đang tải sản phẩm...</div>}>
                     <ProductList initialProducts={initialProducts} categorySlug={categorySlug} collectionSlug={collectionSlug} searchSlug={searchSlug} />
                 </Suspense>
