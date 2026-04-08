@@ -37,7 +37,7 @@ const PRODUCTS_SLUGS_QUERY = groq`
 `
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-    const baseUrl = 'https://kimkyceramic.com'
+    const baseUrl = 'https://www.kimky.vn'
     const locales = ['vi', 'en']
 
     // Static pages

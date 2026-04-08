@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
             userAgent: '*',
             allow: '/',
         },
-        sitemap: 'https://kimkyceramic.com/sitemap.xml',
+        sitemap: 'https://www.kimky.vn/sitemap.xml',
     }
 }
