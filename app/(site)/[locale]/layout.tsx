@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
             'gốm sứ', 'gốm nghệ thuật', 'gốm thủ công', 'Kim Kỳ Ceramics', 
             'ceramics', 'handcrafted ceramics', 'artistic ceramics', 'Vietnam ceramics'
         ],
-        metadataBase: new URL('https://kimkyceramic.com'),
+        metadataBase: new URL('https://www.kimky.vn'),
         alternates: {
             canonical: `/${locale}`,
             languages: {
@@ -43,7 +43,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
         openGraph: {
             title,
             description,
-            url: 'https://kimkyceramic.com',
+            url: 'https://www.kimky.vn',
             siteName: 'Kim Kỳ Ceramics',
             locale: isVi ? 'vi_VN' : 'en_US',
             type: 'website',
@@ -93,8 +93,8 @@ export default async function SiteLayout({
         '@context': 'https://schema.org',
         '@type': 'Organization',
         name: 'Kim Kỳ Ceramics',
-        url: 'https://kimkyceramic.com',
-        logo: 'https://kimkyceramic.com/kimky-logo.png',
+        url: 'https://www.kimky.vn',
+        logo: 'https://www.kimky.vn/kimky-logo.png',
         description: 'Premium handcrafted artistic ceramics from Vietnam.',
         address: {
             '@type': 'PostalAddress',

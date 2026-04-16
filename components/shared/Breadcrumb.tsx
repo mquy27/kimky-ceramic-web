@@ -10,7 +10,7 @@ interface BreadcrumbProps {
 export default function Breadcrumb({ items }: BreadcrumbProps) {
     const locale = useLocale();
     const isVi = locale === 'vi';
-    const baseUrl = "https://kimkyceramic.com";
+    const baseUrl = "https://www.kimky.vn";
 
     const jsonLd = {
         "@context": "https://schema.org",

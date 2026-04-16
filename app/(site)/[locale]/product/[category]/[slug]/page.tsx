@@ -22,9 +22,9 @@ interface ProductDetailPageProps {
 
 export async function generateMetadata({ params }: ProductDetailPageProps): Promise<Metadata> {
     const { slug, locale, category } = await params;
-    const { data: product } = await sanityFetch({ 
-        query: PRODUCT_DETAILS_QUERY, 
-        params: { slug, locale } 
+    const { data: product } = await sanityFetch({
+        query: PRODUCT_DETAILS_QUERY,
+        params: { slug, locale }
     });
 
     if (!product) {
@@ -34,8 +34,8 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
     }
 
     const title = `${product.name} | Kim Kỳ Ceramics`;
-    const description = product.description_product 
-        ? toPlainText(product.description_product).substring(0, 160) 
+    const description = product.description_product
+        ? toPlainText(product.description_product).substring(0, 160)
         : (locale === 'vi' ? `Mua ngay ${product.name} chất lượng cao tại Kim Kỳ Ceramics.` : `Buy high-quality ${product.name} at Kim Ky Ceramics.`);
 
     return {
@@ -73,11 +73,11 @@ const toPlainText = (blocks: any = []) => {
 export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
     const { slug, locale, category: categoryParam } = await params;
     const isVi = locale === 'vi';
-    const { data: product } = await sanityFetch({ 
-        query: PRODUCT_DETAILS_QUERY, 
-        params: { slug, locale } 
+    const { data: product } = await sanityFetch({
+        query: PRODUCT_DETAILS_QUERY,
+        params: { slug, locale }
     });
-    
+
     if (!product) return notFound();
 
     const images = product.images || [];
@@ -97,7 +97,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             availability: 'https://schema.org/InStock',
             priceCurrency: 'VND',
             price: product.price || '0',
-            url: `https://kimkyceramic.com/${locale}/product/${categoryParam}/${slug}`
+            url: `https://www.kimky.vn/${locale}/product/${categoryParam}/${slug}`
         },
         category: product.category,
         sku: product._id

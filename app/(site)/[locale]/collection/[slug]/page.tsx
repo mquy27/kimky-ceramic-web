@@ -68,14 +68,14 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
         name: collectionInfo.title,
         description: collectionInfo.description || collectionInfo.subtitle,
         image: collectionInfo.imageUrl,
-        url: `https://kimkyceramic.com/${locale}/collection/${slug}`,
+        url: `https://www.kimky.vn/${locale}/collection/${slug}`,
         mainEntity: {
             '@type': 'ItemList',
             numberOfItems: products?.length || 0,
             itemListElement: products?.map((product: any, index: number) => ({
                 '@type': 'ListItem',
                 position: index + 1,
-                url: `https://kimkyceramic.com/${locale}/product/${product.categorySlug}/${product.slug}`
+                url: `https://www.kimky.vn/${locale}/product/${product.categorySlug}/${product.slug}`
             }))
         }
     }

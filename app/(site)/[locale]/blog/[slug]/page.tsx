@@ -90,19 +90,19 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
         author: {
             '@type': 'Organization',
             name: 'Kim Kỳ Ceramics',
-            url: 'https://kimkyceramic.com'
+            url: 'https://www.kimky.vn'
         },
         publisher: {
             '@type': 'Organization',
             name: 'Kim Kỳ Ceramics',
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://kimkyceramic.com/logo.png' // Adjust to actual logo path if known
+                url: 'https://www.kimky.vn/kimky-logo.png'
             }
         },
         mainEntityOfPage: {
             '@type': 'WebPage',
-            '@id': `https://kimkyceramic.com/${locale}/blog/${slug}`
+            '@id': `https://www.kimky.vn/${locale}/blog/${slug}`
         }
     }
 
