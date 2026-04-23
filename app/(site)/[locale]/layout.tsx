@@ -72,6 +72,9 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
                 'max-snippet': -1,
             },
         },
+        verification: {
+            google: 'UtyziLH0Orf68xT7lGh9UojxZyz2A-WUrEUKRb31XN0',
+        },
     };
 }
 
