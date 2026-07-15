@@ -1,8 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
 import { useLocale } from 'next-intl';
 
 interface HeroImageProps {
@@ -16,16 +21,35 @@ interface HeroImageProps {
 export default function HeroImage({ image, video, mediaType = 'image', caption, layout = 'full' }: HeroImageProps) {
     const locale = useLocale();
     const isVi = locale === 'vi';
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        let ctx = gsap.context(() => {
+            gsap.fromTo(containerRef.current,
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: containerRef.current,
+                        start: "top 85%",
+                        once: true
+                    }
+                }
+            );
+        }, containerRef);
+        return () => ctx.revert();
+    }, []);
+
     if (mediaType === 'image' && !image) return null;
     if (mediaType === 'video' && !video) return null;
 
     return (
         <section className={`mb-8 ${layout === 'half' ? 'w-full px-2.5' : 'w-full'}`}>
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.6 }}
+            <div
+                ref={containerRef}
                 className={`relative ${layout === 'half' 
                     ? 'aspect-video' 
                     : (mediaType === 'video' ? 'h-svh' : 'aspect-21/9 md:aspect-3/1')} w-full overflow-hidden`}
@@ -52,7 +76,7 @@ export default function HeroImage({ image, video, mediaType = 'image', caption, 
                     />
                 )}
                 <div className={`absolute inset-0 bg-black/20 pointer-events-none ${layout === 'half' ? 'rounded-xl' : ''}`} />
-            </motion.div>
+            </div>
         </section>
     );
 }
