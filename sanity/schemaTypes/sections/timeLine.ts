@@ -1,4 +1,6 @@
 import { defineField, defineType } from 'sanity'
+import { VisualSelector } from '../../components/VisualSelector'
+import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
 
 export default defineType({
     name: 'timeLine',
@@ -30,7 +32,9 @@ export default defineType({
                     { title: 'Ảnh', value: 'image' },
                     { title: 'Video', value: 'video' }
                 ],
-                layout: 'radio'
+            },
+            components: {
+                input: VisualSelector
             },
             initialValue: 'image',
         }),
@@ -58,6 +62,14 @@ export default defineType({
             type: 'boolean',
             initialValue: false,
             description: 'Bật lên thì Ảnh sẽ nằm bên Trái. Tắt đi thì Ảnh nằm bên Phải.'
+        }),
+        defineField({
+            name: 'layoutPreview',
+            title: 'Mô phỏng Giao diện',
+            type: 'string',
+            components: {
+                input: LiveLayoutPreview
+            }
         })
     ],
 })

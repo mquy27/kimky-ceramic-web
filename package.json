@@ -10,6 +10,7 @@
   },
   "dependencies": {
     "@portabletext/react": "^6.0.2",
+    "@sanity/color-input": "^4.0.7",
     "@sanity/document-internationalization": "^4.0.0",
     "@sanity/image-url": "^1.2.0",
     "@sanity/table": "^2.0.1",

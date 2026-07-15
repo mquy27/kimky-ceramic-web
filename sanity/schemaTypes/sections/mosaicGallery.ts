@@ -1,5 +1,7 @@
 import { defineField, defineType } from 'sanity'
 import { MosaicGalleryPreview } from '../../components/MosaicGalleryPreview'
+import { VisualSelector } from '../../components/VisualSelector'
+import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
 
 export default defineType({
     name: 'mosaicGallery',
@@ -58,6 +60,9 @@ export default defineType({
                     { title: 'Nằm phải (Rộng nửa)', value: 'right' }
                 ]
             },
+            components: {
+                input: VisualSelector
+            },
             initialValue: 'full',
             hidden: ({ parent }) => !parent?.images || parent.images.length !== 1
         }),
@@ -72,8 +77,19 @@ export default defineType({
                     { title: 'Bố cục tự do (Scattered)', value: 'scattered' }
                 ]
             },
+            components: {
+                input: VisualSelector
+            },
             initialValue: 'left-big',
             hidden: ({ parent }) => !parent?.images || parent.images.length !== 3
+        }),
+        defineField({
+            name: 'layoutPreview',
+            title: 'Mô phỏng Giao diện',
+            type: 'string',
+            components: {
+                input: LiveLayoutPreview
+            }
         })
     ],
     components: {

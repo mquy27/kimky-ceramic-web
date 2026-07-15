@@ -5,6 +5,7 @@ import MosaicGallery from "./sections/MosaicGallery";
 import Quote from "./sections/Quote";
 import Service from "./sections/Service";
 import TableBlock from "./sections/TableBlock";
+import ContentGallery from "./sections/ContentGallery";
 
 interface RenderBodyProps {
     content: any[];
@@ -27,7 +28,7 @@ export default function RenderBody({ content }: RenderBodyProps) {
                     case 'heroImage':
                         return <HeroImage key={key} mediaType={block.mediaType} video={block.video} image={block.image} caption={block.caption} layout={block.layout} />;
                     case 'twoColumn':
-                        return <TwoColumn key={key} title={block.title} content={block.content} image={block.image} reverse={block.reverse} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} />;
+                        return <TwoColumn key={key} title={block.title} titleSize={block.titleSize} content={block.content} image={block.image} imageSize={block.imageSize} icon={block.icon} reverse={block.reverse} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} backgroundColor={block.backgroundColor} textColor={block.textColor} />;
                     case 'mosaicGallery':
                         return <MosaicGallery key={key} images={block.images} layoutType={block.layoutType} singleLayout={block.singleLayout} />;
                     case 'quote':
@@ -36,6 +37,8 @@ export default function RenderBody({ content }: RenderBodyProps) {
                         return <Service key={key} serviceName={block.serviceName} description={block.description} pricing={block.pricing} workflow={block.workflow} ctaText={block.ctaText} />;
                     case 'tableBlock':
                         return <TableBlock key={key} title={block.title} tableData={block.tableData} />;
+                    case 'contentGallery':
+                        return <ContentGallery key={key} title={block.title} content={block.content} reverse={block.reverse} galleryGroups={block.galleryGroups} />;
                     default:
                         // Useful for debugging if a new block type is added but not handled
                         console.warn('Unknown block type:', block._type);

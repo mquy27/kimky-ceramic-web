@@ -113,6 +113,7 @@ export default defineType({
                 { type: 'services' },
                 { type: 'faqBlock' },
                 { type: 'tableBlock' },
+                { type: 'contentGallery' },
             ],
         }),
     ],

@@ -1,4 +1,6 @@
 import { defineType, defineField } from 'sanity'
+import { VisualSelector } from '../../components/VisualSelector'
+import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
 
 export default defineType({
     name: 'textBlock',
@@ -15,7 +17,9 @@ export default defineType({
                     { title: 'Căn trái - Chia cột', value: 'leftAligned' },
                     { title: 'Tối giản (Minimal)', value: 'minimal' },
                 ],
-                layout: 'radio',
+            },
+            components: {
+                input: VisualSelector
             },
             initialValue: 'centered',
         }),
@@ -29,6 +33,9 @@ export default defineType({
                     { title: 'Vừa (Tiêu chuẩn)', value: 'max-w-5xl' },
                     { title: 'Rộng (Toàn màn hình)', value: 'max-w-7xl' },
                 ],
+            },
+            components: {
+                input: VisualSelector
             },
             initialValue: 'max-w-5xl',
         }),
@@ -71,10 +78,20 @@ export default defineType({
                     { title: 'Nút bấm tròn', value: 'button' },
                     { title: 'Chữ gạch chân', value: 'underline' }
                 ],
-                layout: 'radio'
+            },
+            components: {
+                input: VisualSelector
             },
             initialValue: 'arrowLine',
             hidden: ({ parent }) => !parent?.hasCta,
+        }),
+        defineField({
+            name: 'layoutPreview',
+            title: 'Mô phỏng Giao diện',
+            type: 'string',
+            components: {
+                input: LiveLayoutPreview
+            }
         }),
     ],
     preview: {
