@@ -4,6 +4,7 @@ import TwoColumn from "./sections/TwoColumn";
 import MosaicGallery from "./sections/MosaicGallery";
 import Quote from "./sections/Quote";
 import Service from "./sections/Service";
+import TableBlock from "./sections/TableBlock";
 
 interface RenderBodyProps {
     content: any[];
@@ -33,6 +34,8 @@ export default function RenderBody({ content }: RenderBodyProps) {
                         return <Quote key={key} text={block.text} author={block.author} />;
                     case 'services':
                         return <Service key={key} serviceName={block.serviceName} description={block.description} pricing={block.pricing} workflow={block.workflow} ctaText={block.ctaText} />;
+                    case 'tableBlock':
+                        return <TableBlock key={key} title={block.title} tableData={block.tableData} />;
                     default:
                         // Useful for debugging if a new block type is added but not handled
                         console.warn('Unknown block type:', block._type);

@@ -10,6 +10,8 @@ import mosaicGallery from './sections/mosaicGallery'
 import quote from './sections/quote'
 import services from './sections/services'
 import timeLine from './sections/timeLine'
+import faqBlock from './sections/faqBlock'
+import tableBlock from './sections/tableBlock'
 import post from './post'
 
 // Home Page Schemas
@@ -26,7 +28,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
     product, category, productPage, collection, post,
     textBlock, heroImage, twoColumn, mosaicGallery, quote,
-    services, timeLine,
+    services, timeLine, faqBlock, tableBlock,
     homePage, homeHero, homeBanner, homeMagazine, homeSplitBanner,
     footerSettings
   ],

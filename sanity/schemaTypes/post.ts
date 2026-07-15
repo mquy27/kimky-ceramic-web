@@ -111,6 +111,8 @@ export default defineType({
                 { type: 'mosaicGallery' },
                 { type: 'quote' },
                 { type: 'services' },
+                { type: 'faqBlock' },
+                { type: 'tableBlock' },
             ],
         }),
     ],

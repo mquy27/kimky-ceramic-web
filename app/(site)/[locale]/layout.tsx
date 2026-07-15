@@ -6,6 +6,7 @@ import { NAV_DROPDOWN_QUERY, FOOTER_QUERY } from "@/sanity/lib/queries";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
 import { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 interface LayoutProps {
     children: React.ReactNode;
@@ -118,10 +119,7 @@ export default async function SiteLayout({
 
     return (
         <NextIntlClientProvider messages={messages} locale={locale}>
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(orgJsonLd) }}
-            />
+            <JsonLd data={orgJsonLd} />
             <div className="flex flex-col min-h-screen">
                 <Navbar navData={navData} />
                 <main className="grow">{children}</main>
