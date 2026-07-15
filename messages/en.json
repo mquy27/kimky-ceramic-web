@@ -1,0 +1,23 @@
+{
+    "Navbar": {
+        "home": "Home",
+        "products": "Products",
+        "collections": "Collections",
+        "blog": "Our Story",
+        "about": "About Us",
+        "contact": "Contact",
+        "custom": "Custom",
+        "workshop": "Workshop",
+        "category": "Categories",
+        "featuredCollection": "Featured Collections",
+        "madeIn": "Made in Vietnam",
+        "mobileNav": "Navigation Menu",
+        "closeMenu": "Close Menu",
+        "expand": "Expand",
+        "toggleNavMenu": "Toggle Navigation Menu"
+    },
+    "LanguageSwitcher": {
+        "vi": "VN",
+        "en": "EN"
+    }
+}

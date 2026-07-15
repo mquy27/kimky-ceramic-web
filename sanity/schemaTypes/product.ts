@@ -2,15 +2,55 @@ import { defineField, defineType } from "sanity";
 
 export default defineType({
     name: 'product',
-    title: 'Sản phẩm gốm',
+    title: 'Sản phẩm',
     type: 'document',
     fields: [
+        defineField({
+            name: 'language',
+            type: 'string',
+            readOnly: true,
+            hidden: true,
+        }),
+        //tag - category
+        defineField({
+            name: 'category',
+            title: 'Loại sản phẩm',
+            type: 'reference',
+            to: [{ type: 'category' }],
+            options: {
+                filter: ({ document }) => {
+                    return {
+                        filter: 'language == $language',
+                        params: { language: document.language }
+                    }
+                }
+            },
+            validation: (rule) => rule.required(),
+        }),
+        //collection
+        defineField({
+            name: 'collection',
+            title: 'Thuộc Bộ sưu tập (Optional)',
+            type: 'reference',
+            to: [{ type: 'collection' }],
+            options: {
+                filter: ({ document }) => {
+                    return {
+                        filter: 'language == $language',
+                        params: { language: document.language }
+                    }
+                }
+            },
+            description: 'Sản phẩm này thuộc chủ đề nào?',
+        }),
+        //name - title
         defineField({
             name: 'name',
             title: 'Tên sản phẩm',
             type: 'string',
             validation: (rule) => rule.required(),
         }),
+        //slug - link
         defineField({
             name: 'slug',
             title: 'Đường dẫn (Slug)',
@@ -18,29 +58,89 @@ export default defineType({
             options: {
                 source: 'name',
                 maxLength: 96,
+                isUnique: async (slug, context) => {
+                    const { document, getClient } = context;
+                    const client = getClient({ apiVersion: '2023-01-01' });
+                    const id = document?._id.replace(/^drafts\./, '');
+                    const type = document?._type;
+                    const language = document?.language;
+
+                    const query = `count(*[_type == $type && slug.current == $slug && language == $language && !(_id in [$id, "drafts." + $id])])`;
+                    const params = { type, slug, language, id };
+                    const count = await client.fetch(query, params);
+                    return count === 0;
+                }
             },
             validation: (rule) => rule.required(),
         }),
+        //images - gallery
         defineField({
             name: 'images',
-            title: 'Hình ảnh',
+            title: 'Gallery sản phẩm',
+            description: 'Ảnh đầu tiên sẽ là ảnh đại diện.',
             type: 'array',
             of: [{ type: 'image' }],
+            options: { layout: 'grid' },
+            validation: (rule) => rule.required().min(1),
         }),
+        //description_product - description
         defineField({
-            name: 'category',
-            title: 'Loại men',
-            type: 'string',
+            name: 'description_product',
+            title: 'Mô tả sản phẩm',
+            type: 'array',
+            of: [{ type: 'block' }],
+        }),
+        //bullet points
+        defineField({
+            name: 'specs',
+            title: 'Bullet Points (Thông số sản phẩm)',
+            type: 'object',
+            fields: [
+                defineField({
+                    name: 'dimensions',
+                    title: 'Kích thước',
+                    type: 'string',
+                    description: 'VD: Cao 30cm - Rộng 15cm',
+                }),
+                defineField({
+                    name: 'material',
+                    title: 'Chất liệu',
+                    type: 'string',
+                    description: 'VD: Gốm men rạn',
+                }),
+                defineField({
+                    name: 'collection',
+                    title: 'Bộ sưu tập',
+                    type: 'string',
+                    description: 'VD: Ngoài trời, Mùa thu...',
+                }),
+            ]
+        }),
+        //isTopSeller
+        defineField({
+            name: 'isBestSeller',
+            title: 'Là sản phẩm Bán Chạy (Best Seller)?',
+            type: 'boolean',
+            initialValue: false,
+            description: 'Bật cái này lên thì sản phẩm sẽ được ưu tiên hiện ở mục "Top Bán Chạy" ngoài trang chủ.',
             options: {
-                list: [
-                    { title: 'Men Lam', value: 'men-lam' }
-                ]
+                layout: 'checkbox'
             }
         }),
-        defineField({
-            name: 'description',
-            title: 'Mô tả',
-            type: 'text',
-        }),
     ],
+    preview: {
+        select: {
+            title: 'name',
+            subtitle: 'price',
+            isBestSeller: 'isBestSeller',
+            media: 'images.0'
+        },
+        prepare({ title, subtitle, isBestSeller, media }) {
+            return {
+                title: title,
+                subtitle: `${isBestSeller ? 'Hot' : ''}${subtitle ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(subtitle) : ''}`,
+                media: media
+            }
+        }
+    }
 });
