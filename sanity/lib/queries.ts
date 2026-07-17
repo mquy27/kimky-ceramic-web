@@ -262,6 +262,10 @@ export const POST_DETAILS_QUERY = groq`
                     "video": video.asset->url,
                     reverse
                 }
+            },
+            _type == 'formBlock' => {
+                "imageUrl": image.asset->url,
+                imageSize
             }
         }
     }

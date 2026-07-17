@@ -6,6 +6,7 @@ import Quote from "./sections/Quote";
 import Service from "./sections/Service";
 import TableBlock from "./sections/TableBlock";
 import ContentGallery from "./sections/ContentGallery";
+import FormBlock from "./sections/FormBlock";
 
 interface RenderBodyProps {
     content: any[];
@@ -39,6 +40,8 @@ export default function RenderBody({ content }: RenderBodyProps) {
                         return <TableBlock key={key} title={block.title} tableData={block.tableData} />;
                     case 'contentGallery':
                         return <ContentGallery key={key} title={block.title} content={block.content} reverse={block.reverse} galleryGroups={block.galleryGroups} enableAnimation={block.enableAnimation} />;
+                    case 'formBlock':
+                        return <FormBlock key={key} title={block.title} description={block.description} formType={block.formType} submitButtonText={block.submitButtonText} successMessage={block.successMessage} layout={block.layout} image={block.imageUrl} imageSize={block.imageSize} backgroundColor={block.backgroundColor} />;
                     default:
                         // Useful for debugging if a new block type is added but not handled
                         console.warn('Unknown block type:', block._type);

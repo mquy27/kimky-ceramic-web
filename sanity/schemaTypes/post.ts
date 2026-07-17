@@ -114,6 +114,7 @@ export default defineType({
                 { type: 'faqBlock' },
                 { type: 'tableBlock' },
                 { type: 'contentGallery' },
+                { type: 'formBlock' },
             ],
         }),
     ],

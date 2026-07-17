@@ -283,6 +283,61 @@ export function LiveLayoutPreview(props: StringInputProps) {
         )
     }
 
+    const renderFormBlock = () => {
+        const { layout, backgroundColor, imageSize } = parentValue
+        const isSplit = layout === 'split'
+        const bgColor = backgroundColor?.hex || 'transparent'
+        const hasBg = !!backgroundColor?.hex
+
+        let imageAspect = '4/3'
+        if (imageSize === 'tall') imageAspect = '3/4'
+        if (imageSize === 'square') imageAspect = '1/1'
+
+        return (
+            <Box padding={hasBg ? 4 : 2} style={{ backgroundColor: bgColor, borderRadius: hasBg ? '8px' : '0', transition: 'background-color 0.3s ease' }}>
+                {isSplit ? (
+                    <Flex gap={4} align="center">
+                        <Box style={{ 
+                            flex: 1, 
+                            aspectRatio: imageAspect, 
+                            backgroundColor: '#e6f0ff', 
+                            borderRadius: '8px', 
+                            border: '2px dashed #2276fc',
+                            transition: 'aspect-ratio 0.3s ease'
+                        }}>
+                            <Flex align="center" justify="center" style={{ height: '100%' }}>
+                                <ImageIcon size={32} color="#2276fc" strokeWidth={1.5} />
+                            </Flex>
+                        </Box>
+                        <Flex direction="column" gap={3} style={{ flex: 1 }}>
+                            <Box style={{ width: '60%', height: '14px', backgroundColor: '#101112', borderRadius: '4px' }} />
+                            <Box style={{ width: '100%', height: '32px', backgroundColor: '#f3f4f6', borderRadius: '4px', border: '1px solid #e0e4eb' }} />
+                            <Flex gap={2}>
+                                <Box style={{ flex: 1, height: '32px', backgroundColor: '#f3f4f6', borderRadius: '4px', border: '1px solid #e0e4eb' }} />
+                                <Box style={{ flex: 1, height: '32px', backgroundColor: '#f3f4f6', borderRadius: '4px', border: '1px solid #e0e4eb' }} />
+                            </Flex>
+                            <Box style={{ width: '100%', height: '64px', backgroundColor: '#f3f4f6', borderRadius: '4px', border: '1px solid #e0e4eb' }} />
+                            <Box style={{ width: '100%', height: '32px', backgroundColor: '#101112', borderRadius: '4px' }} />
+                        </Flex>
+                    </Flex>
+                ) : (
+                    <Flex direction="column" gap={3} style={{ width: '60%', margin: '0 auto' }}>
+                        <Flex justify="center">
+                            <Box style={{ width: '40%', height: '16px', backgroundColor: '#101112', borderRadius: '4px' }} />
+                        </Flex>
+                        <Box style={{ width: '100%', height: '32px', backgroundColor: '#f3f4f6', borderRadius: '4px', border: '1px solid #e0e4eb' }} />
+                        <Flex gap={2}>
+                            <Box style={{ flex: 1, height: '32px', backgroundColor: '#f3f4f6', borderRadius: '4px', border: '1px solid #e0e4eb' }} />
+                            <Box style={{ flex: 1, height: '32px', backgroundColor: '#f3f4f6', borderRadius: '4px', border: '1px solid #e0e4eb' }} />
+                        </Flex>
+                        <Box style={{ width: '100%', height: '64px', backgroundColor: '#f3f4f6', borderRadius: '4px', border: '1px solid #e0e4eb' }} />
+                        <Box style={{ width: '100%', height: '32px', backgroundColor: '#101112', borderRadius: '4px' }} />
+                    </Flex>
+                )}
+            </Box>
+        )
+    }
+
     const renderPreview = () => {
         switch (_type) {
             case 'twoColumn':
@@ -297,6 +352,8 @@ export function LiveLayoutPreview(props: StringInputProps) {
                 return renderTimeLine()
             case 'contentGallery':
                 return renderContentGallery()
+            case 'formBlock':
+                return renderFormBlock()
             default:
                 return renderTwoColumn() // fallback for now
         }
