@@ -22,6 +22,12 @@ export default defineType({
     ],
     fields: [
         defineField({
+            name: 'enableAnimation',
+            title: 'Hiệu ứng chữ',
+            type: 'boolean',
+            initialValue: true,
+        }),
+        defineField({
             name: 'title',
             title: 'Tiêu đề (H2)',
             type: 'string',
@@ -144,10 +150,33 @@ export default defineType({
             hidden: ({ parent }) => !parent?.hasCta,
         }),
         defineField({
+            name: 'mediaType',
+            title: 'Loại Media',
+            type: 'string',
+            options: {
+                list: [
+                    { title: 'Hình ảnh', value: 'image' },
+                    { title: 'Video', value: 'video' }
+                ],
+            },
+            components: {
+                input: VisualSelector
+            },
+            initialValue: 'image',
+        }),
+        defineField({
             name: 'image',
             title: 'Hình ảnh',
             type: 'image',
-            options: { hotspot: true }
+            options: { hotspot: true },
+            hidden: ({ parent }) => parent?.mediaType === 'video',
+        }),
+        defineField({
+            name: 'video',
+            title: 'Video',
+            type: 'file',
+            options: { accept: 'video/*' },
+            hidden: ({ parent }) => parent?.mediaType !== 'video',
         }),
         defineField({
             name: 'imageSize',

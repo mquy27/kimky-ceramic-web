@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { ThListIcon } from '@sanity/icons'
 
 export default defineType({
     name: 'tableBlock',
@@ -22,8 +23,9 @@ export default defineType({
         select: { title: 'title' },
         prepare(selection: any) {
             return {
-                title: selection.title || 'Bảng dữ liệu',
-                subtitle: 'Khối dữ liệu dạng Bảng Spreadsheet',
+                title: selection.title,
+                subtitle: 'Khối dữ liệu dạng bảng cho GEO',
+                icon: ThListIcon
             }
         }
     }

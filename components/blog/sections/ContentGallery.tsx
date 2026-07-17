@@ -1,16 +1,50 @@
+'use client';
+
 import { PortableText } from '@portabletext/react'
 import { urlFor } from '@/sanity/lib/image'
 import Image from 'next/image'
 import GallerySlider from './GallerySlider'
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
 
 interface ContentGalleryProps {
     title: string
     content: any[]
     reverse: boolean
     galleryGroups: any[]
+    enableAnimation?: boolean
 }
 
-export default function ContentGallery({ title, content, reverse, galleryGroups }: ContentGalleryProps) {
+export default function ContentGallery({ title, content, reverse, galleryGroups, enableAnimation = true }: ContentGalleryProps) {
+    const textRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!enableAnimation || !textRef.current) return;
+        
+        let ctx = gsap.context(() => {
+            gsap.fromTo(textRef.current,
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: textRef.current,
+                        start: "top 85%",
+                        once: true
+                    }
+                }
+            );
+        }, textRef);
+        return () => ctx.revert();
+    }, [enableAnimation]);
+
     if (!content && (!galleryGroups || galleryGroups.length === 0)) return null
 
     return (
@@ -18,7 +52,7 @@ export default function ContentGallery({ title, content, reverse, galleryGroups 
             <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                 <div className={`flex flex-col md:flex-row gap-12 lg:gap-24 ${reverse ? 'md:flex-row-reverse' : ''}`}>
                     {/* Sticky Content Column */}
-                    <div className="md:w-5/12 relative">
+                    <div ref={textRef} className="md:w-5/12 relative">
                         <div className="sticky top-24 md:top-32">
                             {title && (
                                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-900 tracking-tight">

@@ -1,5 +1,6 @@
 import React from 'react'
 import { urlFor } from '../lib/image'
+import { ArrowLeft, ArrowRight } from 'lucide-react'
 
 export function TwoColumnPreview(props: any) {
     // Props are passed directly from the 'select' query
@@ -43,8 +44,12 @@ export function TwoColumnPreview(props: any) {
                 <div className="font-semibold text-sm whitespace-nowrap overflow-hidden text-ellipsis text-gray-800">
                     {title || 'Khối 2 cột (Chưa có tiêu đề)'}
                 </div>
-                <div className="text-[11px] text-gray-500 mt-0.5">
-                    {reverse ? '⬅️ Ảnh Trái — Chữ Phải' : '➡️ Ảnh Phải — Chữ Trái'}
+                <div className="text-[11px] text-gray-500 mt-0.5 flex items-center gap-1">
+                    {reverse ? (
+                        <><ArrowLeft size={12} className="text-gray-400" /> Ảnh Trái — Chữ Phải</>
+                    ) : (
+                        <><ArrowRight size={12} className="text-gray-400" /> Ảnh Phải — Chữ Trái</>
+                    )}
                 </div>
             </div>
         </div>

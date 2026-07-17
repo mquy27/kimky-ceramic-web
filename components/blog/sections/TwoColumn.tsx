@@ -17,6 +17,8 @@ interface TwoColumnProps {
     title?: string;
     content: any[];
     image: string;
+    video?: string;
+    mediaType?: 'image' | 'video';
     reverse?: boolean;
     hasCta?: boolean;
     ctaText?: string;
@@ -27,6 +29,7 @@ interface TwoColumnProps {
     icon?: 'none' | 'arrow-down' | 'arrow-right' | 'star' | 'check';
     backgroundColor?: any;
     textColor?: any;
+    enableAnimation?: boolean;
 }
 
 const IconMap = {
@@ -51,10 +54,11 @@ const components: PortableTextComponents = {
     }
 };
 
-export default function TwoColumn({ title, content, image, reverse, hasCta, ctaText, ctaUrl, ctaStyle, imageSize = 'standard', titleSize = 'normal', icon = 'none', backgroundColor, textColor }: TwoColumnProps) {
+export default function TwoColumn({ title, content, image, video, mediaType = 'image', reverse, hasCta, ctaText, ctaUrl, ctaStyle, imageSize = 'standard', titleSize = 'normal', icon = 'none', backgroundColor, textColor, enableAnimation = true }: TwoColumnProps) {
     const locale = useLocale();
     const isVi = locale === 'vi';
     const imageRef = useRef<HTMLDivElement>(null);
+    const textRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         let ctx = gsap.context(() => {
@@ -68,6 +72,22 @@ export default function TwoColumn({ title, content, image, reverse, hasCta, ctaT
                         ease: "power3.out",
                         scrollTrigger: {
                             trigger: imageRef.current,
+                            start: "top 85%",
+                            once: true
+                        }
+                    }
+                );
+            }
+            if (enableAnimation && textRef.current) {
+                gsap.fromTo(textRef.current,
+                    { opacity: 0, y: 30 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: textRef.current,
                             start: "top 85%",
                             once: true
                         }
@@ -90,7 +110,7 @@ export default function TwoColumn({ title, content, image, reverse, hasCta, ctaT
                 <div className={`flex flex-col p-2.5 md:flex-row gap-6 lg:gap-16 items-center ${reverse ? 'flex-col-reverse md:flex-row-reverse' : ''}`}>
 
                     {/* Text Content */}
-                    <div className={`w-full md:w-1/2 flex flex-col ${titleSize === 'huge' ? 'gap-6' : ''}`} style={textStyle}>
+                    <div ref={textRef} className={`w-full md:w-1/2 flex flex-col ${titleSize === 'huge' ? 'gap-6' : ''}`} style={textStyle}>
                     {title && (
                         <h2 className={`${
                             titleSize === 'huge' ? 'text-5xl md:text-7xl tracking-tight leading-tight' : 
@@ -116,24 +136,37 @@ export default function TwoColumn({ title, content, image, reverse, hasCta, ctaT
                     )}
                 </div>
 
-                {/* Image */}
-                <div className={`w-full md:w-1/2 ${!image ? 'hidden md:block' : ''}`}>
-                    {image && (
+                {/* Image / Video */}
+                <div className={`w-full md:w-1/2 ${!image && !video ? 'hidden md:block' : ''}`}>
+                    {(image || video) && (
                         <div
                             ref={imageRef}
-                            className={`relative w-full rounded-2xl overflow-hidden ${
+                            className={`relative w-full rounded-2xl overflow-hidden bg-gray-100 ${
                                 imageSize === 'tall' ? 'aspect-[3/4] md:h-[800px] lg:h-[900px]' :
                                 imageSize === 'square' ? 'aspect-square h-fit' :
                                 'aspect-[4/3] md:aspect-[5/4] h-fit md:h-[680px]'
                             }`}
                         >
-                            <Image
-                                src={image}
-                                alt={title || (isVi ? 'Hình ảnh minh họa' : 'Two Column Image')}
-                                fill
-                                className="object-cover"
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                            />
+                            {mediaType !== 'video' && image && (
+                                <Image
+                                    src={image}
+                                    alt={title || (isVi ? 'Hình ảnh minh họa' : 'Two Column Image')}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 768px) 100vw, 50vw"
+                                />
+                            )}
+                            {mediaType === 'video' && video && (
+                                <video
+                                    src={video}
+                                    poster={image}
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    className="object-cover w-full h-full"
+                                />
+                            )}
                         </div>
                     )}
                 </div>

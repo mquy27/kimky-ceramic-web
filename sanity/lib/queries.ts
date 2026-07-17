@@ -232,6 +232,7 @@ export const POST_DETAILS_QUERY = groq`
                 title,
                 content,
                 "image": image.asset->url,
+                "video": video.asset->url,
                 reverse
             },
             _type == 'mosaicGallery' => {

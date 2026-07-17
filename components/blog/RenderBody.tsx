@@ -24,11 +24,11 @@ export default function RenderBody({ content }: RenderBodyProps) {
 
                 switch (block._type) {
                     case 'textBlock':
-                        return <TextBlock key={key} content={block.content} layout={block.layout} width={block.width} heading={block.heading} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} />;
+                        return <TextBlock key={key} content={block.content} layout={block.layout} width={block.width} heading={block.heading} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} enableAnimation={block.enableAnimation} />;
                     case 'heroImage':
                         return <HeroImage key={key} mediaType={block.mediaType} video={block.video} image={block.image} caption={block.caption} layout={block.layout} />;
                     case 'twoColumn':
-                        return <TwoColumn key={key} title={block.title} titleSize={block.titleSize} content={block.content} image={block.image} imageSize={block.imageSize} icon={block.icon} reverse={block.reverse} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} backgroundColor={block.backgroundColor} textColor={block.textColor} />;
+                        return <TwoColumn key={key} title={block.title} titleSize={block.titleSize} content={block.content} image={block.image} mediaType={block.mediaType} video={block.video} imageSize={block.imageSize} icon={block.icon} reverse={block.reverse} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} backgroundColor={block.backgroundColor} textColor={block.textColor} />;
                     case 'mosaicGallery':
                         return <MosaicGallery key={key} images={block.images} layoutType={block.layoutType} singleLayout={block.singleLayout} />;
                     case 'quote':
@@ -38,7 +38,7 @@ export default function RenderBody({ content }: RenderBodyProps) {
                     case 'tableBlock':
                         return <TableBlock key={key} title={block.title} tableData={block.tableData} />;
                     case 'contentGallery':
-                        return <ContentGallery key={key} title={block.title} content={block.content} reverse={block.reverse} galleryGroups={block.galleryGroups} />;
+                        return <ContentGallery key={key} title={block.title} content={block.content} reverse={block.reverse} galleryGroups={block.galleryGroups} enableAnimation={block.enableAnimation} />;
                     default:
                         // Useful for debugging if a new block type is added but not handled
                         console.warn('Unknown block type:', block._type);

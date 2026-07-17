@@ -1,12 +1,20 @@
 import { defineType, defineField } from 'sanity'
 import { VisualSelector } from '../../components/VisualSelector'
 import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
+import { BlockContentIcon } from '@sanity/icons'
+import { TextBlockPreview } from '../../components/TextBlockPreview'
 
 export default defineType({
     name: 'textBlock',
     title: 'Text Block',
     type: 'object',
     fields: [
+        defineField({
+            name: 'enableAnimation',
+            title: 'Hiệu ứng chữ',
+            type: 'boolean',
+            initialValue: true,
+        }),
         defineField({
             name: 'layout',
             title: 'Bố cục (Layout)',
@@ -94,6 +102,9 @@ export default defineType({
             }
         }),
     ],
+    components: {
+        preview: TextBlockPreview
+    },
     preview: {
         select: {
             title: 'heading',
@@ -109,7 +120,7 @@ export default defineType({
 
             return {
                 title: title || text,
-                subtitle: `Kiểu: ${layout === 'centered' ? 'Căn giữa' : 'Căn trái'}`
+                layout: layout
             }
         }
     }
