@@ -115,7 +115,7 @@ export default defineType({
                     { title: 'Không có Nút', value: false, icon: 'no-cta' },
                     { title: 'Có Nút bấm', value: true, icon: 'has-cta' }
                 ]
-            },
+            } as any,
             components: {
                 input: BooleanSelector
             }
