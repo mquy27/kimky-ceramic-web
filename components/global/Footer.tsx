@@ -1,7 +1,7 @@
 "use client";
 import { Link } from "@/i18n/routing";
 import { useLocale } from "next-intl";
-import kimkylogo from '@/public/kimky-logo.png';
+import kimkylogo from '@/public/kimky_logo_white.svg';
 import footerBg from '@/public/ceramic-pettern.png';
 import Image from "next/image";
 import { useState } from "react";
@@ -32,7 +32,7 @@ export default function Footer({ data }: { data?: any }) {
                     <div className="flex flex-col gap-5" itemScope itemType="https://schema.org/Organization">
                         <div className="flex flex-col gap-2.5">
                             <Link href="/" className="flex items-center justify-center min-[769px]:justify-start gap-2.5">
-                                <Image src={data?.logo || kimkylogo} alt="Kim Kỳ Ceramic Logo" width={60} height={60} itemProp="logo" className="rounded-full" />
+                                <Image src={data?.logo || kimkylogo} alt="Kim Kỳ Ceramic Logo" width={120} height={120} itemProp="logo" className="rounded-full w-[120px] h-[120px] md:w-[120px] md:h-[120px]" />
                                 <span className="text-4xl font-bold font-lora text-white" itemProp="name">Kimky Ceramic</span>
                             </Link>
                             <p className="text-white text-2xl text-center min-[769px]:text-start font-semibold" itemProp="description">

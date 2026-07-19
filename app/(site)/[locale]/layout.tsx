@@ -98,7 +98,7 @@ export default async function SiteLayout({
         '@type': 'Organization',
         name: 'Kim Kỳ Ceramics',
         url: 'https://www.kimky.vn',
-        logo: 'https://www.kimky.vn/kimky-logo.png',
+        logo: 'https://www.kimky.vn/kimky_logo.svg',
         description: 'Premium handcrafted artistic ceramics from Vietnam.',
         address: {
             '@type': 'PostalAddress',
