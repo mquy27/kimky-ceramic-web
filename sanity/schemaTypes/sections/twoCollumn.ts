@@ -22,6 +22,16 @@ export default defineType({
             title: 'Kèm nút bấm / Link liên kết?',
             type: 'boolean',
             initialValue: false,
+            options: {
+                // @ts-expect-error - Custom options for BooleanSelector component
+                list: [
+                    { title: 'Không có Nút', value: false, icon: 'no-cta' },
+                    { title: 'Có Nút bấm', value: true, icon: 'has-cta' }
+                ]
+            },
+            components: {
+                input: BooleanSelector
+            }
         }),
         defineField({
             name: 'ctaText',
