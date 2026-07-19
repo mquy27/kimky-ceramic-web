@@ -2,7 +2,7 @@
 
 import { Link } from '@/i18n/routing';
 import Image from 'next/image';
-import kimkyLogo from '@/public/kimky-logo.png';
+import kimkyLogo from '@/public/kimky_logo.svg';
 import { Menu, X, Phone, ArrowRight, Mail, MessageCircle, ChevronDown, ChevronUp, ArrowDown, Facebook, MessageSquare } from "lucide-react";
 import { useState, useEffect, useRef } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -74,10 +74,10 @@ export default function Navbar({ navData }: { navData?: any }) {
     return (
         <>
             <header className={`bg-primary sticky top-0 z-50 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
-                <div className="max-w-7xl mx-auto h-20 px-4 min-[769px]:px-0 flex items-center justify-between flex-wrap w-full">
+                <div className="max-w-7xl mx-auto py-3 px-4 min-[769px]:px-0 flex items-center justify-between flex-wrap w-full">
                     <div className="flex items-center justify-between w-full min-[769px]:w-auto">
                         <Link href="/" className="flex items-center gap-2">
-                            <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={70} height={70} />
+                            <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={75} height={75} className="w-[75px] h-[75px] md:w-[80px] md:h-[80px]" />
                             <div className='flex flex-col items-center'>
                                 <p className='text-button font-lora text-2xl font-bold'>Kim Kỳ</p>
                                 <p className='text-secondary font-noto-sans text-base font-medium'>Ceramic</p>

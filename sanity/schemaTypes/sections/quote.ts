@@ -1,5 +1,6 @@
 import { defineField, defineType } from 'sanity'
 import { QuotePreview } from '../../components/QuotePreview'
+import { BlockquoteIcon } from '@sanity/icons'
 
 export default defineType({
     name: 'quote',
@@ -25,6 +26,13 @@ export default defineType({
         select: {
             title: 'text',
             subtitle: 'author'
+        },
+        prepare(selection) {
+            return {
+                title: selection.title,
+                subtitle: selection.subtitle,
+                icon: BlockquoteIcon
+            }
         }
     }
 })
