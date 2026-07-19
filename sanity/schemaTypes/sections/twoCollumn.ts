@@ -111,13 +111,7 @@ export default defineType({
             type: 'boolean',
             initialValue: false,
             options: {
-                list: [
-                    { title: 'Không có Nút', value: false, icon: 'no-cta' },
-                    { title: 'Có Nút bấm', value: true, icon: 'has-cta' }
-                ]
-            } as any,
-            components: {
-                input: BooleanSelector
+                layout: 'checkbox'
             }
         }),
         defineField({
