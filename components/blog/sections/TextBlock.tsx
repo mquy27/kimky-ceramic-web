@@ -1,7 +1,16 @@
+'use client';
+
 import { PortableText, PortableTextComponents } from '@portabletext/react'
 import { useLocale } from 'next-intl';
 import { Link } from '@/i18n/routing';
 import CTAButton from './CTAButton'
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
 
 const myPortableTextComponents: PortableTextComponents = {
     block: {
@@ -40,14 +49,39 @@ interface TextBlockProps {
     ctaText?: string;
     ctaUrl?: string;
     ctaStyle?: 'arrowLine' | 'button' | 'underline';
+    enableAnimation?: boolean;
 }
 
-export default function TextBlock({ content, layout = 'centered', width = 'max-w-6xl', heading, hasCta, ctaText, ctaUrl, ctaStyle }: TextBlockProps) {
+export default function TextBlock({ content, layout = 'centered', width = 'max-w-6xl', heading, hasCta, ctaText, ctaUrl, ctaStyle, enableAnimation = true }: TextBlockProps) {
+    const containerRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!enableAnimation || !containerRef.current) return;
+        
+        let ctx = gsap.context(() => {
+            gsap.fromTo(containerRef.current,
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: containerRef.current,
+                        start: "top 85%",
+                        once: true
+                    }
+                }
+            );
+        }, containerRef);
+        return () => ctx.revert();
+    }, [enableAnimation]);
+
     if (!content) return null;
 
     if (layout === 'leftAligned') {
         return (
-            <div className={`flex flex-col md:flex-row gap-8 md:gap-16 mx-auto mt-5 md:mt-16 w-full px-4 ${width}`}>
+            <div ref={containerRef} className={`flex flex-col md:flex-row gap-8 md:gap-16 mx-auto mt-5 md:mt-16 w-full px-4 ${width}`}>
                 {heading && (
                     <div className="md:w-1/3 shrink-0">
                         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 sticky top-24">{heading}</h1>
@@ -63,7 +97,7 @@ export default function TextBlock({ content, layout = 'centered', width = 'max-w
 
     if (layout === 'minimal') {
         return (
-            <div className={`mx-auto w-full p-4 mt-5 md:mt-16 ${width} flex flex-col justify-start`}>
+            <div ref={containerRef} className={`mx-auto w-full p-4 mt-5 md:mt-16 ${width} flex flex-col justify-start`}>
                 <div className="text-left">
                     {heading && <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">{heading}</h1>}
                     <div className="flex flex-col">
@@ -77,7 +111,7 @@ export default function TextBlock({ content, layout = 'centered', width = 'max-w
 
     // Default: centered
     return (
-        <div className={`flex flex-col items-center text-center mx-auto mt-5 md:mt-16 w-full px-4 ${width}`}>
+        <div ref={containerRef} className={`flex flex-col items-center text-center mx-auto mt-5 md:mt-16 w-full px-4 ${width}`}>
             {heading && <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8 w-full text-center">{heading}</h1>}
             <div className="flex flex-col items-center text-center w-full">
                 <PortableText value={content} components={myPortableTextComponents} />

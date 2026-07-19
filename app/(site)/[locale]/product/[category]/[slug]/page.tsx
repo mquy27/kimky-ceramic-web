@@ -9,6 +9,7 @@ import ProductGallery from "@/components/product/ProductGallery";
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 export const revalidate = 60;
 
@@ -105,10 +106,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
     return (
         <div className="container mx-auto px-2.5 md:px-5 lg:px-30 py-10 fade-in animate-in">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <Breadcrumb items={[
                 { label: isVi ? "Sản phẩm" : "Products", href: "/product" },
                 { label: product.category, href: `/product/${product.categorySlug}` },

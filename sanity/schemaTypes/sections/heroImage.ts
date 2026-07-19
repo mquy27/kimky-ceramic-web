@@ -1,5 +1,7 @@
 import { defineField, defineType } from 'sanity'
 import { HeroImagePreview } from '../../components/HeroImagePreview'
+import { VisualSelector } from '../../components/VisualSelector'
+import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
 
 export default defineType({
     name: 'heroImage',
@@ -15,7 +17,9 @@ export default defineType({
                     { title: 'Hình ảnh', value: 'image' },
                     { title: 'Video', value: 'video' },
                 ],
-                layout: 'radio',
+            },
+            components: {
+                input: VisualSelector
             },
             initialValue: 'image',
         }),
@@ -52,7 +56,18 @@ export default defineType({
                     { title: 'Có lề 2 bên', value: 'half' },
                 ],
             },
+            components: {
+                input: VisualSelector
+            },
             initialValue: 'full',
+        }),
+        defineField({
+            name: 'layoutPreview',
+            title: 'Mô phỏng Giao diện',
+            type: 'string',
+            components: {
+                input: LiveLayoutPreview
+            }
         }),
     ],
     components: {

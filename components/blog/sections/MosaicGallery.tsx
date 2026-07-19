@@ -1,7 +1,13 @@
 'use client';
 
 import Image from 'next/image';
-import { motion } from 'framer-motion';
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
 import { useLocale } from 'next-intl';
 
 export type MediaItem = string | { url: string; _type?: string; caption?: string };
@@ -45,14 +51,35 @@ const MediaComponent = ({ item, fill = true, className = '', sizes }: { item: Me
 
 const MosaicItem = ({ item, containerClassName, imageContainerClassName, sizes, delay = 0 }: { item: MediaItem, containerClassName: string, imageContainerClassName: string, sizes?: string, delay?: number }) => {
     const caption = typeof item === 'object' ? item.caption : undefined;
+    const ref = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        let ctx = gsap.context(() => {
+            if (ref.current) {
+                gsap.fromTo(ref.current,
+                    { opacity: 0, y: 30 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        delay: delay,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: ref.current,
+                            start: "top 85%",
+                            once: true
+                        }
+                    }
+                );
+            }
+        });
+        return () => ctx.revert();
+    }, [delay]);
 
     return (
-        <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, ease: "easeOut", delay }}
-            className={`flex flex-col gap-3 md:gap-4 ${containerClassName}`}
+        <div
+            ref={ref}
+            className={`flex flex-col gap-3 md:gap-4 opacity-0 translate-y-[30px] ${containerClassName}`}
         >
             <div className={imageContainerClassName}>
                 <MediaComponent item={item} sizes={sizes} />
@@ -62,7 +89,7 @@ const MosaicItem = ({ item, containerClassName, imageContainerClassName, sizes, 
                     {caption}
                 </div>
             )}
-        </motion.div>
+        </div>
     );
 };
 

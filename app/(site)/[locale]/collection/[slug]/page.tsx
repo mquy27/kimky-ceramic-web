@@ -6,6 +6,7 @@ import Breadcrumb from "@/components/shared/Breadcrumb";
 import ProductList from "@/components/product/ProductList";
 import { Suspense } from "react";
 import { Metadata } from "next";
+import { JsonLd } from "@/components/seo/JsonLd";
 
 interface CollectionPageProps {
     params: Promise<{ slug: string, locale: string }>;
@@ -82,10 +83,7 @@ export default async function CollectionPage({ params }: CollectionPageProps) {
 
     return (
         <div className="container mx-auto px-2.5 md:px-5 lg:px-30 py-8">
-            <script
-                type="application/ld+json"
-                dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-            />
+            <JsonLd data={jsonLd} />
             <Breadcrumb items={[
                 { label: isVi ? "Sản phẩm" : "Products", href: "/product" },
                 { label: collectionInfo.title, href: `/collection/${slug}` }

@@ -1,5 +1,6 @@
 import React from 'react'
 import { urlFor } from '../lib/image'
+import { Image as ImageIcon } from 'lucide-react'
 
 export function MosaicGalleryPreview(props: any) {
     const { images, layout } = props
@@ -41,9 +42,12 @@ export function MosaicGalleryPreview(props: any) {
 
             <div>
                 <div className="font-semibold text-sm text-gray-800">Bộ sưu tập Mosaic</div>
-                <div className="text-[11px] text-gray-500">
-                    {isLeftBig ? '🖼️ Ảnh lớn bên Trái' : '🖼️ Ảnh lớn bên Phải'}
-                    {images?.length > 0 && ` • ${images.length} ảnh`}
+                <div className="text-[11px] text-gray-500 flex items-center gap-1 mt-0.5">
+                    <ImageIcon size={12} className="text-gray-400" />
+                    <span>
+                        {isLeftBig ? 'Ảnh lớn bên Trái' : 'Ảnh lớn bên Phải'}
+                        {images?.length > 0 && ` • ${images.length} ảnh`}
+                    </span>
                 </div>
             </div>
         </div>

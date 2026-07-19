@@ -1,0 +1,144 @@
+'use client';
+
+import { PortableText } from '@portabletext/react'
+import { urlFor } from '@/sanity/lib/image'
+import Image from 'next/image'
+import GallerySlider from './GallerySlider'
+import { useEffect, useRef } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+}
+
+interface ContentGalleryProps {
+    title: string
+    content: any[]
+    reverse: boolean
+    galleryGroups: any[]
+    enableAnimation?: boolean
+}
+
+export default function ContentGallery({ title, content, reverse, galleryGroups, enableAnimation = true }: ContentGalleryProps) {
+    const textRef = useRef<HTMLDivElement>(null);
+
+    useEffect(() => {
+        if (!enableAnimation || !textRef.current) return;
+        
+        let ctx = gsap.context(() => {
+            gsap.fromTo(textRef.current,
+                { opacity: 0, y: 30 },
+                {
+                    opacity: 1,
+                    y: 0,
+                    duration: 1,
+                    ease: "power3.out",
+                    scrollTrigger: {
+                        trigger: textRef.current,
+                        start: "top 85%",
+                        once: true
+                    }
+                }
+            );
+        }, textRef);
+        return () => ctx.revert();
+    }, [enableAnimation]);
+
+    if (!content && (!galleryGroups || galleryGroups.length === 0)) return null
+
+    return (
+        <section className="py-16 md:py-24">
+            <div className="container mx-auto px-4 md:px-8 max-w-7xl">
+                <div className={`flex flex-col md:flex-row gap-12 lg:gap-24 ${reverse ? 'md:flex-row-reverse' : ''}`}>
+                    {/* Sticky Content Column */}
+                    <div ref={textRef} className="md:w-5/12 relative">
+                        <div className="sticky top-24 md:top-32">
+                            {title && (
+                                <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-900 tracking-tight">
+                                    {title}
+                                </h2>
+                            )}
+                            {content && (
+                                <div className="prose prose-lg text-gray-600">
+                                    <PortableText value={content} />
+                                </div>
+                            )}
+                        </div>
+                    </div>
+
+                    {/* Scrolling Gallery Column */}
+                    <div className="md:w-7/12 flex flex-col gap-5">
+                        {galleryGroups && galleryGroups.map((group: any, idx: number) => {
+                            const { _type } = group
+
+                            // Render Full Layout
+                            if (_type === 'galleryFull') {
+                                const { image } = group
+                                if (!image) return null
+                                return (
+                                    <div key={idx} className="flex flex-col gap-3">
+                                        <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100">
+                                            <Image 
+                                                src={urlFor(image).url()} 
+                                                alt={image.caption || 'Gallery Image'}
+                                                fill 
+                                                className="object-cover"
+                                            />
+                                        </div>
+                                        {image.caption && (
+                                            <p className="text-sm text-gray-500 font-medium">{image.caption}</p>
+                                        )}
+                                    </div>
+                                )
+                            }
+
+                            // Render Half Layout
+                            if (_type === 'galleryHalf') {
+                                const { image1, image2 } = group
+                                if (!image1 && !image2) return null
+                                return (
+                                    <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                        {[image1, image2].filter(Boolean).map((img: any, i: number) => (
+                                            <div key={i} className="flex flex-col gap-3">
+                                                <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100">
+                                                    <Image 
+                                                        src={urlFor(img).url()} 
+                                                        alt={img.caption || 'Gallery Image'}
+                                                        fill 
+                                                        className="object-cover"
+                                                    />
+                                                </div>
+                                                {img.caption && (
+                                                    <p className="text-sm text-gray-500 font-medium">{img.caption}</p>
+                                                )}
+                                            </div>
+                                        ))}
+                                    </div>
+                                )
+                            }
+
+                            // Render Slider Layout
+                            if (_type === 'gallerySlider') {
+                                const { images } = group
+                                if (!images || images.length === 0) return null
+                                return <GallerySlider key={idx} images={images} />
+                            }
+
+                            return null
+                        })}
+                    </div>
+                </div>
+            </div>
+            <style>{`
+                .hide-scrollbar::-webkit-scrollbar {
+                    display: none;
+                }
+                .hide-scrollbar {
+                    -ms-overflow-style: none;
+                    scrollbar-width: none;
+                }
+            `}</style>
+        </section>
+    )
+}
