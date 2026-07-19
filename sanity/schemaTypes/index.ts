@@ -12,6 +12,8 @@ import services from './sections/services'
 import timeLine from './sections/timeLine'
 import faqBlock from './sections/faqBlock'
 import tableBlock from './sections/tableBlock'
+import contentGallery from './sections/contentGallery'
+import formBlock from './sections/formBlock'
 import post from './post'
 
 // Home Page Schemas
@@ -28,7 +30,7 @@ export const schema: { types: SchemaTypeDefinition[] } = {
   types: [
     product, category, productPage, collection, post,
     textBlock, heroImage, twoColumn, mosaicGallery, quote,
-    services, timeLine, faqBlock, tableBlock,
+    services, timeLine, faqBlock, tableBlock, contentGallery, formBlock,
     homePage, homeHero, homeBanner, homeMagazine, homeSplitBanner,
     footerSettings
   ],

@@ -6,6 +6,7 @@ import CTAButton from './CTAButton';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ArrowDown, ArrowRight, Star, Check } from 'lucide-react';
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
@@ -16,23 +17,48 @@ interface TwoColumnProps {
     title?: string;
     content: any[];
     image: string;
+    video?: string;
+    mediaType?: 'image' | 'video';
     reverse?: boolean;
     hasCta?: boolean;
     ctaText?: string;
     ctaUrl?: string;
     ctaStyle?: 'arrowLine' | 'button' | 'underline';
+    imageSize?: 'standard' | 'tall' | 'square';
+    titleSize?: 'normal' | 'large' | 'huge';
+    icon?: 'none' | 'arrow-down' | 'arrow-right' | 'star' | 'check';
+    backgroundColor?: any;
+    textColor?: any;
+    enableAnimation?: boolean;
 }
+
+const IconMap = {
+    'arrow-down': ArrowDown,
+    'arrow-right': ArrowRight,
+    'star': Star,
+    'check': Check,
+};
 
 const components: PortableTextComponents = {
     block: {
         normal: ({ children }) => <p className="mb-4">{children}</p>,
+        h2: ({ children }) => <h2 className="text-3xl font-bold mt-8 mb-4 text-gray-900">{children}</h2>,
+        h3: ({ children }) => <h3 className="text-2xl font-bold mt-6 mb-3 text-gray-900">{children}</h3>,
+        h4: ({ children }) => <h4 className="text-xl font-bold mt-4 mb-2 text-gray-900">{children}</h4>,
+        blockquote: ({ children }) => <blockquote className="border-l-4 border-gray-300 pl-4 italic my-4 text-gray-600">{children}</blockquote>,
     },
+    marks: {
+        textColor: ({ children, value }) => {
+            return <span style={{ color: value?.color?.hex }}>{children}</span>;
+        }
+    }
 };
 
-export default function TwoColumn({ title, content, image, reverse, hasCta, ctaText, ctaUrl, ctaStyle }: TwoColumnProps) {
+export default function TwoColumn({ title, content, image, video, mediaType = 'image', reverse, hasCta, ctaText, ctaUrl, ctaStyle, imageSize = 'standard', titleSize = 'normal', icon = 'none', backgroundColor, textColor, enableAnimation = true }: TwoColumnProps) {
     const locale = useLocale();
     const isVi = locale === 'vi';
     const imageRef = useRef<HTMLDivElement>(null);
+    const textRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
         let ctx = gsap.context(() => {
@@ -52,41 +78,100 @@ export default function TwoColumn({ title, content, image, reverse, hasCta, ctaT
                     }
                 );
             }
+            if (enableAnimation && textRef.current) {
+                gsap.fromTo(textRef.current,
+                    { opacity: 0, y: 30 },
+                    {
+                        opacity: 1,
+                        y: 0,
+                        duration: 1,
+                        ease: "power3.out",
+                        scrollTrigger: {
+                            trigger: textRef.current,
+                            start: "top 85%",
+                            once: true
+                        }
+                    }
+                );
+            }
         });
         return () => ctx.revert();
     }, []);
 
-    return (
-        <div className="container mx-auto mt-5 md:mt-16 max-w-7xl">
-            <div className={`flex flex-col p-2.5 md:flex-row gap-6 lg:gap-16 items-center ${reverse ? 'flex-col-reverse md:flex-row-reverse' : ''}`}>
+    const bgColor = backgroundColor?.hex;
+    const txtColor = textColor?.hex;
 
-                {/* Text Content */}
-                <div className="w-full md:w-1/2">
-                    {title && <h2 className="text-2xl md:text-3xl font-bold my-4 text-gray-900">{title}</h2>}
-                    <div className="text-gray-700 text-lg leading-relaxed">
+    const containerStyle = bgColor ? { backgroundColor: bgColor } : {};
+    const textStyle = txtColor ? { color: txtColor } : {};
+
+    return (
+        <section className={`${bgColor ? 'py-16 md:py-24' : 'mt-5 md:mt-16'}`} style={containerStyle}>
+            <div className="container mx-auto max-w-7xl">
+                <div className={`flex flex-col p-2.5 md:flex-row gap-6 lg:gap-16 items-center ${reverse ? 'flex-col-reverse md:flex-row-reverse' : ''}`}>
+
+                    {/* Text Content */}
+                    <div ref={textRef} className={`w-full md:w-1/2 flex flex-col ${titleSize === 'huge' ? 'gap-6' : ''}`} style={textStyle}>
+                    {title && (
+                        <h2 className={`${
+                            titleSize === 'huge' ? 'text-5xl md:text-7xl tracking-tight leading-tight' : 
+                            titleSize === 'large' ? 'text-4xl md:text-5xl tracking-tight' : 
+                            'text-2xl md:text-3xl'
+                        } font-bold ${txtColor ? '' : 'text-gray-900'}`} style={txtColor ? { color: txtColor } : {}}>
+                            {title}
+                        </h2>
+                    )}
+                    <div className={`${txtColor ? '' : 'text-gray-700'} text-lg leading-relaxed prose prose-lg ${txtColor ? 'prose-headings:text-current prose-p:text-current prose-strong:text-current prose-a:text-current prose-li:text-current' : ''}`} style={txtColor ? { color: txtColor } : {}}>
                         <PortableText value={content} components={components} />
                     </div>
                     {hasCta && ctaText && ctaUrl && <CTAButton ctaText={ctaText} ctaUrl={ctaUrl} ctaStyle={ctaStyle} />}
+                    
+                    {/* Render Icon if selected */}
+                    {icon && icon !== 'none' && IconMap[icon as keyof typeof IconMap] && (
+                        <div className="mt-8">
+                            {(() => {
+                                const SelectedIcon = IconMap[icon as keyof typeof IconMap];
+                                return <SelectedIcon className={`w-16 h-16 md:w-24 md:h-24 ${txtColor ? '' : 'text-gray-900'} animate-in fade-in zoom-in duration-500 delay-200`} style={txtColor ? { color: txtColor } : {}} strokeWidth={1} />;
+                            })()}
+                        </div>
+                    )}
                 </div>
 
-                {/* Image */}
-                <div className={`w-full md:w-1/2 ${!image ? 'hidden md:block' : ''}`}>
-                    {image && (
+                {/* Image / Video */}
+                <div className={`w-full md:w-1/2 ${!image && !video ? 'hidden md:block' : ''}`}>
+                    {(image || video) && (
                         <div
                             ref={imageRef}
-                            className="relative aspect-[4/3] md:aspect-[5/4] w-full h-fit md:h-[680px] rounded-2xl overflow-hidden"
+                            className={`relative w-full rounded-2xl overflow-hidden bg-gray-100 ${
+                                imageSize === 'tall' ? 'aspect-[3/4] md:h-[800px] lg:h-[900px]' :
+                                imageSize === 'square' ? 'aspect-square h-fit' :
+                                'aspect-[4/3] md:aspect-[5/4] h-fit md:h-[680px]'
+                            }`}
                         >
-                            <Image
-                                src={image}
-                                alt={title || (isVi ? 'Hình ảnh minh họa' : 'Two Column Image')}
-                                fill
-                                className="object-cover"
-                                sizes="(max-width: 768px) 100vw, 50vw"
-                            />
+                            {mediaType !== 'video' && image && (
+                                <Image
+                                    src={image}
+                                    alt={title || (isVi ? 'Hình ảnh minh họa' : 'Two Column Image')}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 768px) 100vw, 50vw"
+                                />
+                            )}
+                            {mediaType === 'video' && video && (
+                                <video
+                                    src={video}
+                                    poster={image}
+                                    autoPlay
+                                    loop
+                                    muted
+                                    playsInline
+                                    className="object-cover w-full h-full"
+                                />
+                            )}
                         </div>
                     )}
                 </div>
             </div>
-        </div>
+            </div>
+        </section>
     )
 }

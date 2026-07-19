@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { ClipboardIcon } from '@sanity/icons'
 
 export default defineType({
     name: 'services',
@@ -40,6 +41,7 @@ export default defineType({
             return {
                 title: title,
                 subtitle: subtitle ? `${subtitle.toLocaleString()} VNĐ` : 'Chưa để giá',
+                icon: ClipboardIcon
             }
         },
     },

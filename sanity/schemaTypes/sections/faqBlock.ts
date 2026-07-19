@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { HelpCircleIcon } from '@sanity/icons'
 
 export default defineType({
     name: 'faqBlock',
@@ -40,6 +41,7 @@ export default defineType({
             return {
                 title: selection.title,
                 subtitle: 'Khối dữ liệu hỏi đáp cấu trúc cho GEO',
+                icon: HelpCircleIcon
             }
         }
     }

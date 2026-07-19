@@ -9,6 +9,8 @@ import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { documentInternationalization } from '@sanity/document-internationalization'
 import { table } from '@sanity/table'
+import { colorInput } from '@sanity/color-input'
+import { presentationTool } from 'sanity/presentation'
 
 // Go to https://www.sanity.io/docs/api-versioning to learn how API versioning works
 import { apiVersion, dataset, projectId } from './sanity/env'
@@ -39,5 +41,9 @@ export default defineConfig({
     // https://www.sanity.io/docs/the-vision-plugin
     visionTool({ defaultApiVersion: apiVersion }),
     table(),
+    colorInput(),
+    presentationTool({
+      previewUrl: '/',
+    }),
   ],
 })

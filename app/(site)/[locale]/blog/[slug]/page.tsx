@@ -98,7 +98,7 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
             name: 'Kim Kỳ Ceramics',
             logo: {
                 '@type': 'ImageObject',
-                url: 'https://www.kimky.vn/kimky-logo.png'
+                url: 'https://www.kimky.vn/kimky_logo.svg'
             }
         },
         mainEntityOfPage: {
