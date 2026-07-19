@@ -111,7 +111,13 @@ export default defineType({
             type: 'boolean',
             initialValue: false,
             options: {
-                layout: 'checkbox'
+                list: [
+                    { title: 'Không có Nút', value: false, icon: 'no-cta' },
+                    { title: 'Có Nút bấm', value: true, icon: 'has-cta' }
+                ]
+            } as any,
+            components: {
+                input: BooleanSelector
             }
         }),
         defineField({
@@ -192,7 +198,7 @@ export default defineType({
                     { title: 'Ảnh bên Phải', value: false, icon: 'layout-normal' },
                     { title: 'Ảnh bên Trái', value: true, icon: 'layout-reverse' }
                 ]
-            },
+            } as any,
             components: {
                 input: BooleanSelector
             }
