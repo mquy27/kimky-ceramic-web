@@ -3,6 +3,7 @@
 import { Link } from '@/i18n/routing';
 import Image from 'next/image';
 import kimkyLogo from '@/public/kimky_logo.svg';
+import kimkyLogoWhite from '@/public/kimky_logo_white.svg';
 import { Menu, X, Phone, ArrowRight, Mail, MessageCircle, ChevronDown, ChevronUp, ArrowDown, Facebook, MessageSquare } from "lucide-react";
 import { useState, useEffect, useRef } from 'react';
 import LanguageSwitcher from './LanguageSwitcher';
@@ -14,6 +15,8 @@ export default function Navbar({ navData }: { navData?: any }) {
     const [open, setOpen] = useState(false);
     const [expandedItem, setExpandedItem] = useState<string | null>(null);
     const [isVisible, setIsVisible] = useState(true);
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [isTransparentConfigured, setIsTransparentConfigured] = useState(false);
     const menuOpenRef = useRef(open);
 
     useEffect(() => {
@@ -21,10 +24,18 @@ export default function Navbar({ navData }: { navData?: any }) {
     }, [open]);
 
     useEffect(() => {
+        const handleSetTransparent = (e: any) => setIsTransparentConfigured(e.detail);
+        window.addEventListener('set-nav-transparent', handleSetTransparent);
+        return () => window.removeEventListener('set-nav-transparent', handleSetTransparent);
+    }, []);
+
+    useEffect(() => {
         let lastScrollY = window.scrollY;
 
         const handleScroll = () => {
             const currentScrollY = window.scrollY;
+            
+            setIsScrolled(currentScrollY > 50);
 
             if (currentScrollY > lastScrollY && currentScrollY > 50) {
                 if (!menuOpenRef.current) setIsVisible(false);
@@ -71,20 +82,22 @@ export default function Navbar({ navData }: { navData?: any }) {
         },
     ];
 
+    const isTransparent = isTransparentConfigured && !isScrolled && !open;
+
     return (
         <>
-            <header className={`bg-primary sticky top-0 z-50 transition-transform duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
+            <header className={`${isTransparent ? 'bg-transparent text-white' : 'bg-primary text-secondary'} sticky top-0 z-50 transition-all duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
                 <div className="max-w-7xl mx-auto py-3 px-4 min-[769px]:px-0 flex items-center justify-between flex-wrap w-full">
                     <div className="flex items-center justify-between w-full min-[769px]:w-auto">
                         <Link href="/" className="flex items-center gap-2">
-                            <Image priority src={kimkyLogo} alt="Logo kim kỳ ceramic" width={75} height={75} className="w-[75px] h-[75px] md:w-[80px] md:h-[80px]" />
+                            <Image priority src={isTransparent ? kimkyLogoWhite : kimkyLogo} alt="Logo kim kỳ ceramic" width={75} height={75} className="w-[75px] h-[75px] md:w-[80px] md:h-[80px]" />
                             <div className='flex flex-col items-center'>
-                                <p className='text-button font-lora text-2xl font-bold'>Kim Kỳ</p>
-                                <p className='text-secondary font-noto-sans text-base font-medium'>Ceramic</p>
+                                <p className={`${isTransparent ? 'text-white' : 'text-button'} font-lora text-2xl font-bold transition-colors`}>Kim Kỳ</p>
+                                <p className={`${isTransparent ? 'text-gray-200' : 'text-secondary'} font-noto-sans text-base font-medium transition-colors`}>Ceramic</p>
                             </div>
                         </Link>
                         <button
-                            className="min-[769px]:hidden text-secondary p-2"
+                            className={`${isTransparent ? 'text-white' : 'text-secondary'} min-[769px]:hidden p-2 transition-colors`}
                             onClick={() => setOpen(!open)}
                             aria-label={t('toggleNavMenu')}
                         >
@@ -93,14 +106,14 @@ export default function Navbar({ navData }: { navData?: any }) {
                     </div>
 
                     {/* Desktop Menu */}
-                    <nav aria-label="Desktop Navigation" className='hidden min-[769px]:flex items-center text-secondary font-noto-sans text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto'>
+                    <nav aria-label="Desktop Navigation" className={`hidden min-[769px]:flex items-center ${isTransparent ? 'text-white' : 'text-secondary'} font-noto-sans text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto transition-colors`}>
                         <ul className="flex gap-4">
                             {menuItems.map((link) => (
                                 <li key={link.label} className="relative group">
                                     <Link
                                         href={link.href}
                                         data-text={link.label}
-                                        className="menu-link min-[769px]:hover:font-bold px-4 py-2 border-none rounded-full bg-button text-white transition-all inline-block"
+                                        className={`menu-link min-[769px]:hover:font-bold px-4 py-2 border-none transition-all inline-block ${isTransparent ? 'text-white hover:opacity-80' : 'bg-button text-white rounded-full'}`}
                                     >
                                         {link.label}
                                     </Link>
@@ -157,8 +170,8 @@ export default function Navbar({ navData }: { navData?: any }) {
                     </nav>
 
                     <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto gap-2'>
-                        <p className='text-secondary font-lora text-lg font-medium'>{t('madeIn')}</p>
-                        <LanguageSwitcher />
+                        <p className={`${isTransparent ? 'text-white' : 'text-secondary'} font-lora text-lg font-medium transition-colors`}>{t('madeIn')}</p>
+                        <LanguageSwitcher isTransparent={isTransparent} />
                     </div>
                 </div>
             </header>

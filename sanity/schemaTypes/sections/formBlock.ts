@@ -1,6 +1,5 @@
 import { defineField, defineType } from 'sanity'
 import { FormBlockPreview } from '../../components/FormBlockPreview'
-import { EnvelopeIcon } from '@sanity/icons'
 import { ImageSizePicker } from '../../components/ImageSizePicker'
 import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
 
@@ -8,7 +7,6 @@ export default defineType({
     name: 'formBlock',
     title: 'Form Đăng Ký / Liên Hệ',
     type: 'object',
-    icon: EnvelopeIcon,
     fields: [
         defineField({
             name: 'title',

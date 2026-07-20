@@ -42,8 +42,18 @@ export default defineType({
             hidden: ({ parent }) => parent?.mediaType !== 'video',
         }),
         defineField({
+            name: 'title',
+            title: 'Tiêu đề',
+            type: 'string',
+        }),
+        defineField({
+            name: 'content',
+            title: 'Nội dung',
+            type: 'text',
+        }),
+        defineField({
             name: 'caption',
-            title: 'Chú thích ảnh',
+            title: 'Chú thích ảnh (Thẻ Alt SEO)',
             type: 'string',
         }),
         defineField({

@@ -7,6 +7,7 @@ import Service from "./sections/Service";
 import TableBlock from "./sections/TableBlock";
 import ContentGallery from "./sections/ContentGallery";
 import FormBlock from "./sections/FormBlock";
+import FaqBlock from "./sections/FaqBlock";
 
 interface RenderBodyProps {
     content: any[];
@@ -27,7 +28,7 @@ export default function RenderBody({ content }: RenderBodyProps) {
                     case 'textBlock':
                         return <TextBlock key={key} content={block.content} layout={block.layout} width={block.width} heading={block.heading} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} enableAnimation={block.enableAnimation} />;
                     case 'heroImage':
-                        return <HeroImage key={key} mediaType={block.mediaType} video={block.video} image={block.image} caption={block.caption} layout={block.layout} />;
+                        return <HeroImage key={key} mediaType={block.mediaType} video={block.video} image={block.image} title={block.title} content={block.content} caption={block.caption} layout={block.layout} />;
                     case 'twoColumn':
                         return <TwoColumn key={key} title={block.title} titleSize={block.titleSize} content={block.content} image={block.image} mediaType={block.mediaType} video={block.video} imageSize={block.imageSize} icon={block.icon} reverse={block.reverse} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} backgroundColor={block.backgroundColor} textColor={block.textColor} />;
                     case 'mosaicGallery':
@@ -42,6 +43,8 @@ export default function RenderBody({ content }: RenderBodyProps) {
                         return <ContentGallery key={key} title={block.title} content={block.content} reverse={block.reverse} galleryGroups={block.galleryGroups} enableAnimation={block.enableAnimation} />;
                     case 'formBlock':
                         return <FormBlock key={key} title={block.title} description={block.description} formType={block.formType} submitButtonText={block.submitButtonText} successMessage={block.successMessage} layout={block.layout} image={block.imageUrl} imageSize={block.imageSize} backgroundColor={block.backgroundColor} />;
+                    case 'faqBlock':
+                        return <FaqBlock key={key} title={block.title} description={block.description} faqs={block.faqs} />;
                     default:
                         // Useful for debugging if a new block type is added but not handled
                         console.warn('Unknown block type:', block._type);

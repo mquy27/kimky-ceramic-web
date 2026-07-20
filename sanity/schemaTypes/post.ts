@@ -61,8 +61,15 @@ export default defineType({
                     const type = document?._type;
                     const language = document?.language;
 
-                    const query = `count(*[_type == $type && slug.current == $slug && language == $language && !(_id in [$id, "drafts." + $id])])`;
-                    const params = { type, slug, language, id };
+                    const query = language
+                        ? `count(*[_type == $type && slug.current == $slug && language == $language && !(_id in [$id, "drafts." + $id])])`
+                        : `count(*[_type == $type && slug.current == $slug && !(_id in [$id, "drafts." + $id])])`;
+                        
+                    const params: any = { type, slug, id };
+                    if (language) {
+                        params.language = language;
+                    }
+                    
                     const count = await client.fetch(query, params);
                     return count === 0;
                 }

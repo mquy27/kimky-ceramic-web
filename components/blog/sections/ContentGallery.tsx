@@ -48,11 +48,11 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
     if (!content && (!galleryGroups || galleryGroups.length === 0)) return null
 
     return (
-        <section className="py-16 md:py-24">
+        <section className="py-16 md:py-24 w-full">
             <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                 <div className={`flex flex-col md:flex-row gap-12 lg:gap-24 ${reverse ? 'md:flex-row-reverse' : ''}`}>
                     {/* Sticky Content Column */}
-                    <div ref={textRef} className="md:w-5/12 relative">
+                    <div ref={textRef} className="w-full md:w-5/12 shrink-0 relative">
                         <div className="sticky top-24 md:top-32">
                             {title && (
                                 <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold mb-6 text-gray-900 tracking-tight">
@@ -68,7 +68,13 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
                     </div>
 
                     {/* Scrolling Gallery Column */}
-                    <div className="md:w-7/12 flex flex-col gap-5">
+                    <div 
+                        className={`w-full flex flex-col gap-5 shrink-0 
+                            md:w-[calc(50vw+8.333%-68px)] 
+                            lg:w-[calc(50vw+8.333%-116px)]
+                            ${!reverse ? 'md:mr-[calc(50%-50vw+20px)]' : 'md:ml-[calc(50%-50vw+20px)]'}
+                        `}
+                    >
                         {galleryGroups && galleryGroups.map((group: any, idx: number) => {
                             const { _type } = group
 
