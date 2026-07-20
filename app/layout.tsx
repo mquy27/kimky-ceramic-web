@@ -27,7 +27,7 @@ const notoSans = Noto_Sans({
 
 export const metadata: Metadata = {
   icons: {
-    icon: '/kimky_logo.svg',
+    icon: '/kimky_favicon.svg',
   },
 };
 
