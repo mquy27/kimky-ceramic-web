@@ -4,13 +4,29 @@ import Image from "next/image";
 import { useState, useRef, useEffect } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
+import { useProductVariant } from "./ProductVariantContext";
+
 interface ProductGalleryProps {
     images: string[];
     productName: string;
 }
 
-export default function ProductGallery({ images, productName }: ProductGalleryProps) {
+export default function ProductGallery({ images: initialImages, productName }: ProductGalleryProps) {
+    const { selectedVariant } = useProductVariant();
+    
+    // Switch between variant images or default initial images
+    const images = selectedVariant?.images && selectedVariant.images.length > 0 
+        ? selectedVariant.images 
+        : initialImages;
+
     const [selectedIndex, setSelectedIndex] = useState(0);
+    // Reset index when changing color variant
+    useEffect(() => {
+        setSelectedIndex(0);
+        if (galleryRef.current) {
+            galleryRef.current.scrollTo({ left: 0 });
+        }
+    }, [images]);
     const galleryRef = useRef<HTMLDivElement>(null);
     const handleScroll = () => {
         if (galleryRef.current) {

@@ -116,6 +116,40 @@ export default defineType({
                 }),
             ]
         }),
+        defineField({
+            name: 'mainColor',
+            title: 'Màu sắc',
+            type: 'object',
+            fields: [
+                { name: 'name', type: 'string', title: 'Tên màu' },
+                { name: 'hexCode', type: 'color', title: 'Chọn màu' },
+            ]
+        }),
+        //colorVariants
+        defineField({
+            name: 'colorVariants',
+            title: 'Các phiên bản màu sắc',
+            description: 'Thêm các màu sắc có sẵn của sản phẩm',
+            type: 'array',
+            of: [
+                {
+                    type: 'object',
+                    fields: [
+                        { name: 'name', type: 'string', title: 'Tên màu (vd: Blue, Xanh Rêu)' },
+                        { name: 'hexCode', type: 'color', title: 'Chọn màu' },
+                        {
+                            name: 'images',
+                            type: 'array',
+                            title: 'Ảnh sản phẩm cho màu này (Nếu có)',
+                            of: [{ type: 'image' }]
+                        }
+                    ],
+                    preview: {
+                        select: { title: 'name', subtitle: 'hexCode.hex' }
+                    }
+                }
+            ]
+        }),
         //isTopSeller
         defineField({
             name: 'isBestSeller',

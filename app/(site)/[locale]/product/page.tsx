@@ -107,7 +107,7 @@ export default async function ProductPage({ searchParams, params }: ProductPageP
                             className="object-cover opacity-70"
                             priority
                         />
-                        <div className="absolute inset-0 bg-linear-to-t from-black to-transparent"></div>
+                        <div className="absolute inset-0 bg-linear-to-t from-black/60 to-transparent"></div>
                     </>
                 ) : (
                     <div className="absolute inset-0 bg-linear-to-r from-button to-black opacity-70">

@@ -24,6 +24,15 @@ export const PRODUCT_DETAILS_QUERY = groq`
         "category": category->title,
         "categorySlug": category->slug.current,
         "images": images[].asset->url,
+        mainColor {
+            name,
+            hexCode
+        },
+        colorVariants[] {
+            name,
+            hexCode,
+            "images": images[].asset->url
+        },
         description_product,
         specs,
         price,
