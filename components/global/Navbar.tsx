@@ -87,10 +87,10 @@ export default function Navbar({ navData }: { navData?: any }) {
     return (
         <>
             <header className={`${isTransparent ? 'bg-transparent text-white' : 'bg-primary text-secondary'} sticky top-0 z-50 transition-all duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
-                <div className="max-w-7xl mx-auto py-3 px-4 min-[769px]:px-0 flex items-center justify-between flex-wrap w-full">
+                <div className="max-w-7xl mx-auto px-4 min-[769px]:px-0 flex items-center justify-between flex-wrap w-full">
                     <div className="flex items-center justify-between w-full min-[769px]:w-auto">
                         <Link href="/" className="flex items-center gap-2">
-                            <Image priority src={isTransparent ? kimkyLogoWhite : kimkyLogo} alt="Logo kim kỳ ceramic" width={85} height={85} className="w-[85px] h-[85px] md:w-[140px] md:h-[140px]" />
+                            <Image priority src={isTransparent ? kimkyLogoWhite : kimkyLogo} alt="Logo kim kỳ ceramic" width={75} height={75} className="w-[75px] h-[75px] md:w-[140px] md:h-[140px]" />
                             <div className='flex flex-col items-center'>
                                 <p className={`${isTransparent ? 'text-white' : 'text-button'} font-lora text-2xl font-bold transition-colors`}>Kim Kỳ</p>
                                 <p className={`${isTransparent ? 'text-gray-200' : 'text-button'} font-lora text-2xl font-bold transition-colors`}>Ceramic</p>

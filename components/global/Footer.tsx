@@ -1,6 +1,6 @@
 "use client";
 import { Link } from "@/i18n/routing";
-import { useLocale } from "next-intl";
+import { useTranslations } from "next-intl";
 import kimkylogo from '@/public/kimky_logo_white.svg';
 import footerBg from '@/public/ceramic-pettern.png';
 import Image from "next/image";
@@ -8,8 +8,7 @@ import { useState } from "react";
 import { Facebook, Instagram, ChevronDown } from 'lucide-react';
 
 export default function Footer({ data }: { data?: any }) {
-    const locale = useLocale();
-    const isVi = locale === 'vi';
+    const t = useTranslations('Footer');
 
     const [isWhyChooseOpen, setIsWhyChooseOpen] = useState(false);
     const [isSupportOpen, setIsSupportOpen] = useState(false);
@@ -36,56 +35,75 @@ export default function Footer({ data }: { data?: any }) {
                                 <span className="text-4xl font-bold font-lora text-white" itemProp="name">Kimky Ceramic</span>
                             </Link>
                             <p className="text-white text-2xl text-center min-[769px]:text-start font-semibold" itemProp="description">
-                                {data?.slogan || (isVi ? "Nghệ thuật - Ứng dụng - Phong cách" : "Art - Application - Style")}
+                                {data?.slogan || t('sloganFallback')}
                             </p>
                         </div>
                         <address className="space-y-1 not-italic">
-                            <h3 className="text-base text-white mb-2">{isVi ? "Liên hệ" : "Contact"}</h3>
+                            <h3 className="text-base text-white mb-2">{t('contact')}</h3>
                             <div className="flex flex-col gap-1">
-                                <p className="text-base font-bold text-white">
-                                    {isVi ? "Số điện thoại:" : "Phone:"}
-                                    {data?.phones && data.phones.length > 0 ? (
-                                        data.phones.map((phone: string, index: number) => (
+                                {data?.companyName && (
+                                    <p className="text-base font-bold text-white mb-1 uppercase">
+                                        {t('companyName')} {data.companyName}
+                                    </p>
+                                )}
+                                {data?.phones && data.phones.length > 0 && (
+                                    <p className="text-base font-bold text-white">
+                                        {t('phone')}
+                                        {data.phones.map((phone: string, index: number) => (
                                             <span key={index}>
                                                 <a href={`tel:${phone.replace(/\s/g, '')}`} className="text-base text-gray-100 hover:underline" itemProp="telephone"> {phone}</a>
                                                 {index < data.phones.length - 1 && ' - '}
                                             </span>
-                                        ))
-                                    ) : (
-                                        <>
-                                            <a href="tel:0901579990" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0901 579 990</a> -
-                                            <a href="tel:0936908590" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0936 908 590</a> -
-                                            <a href="tel:0789377666" className="text-base text-gray-100 hover:underline" itemProp="telephone"> 0789 377 666</a>
-                                        </>
-                                    )}
-                                </p>
-                                <p className="text-base text-white font-bold">
-                                    Email: <a href={`mailto:${data?.email || 'kimkyceramic@gmail.com'}`} className="text-base text-gray-100 hover:underline" itemProp="email">{data?.email || 'kimkyceramic@gmail.com'}</a>
-                                </p>
-                                <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                                    <p className="text-base text-white font-bold">
-                                        {isVi ? "Địa chỉ văn phòng:" : "Office Address:"}
-                                        <a href={data?.officeLink || "https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9"} target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
-                                            {data?.officeAddress || (isVi ? 'Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh' : 'Ground Floor AEON MALL TAN PHU, No. 30 Tan Thang Street, Son Ky Ward, Tan Phu District, Ho Chi Minh City')}
-                                        </a>
+                                        ))}
                                     </p>
-                                </div>
-                                <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                                )}
+                                {data?.email && (
                                     <p className="text-base text-white font-bold">
-                                        {isVi ? "Địa chỉ xưởng sản xuất:" : "Factory Address:"}
-                                        <a href={data?.factoryLink || "https://maps.app.goo.gl/QeBfYS8XRb6VngoK8"} target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
-                                            {data?.factoryAddress || (isVi ? '123 Đường ABC, Quận 1, Thành phố Hồ Chí Minh' : '123 ABC Street, District 1, Ho Chi Minh City')}
-                                        </a>
+                                        Email: <a href={`mailto:${data.email}`} className="text-base text-gray-100 hover:underline" itemProp="email"> {data.email}</a>
                                     </p>
-                                </div>
-                                <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
-                                    <p className="text-base text-white font-bold">
-                                        {isVi ? "Địa chỉ workshop:" : "Workshop Address:"}
-                                        <a href={data?.workshopLink || "https://maps.app.goo.gl/7MYY9QgD7LxQeFDL9"} target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
-                                            {data?.workshopAddress || (isVi ? 'Tầng trệt AEON MALL TÂN PHÚ, Số 30 đường Tân Thắng, phường Sơn Kỳ, quận Tân Phú, TP. Hồ Chí Minh' : 'Ground Floor AEON MALL TAN PHU, No. 30 Tan Thang Street, Son Ky Ward, Tan Phu District, Ho Chi Minh City')}
-                                        </a>
-                                    </p>
-                                </div>
+                                )}
+                                {data?.officeAddress && (
+                                    <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                                        <p className="text-base text-white font-bold">
+                                            {t('officeAddress')}{" "}
+                                            {data?.officeLink ? (
+                                                <a href={data.officeLink} target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
+                                                    {data.officeAddress}
+                                                </a>
+                                            ) : (
+                                                <span className="text-base text-gray-100" itemProp="streetAddress">{data.officeAddress}</span>
+                                            )}
+                                        </p>
+                                    </div>
+                                )}
+                                {data?.factoryAddress && (
+                                    <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                                        <p className="text-base text-white font-bold">
+                                            {t('factoryAddress')}{" "}
+                                            {data?.factoryLink ? (
+                                                <a href={data.factoryLink} target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
+                                                    {data.factoryAddress}
+                                                </a>
+                                            ) : (
+                                                <span className="text-base text-gray-100" itemProp="streetAddress">{data.factoryAddress}</span>
+                                            )}
+                                        </p>
+                                    </div>
+                                )}
+                                {data?.workshopAddress && (
+                                    <div itemProp="address" itemScope itemType="https://schema.org/PostalAddress">
+                                        <p className="text-base text-white font-bold">
+                                            {t('showroomAddress')}{" "}
+                                            {data?.workshopLink ? (
+                                                <a href={data.workshopLink} target="_blank" rel="noopener noreferrer" className="text-base text-gray-100 hover:underline" itemProp="streetAddress">
+                                                    {data.workshopAddress}
+                                                </a>
+                                            ) : (
+                                                <span className="text-base text-gray-100" itemProp="streetAddress">{data.workshopAddress}</span>
+                                            )}
+                                        </p>
+                                    </div>
+                                )}
                             </div>
                         </address>
                     </div>
@@ -95,28 +113,28 @@ export default function Footer({ data }: { data?: any }) {
                     <nav aria-label="Footer Navigation">
                         <button onClick={() => setIsAboutOpen(!isAboutOpen)}
                             className="flex w-full justify-between min-[769px]:cursor-default group">
-                            <h3 className="text-white font-bold text-lg md:mb-6">{isVi ? "Khám phá" : "Explore"}</h3>
+                            <h3 className="text-white font-bold text-lg md:mb-6">{t('explore')}</h3>
                             <ChevronDown className={`w-5 h-5 text-white min-[769px]:hidden transition-transform duration-200 ${isAboutOpen ? 'rotate-180' : ''}`} />
                         </button>
                         <ul className={`space-y-4 ${isAboutOpen ? 'block' : 'hidden'} min-[769px]:block`}>
                             <li>
                                 <Link href="/" className="text-white text-base hover:underline transition-colors">
-                                    {isVi ? "Trang chủ" : "Home"}
+                                    {t('home')}
                                 </Link>
                             </li>
                             <li>
                                 <Link href="/blog" className="text-white text-base hover:underline transition-colors">
-                                    {isVi ? "Câu chuyện" : "Stories"}
+                                    {t('stories')}
                                 </Link>
                             </li>
                             <li>
                                 <Link href="/blog/custom" className="text-white text-base hover:underline transition-colors">
-                                    {isVi ? "Độc bản" : "Custom"}
+                                    {t('custom')}
                                 </Link>
                             </li>
                             <li>
                                 <Link href="/blog/workshop" className="text-white text-base hover:underline transition-colors">
-                                    Workshop
+                                    {t('workshop')}
                                 </Link>
                             </li>
                         </ul>
@@ -126,23 +144,23 @@ export default function Footer({ data }: { data?: any }) {
                     <nav aria-label="Footer Navigation">
                         <button onClick={() => setIsSupportOpen(!isSupportOpen)}
                             className="flex w-full justify-between min-[769px]:cursor-default group">
-                            <h3 className="text-white font-bold text-lg md:mb-6">{isVi ? "Hỗ trợ" : "Support"}</h3>
+                            <h3 className="text-white font-bold text-lg md:mb-6">{t('support')}</h3>
                             <ChevronDown className={`w-5 h-5 text-white min-[769px]:hidden transition-transform duration-200 ${isSupportOpen ? 'rotate-180' : ''}`} />
                         </button>
                         <ul className={`space-y-4 ${isSupportOpen ? 'block' : 'hidden'} min-[769px]:block`}>
                             <li>
                                 <Link href="/" className="text-white text-base hover:underline transition-colors">
-                                    {isVi ? "Chính sách công ty" : "Company Policy"}
+                                    {t('companyPolicy')}
                                 </Link>
                             </li>
                             <li>
                                 <Link href="/" className="text-white text-base hover:underline transition-colors">
-                                    {isVi ? "Chính sách bảo mật" : "Privacy Policy"}
+                                    {t('privacyPolicy')}
                                 </Link>
                             </li>
                             <li>
                                 <Link href="/" className="text-white text-base hover:underline transition-colors">
-                                    {isVi ? "Câu hỏi thường gặp" : "FAQs"}
+                                    {t('faqs')}
                                 </Link>
                             </li>
                         </ul>
@@ -155,13 +173,13 @@ export default function Footer({ data }: { data?: any }) {
                             className="flex w-full items-center justify-between min-[769px]:cursor-default group"
                             onClick={() => setIsWhyChooseOpen(!isWhyChooseOpen)}
                         >
-                            <h3 className="text-white font-bold text-lg md:mb-6">{isVi ? "Vì sao chọn chúng tôi?" : "Why choose us?"}</h3>
+                            <h3 className="text-white font-bold text-lg md:mb-6">{t('whyChooseUs')}</h3>
                             <ChevronDown className={`w-5 h-5 text-white min-[769px]:hidden transition-transform duration-200 ${isWhyChooseOpen ? 'rotate-180' : ''}`} />
                         </button>
                         <ul className={`space-y-4 ${isWhyChooseOpen ? 'block' : 'hidden'} min-[769px]:block`}>
                             <li>
                                 <Link href="/blog" className="text-white text-base hover:underline transition-colors">
-                                    {isVi ? "Câu chuyện" : "Stories"}
+                                    {t('stories')}
                                 </Link>
                             </li>
                         </ul>
@@ -173,30 +191,30 @@ export default function Footer({ data }: { data?: any }) {
                 <div className="flex flex-col gap-4 min-[769px]:flex-row justify-between items-center">
                     <p className="text-white text-sm min-[769px]:text-base">{data?.copyright || `© ${new Date().getFullYear()} Kim Kỳ Ceramic. All rights reserved.`}</p>
                     <div className="flex flex-col min-[769px]:flex-row gap-4 items-center">
-                        <p className="text-base text-white font-semibold min-[769px]:border-r border-white min-[769px]:pr-4">{isVi ? "Theo dõi chúng tôi" : "Follow us"}</p>
+                        <p className="text-base text-white font-semibold min-[769px]:border-r border-white min-[769px]:pr-4">{t('followUs')}</p>
                         <div className="flex gap-4 items-center">
-                            {(data?.facebook || !data) && (
-                                <Link href={data?.facebook || "https://www.facebook.com/workshopgomkimky"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Facebook">
+                            {data?.facebook && (
+                                <Link href={data.facebook} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Facebook">
                                     <Facebook className="w-5 h-5" />
                                 </Link>
                             )}
-                            {(data?.instagram || !data) && (
-                                <Link href={data?.instagram || "https://www.instagram.com/workshopgomkimky"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Instagram">
+                            {data?.instagram && (
+                                <Link href={data.instagram} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Instagram">
                                     <Instagram className="w-5 h-5" />
                                 </Link>
                             )}
-                            {(data?.tiktok || !data) && (
-                                <Link href={data?.tiktok || "/"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Tiktok">
+                            {data?.tiktok && (
+                                <Link href={data.tiktok} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Tiktok">
                                     <TiktokIcon className="w-5 h-5" />
                                 </Link>
                             )}
-                            {(data?.zalo || !data) && (
-                                <Link href={data?.zalo || "https://zalo.me/0789377666"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Zalo">
+                            {data?.zalo && (
+                                <Link href={data.zalo} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Zalo">
                                     <ZaloIcon className="w-8 h-8" />
                                 </Link>
                             )}
-                            {(data?.whatsapp || !data) && (
-                                <Link href={data?.whatsapp || "/"} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Whatsapp">
+                            {data?.whatsapp && (
+                                <Link href={data.whatsapp} className="text-white hover:underline transition-colors transform hover:scale-110" aria-label="Whatsapp">
                                     <WhatsappIcon className="w-5 h-5" />
                                 </Link>
                             )}

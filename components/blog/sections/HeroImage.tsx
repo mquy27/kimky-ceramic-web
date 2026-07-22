@@ -102,7 +102,7 @@ export default function HeroImage({ image, video, mediaType = 'image', title, co
     return (
         <section 
             ref={sectionRef}
-            className={`mb-8 ${layout === 'half' ? 'w-full px-2.5' : 'w-full -mt-[99px]'}`}
+            className={`mb-8 ${layout === 'half' ? 'w-full px-2.5' : 'w-full -mt-[75px] md:-mt-[140px]'}`}
         >
             <div
                 ref={containerRef}

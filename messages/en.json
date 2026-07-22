@@ -19,5 +19,25 @@
     "LanguageSwitcher": {
         "vi": "VN",
         "en": "EN"
+    },
+    "Footer": {
+        "sloganFallback": "Art - Application - Style",
+        "companyName": "Name:",
+        "contact": "Contact",
+        "phone": "Phone:",
+        "officeAddress": "Office Address:",
+        "factoryAddress": "Factory Address:",
+        "showroomAddress": "Showroom Address:",
+        "explore": "Explore",
+        "home": "Home",
+        "stories": "Stories",
+        "custom": "Custom",
+        "workshop": "Workshop",
+        "support": "Support",
+        "companyPolicy": "Company Policy",
+        "privacyPolicy": "Privacy Policy",
+        "faqs": "FAQs",
+        "whyChooseUs": "About us",
+        "followUs": "Follow us"
     }
 }

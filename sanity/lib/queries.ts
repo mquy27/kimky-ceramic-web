@@ -368,11 +368,12 @@ export const NAV_DROPDOWN_QUERY = groq`{
 // query data cho Footer
 export const FOOTER_QUERY = groq`
   coalesce(
-    *[_type == "footerSettings" && (language == $locale || !defined(language))][0],
-    *[_type == "footerSettings"][0]
+    *[_type == "footerSettings" && (language == $locale || !defined(language))] | order(_updatedAt desc)[0],
+    *[_type == "footerSettings"] | order(_updatedAt desc)[0]
   ) {
     "backgroundImage": backgroundImage.asset->url,
     "logo": logo.asset->url,
+    companyName,
     slogan,
     phones,
     email,

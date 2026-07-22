@@ -44,6 +44,13 @@ export default defineType({
             initialValue: 'Nghệ thuật - Ứng dụng - Phong cách',
         }),
         defineField({
+            name: 'companyName',
+            title: 'Tên công ty',
+            type: 'string',
+            group: 'general',
+            initialValue: 'Công ty TNHH Gốm Nghệ thuật Kim Kỳ',
+        }),
+        defineField({
             name: 'phones',
             title: 'Số điện thoại',
             type: 'array',
@@ -82,13 +89,13 @@ export default defineType({
         }),
         defineField({
             name: 'workshopAddress',
-            title: 'Địa chỉ workshop',
+            title: 'Địa chỉ showroom',
             type: 'text',
             group: 'contact',
         }),
         defineField({
             name: 'workshopLink',
-            title: 'Link Google Maps (Workshop)',
+            title: 'Link Google Maps (Showroom)',
             type: 'url',
             group: 'contact',
         }),
