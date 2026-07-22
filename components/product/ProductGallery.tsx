@@ -57,7 +57,7 @@ export default function ProductGallery({ images: initialImages, productName }: P
                     onScroll={handleScroll}
                     className="flex w-full overflow-x-auto snap-x snap-mandatory scrollbar-hide mb-4 rounded-2xl"
                 >
-                    {images.map((image, index) => (
+                    {images.map((image: string, index: number) => (
                         <div key={index} className="flex-shrink-0 w-full h-auto aspect-square relative snap-center bg-gray-100">
                             <Image
                                 src={image}
@@ -73,7 +73,7 @@ export default function ProductGallery({ images: initialImages, productName }: P
                 </div>
 
                 <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide snap-x">
-                    {images.map((img, idx) => (
+                    {images.map((img: string, idx: number) => (
                         <button
                             key={idx}
                             onClick={() => scrollToImage(idx)}

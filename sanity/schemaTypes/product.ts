@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { ColorPreview } from "../components/ColorPreview";
 
 export default defineType({
     name: 'product',
@@ -118,11 +119,12 @@ export default defineType({
         }),
         defineField({
             name: 'mainColor',
-            title: 'Màu sắc',
+            title: 'Màu sắc gốc (Tương ứng Gallery chính)',
+            description: 'Hiển thị cục màu đại diện cho bộ ảnh Gallery mặc định ở trên.',
             type: 'object',
             fields: [
-                { name: 'name', type: 'string', title: 'Tên màu' },
-                { name: 'hexCode', type: 'color', title: 'Chọn màu' },
+                { name: 'name', type: 'string', title: 'Tên màu (vd: Xanh rêu)' },
+                { name: 'colorValue', type: 'color', title: 'Chọn màu' },
             ]
         }),
         //colorVariants
@@ -136,7 +138,7 @@ export default defineType({
                     type: 'object',
                     fields: [
                         { name: 'name', type: 'string', title: 'Tên màu (vd: Blue, Xanh Rêu)' },
-                        { name: 'hexCode', type: 'color', title: 'Chọn màu' },
+                        { name: 'colorValue', type: 'color', title: 'Chọn màu' },
                         {
                             name: 'images',
                             type: 'array',
@@ -145,7 +147,10 @@ export default defineType({
                         }
                     ],
                     preview: {
-                        select: { title: 'name', subtitle: 'hexCode.hex' }
+                        select: { title: 'name', colorValue: 'colorValue' }
+                    },
+                    components: {
+                        preview: ColorPreview
                     }
                 }
             ]

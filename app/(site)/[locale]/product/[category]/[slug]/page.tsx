@@ -87,10 +87,10 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
 
     // Unified variants: mainColor + colorVariants
     const allVariants = [];
-    if (product.mainColor?.name && product.mainColor?.hexCode) {
+    if (product.mainColor?.name && product.mainColor?.colorValue) {
         allVariants.push({
             name: product.mainColor.name,
-            hexCode: product.mainColor.hexCode,
+            colorValue: product.mainColor.colorValue,
             images: images // Bind main gallery tightly to this primary color
         });
     }

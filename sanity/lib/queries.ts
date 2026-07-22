@@ -26,11 +26,11 @@ export const PRODUCT_DETAILS_QUERY = groq`
         "images": images[].asset->url,
         mainColor {
             name,
-            hexCode
+            colorValue
         },
         colorVariants[] {
             name,
-            hexCode,
+            colorValue,
             "images": images[].asset->url
         },
         description_product,
