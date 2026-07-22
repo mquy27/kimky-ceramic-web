@@ -1,7 +1,7 @@
 
 import Navbar from "../../../components/global/Navbar";
 import Footer from "../../../components/global/Footer";
-import { sanityFetch } from "@/sanity/lib/live";
+import { sanityFetch, SanityLive } from "@/sanity/lib/live";
 import { NAV_DROPDOWN_QUERY, FOOTER_QUERY } from "@/sanity/lib/queries";
 import { NextIntlClientProvider } from 'next-intl';
 import { getMessages } from 'next-intl/server';
@@ -125,6 +125,7 @@ export default async function SiteLayout({
                 <main className="grow">{children}</main>
                 <Footer data={footerData} />
             </div>
+            <SanityLive />
         </NextIntlClientProvider>
     );
 }
