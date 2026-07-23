@@ -80,7 +80,24 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
 
                             // Render Full Layout
                             if (_type === 'galleryFull') {
-                                const { image } = group
+                                const { mediaType, image, video, videoUrl } = group
+                                if (mediaType === 'video' && (videoUrl || video)) {
+                                    return (
+                                        <div key={idx} className="flex flex-col gap-3">
+                                            <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100">
+                                                <video 
+                                                    src={videoUrl}
+                                                    autoPlay loop muted playsInline
+                                                    className="object-cover w-full h-full absolute inset-0"
+                                                />
+                                            </div>
+                                            {video?.caption && (
+                                                <p className="text-sm text-gray-500 font-medium">{video.caption}</p>
+                                            )}
+                                        </div>
+                                    )
+                                }
+
                                 if (!image) return null
                                 return (
                                     <div key={idx} className="flex flex-col gap-3">
@@ -101,25 +118,40 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
 
                             // Render Half Layout
                             if (_type === 'galleryHalf') {
-                                const { image1, image2 } = group
-                                if (!image1 && !image2) return null
+                                const { mediaType1, image1, video1, videoUrl1, mediaType2, image2, video2, videoUrl2 } = group
+                                if (!image1 && !video1 && !image2 && !video2) return null
+                                
+                                const item1 = mediaType1 === 'video' ? { type: 'video', data: video1, url: videoUrl1 } : { type: 'image', data: image1 };
+                                const item2 = mediaType2 === 'video' ? { type: 'video', data: video2, url: videoUrl2 } : { type: 'image', data: image2 };
+
                                 return (
                                     <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                                        {[image1, image2].filter(Boolean).map((img: any, i: number) => (
-                                            <div key={i} className="flex flex-col gap-3">
-                                                <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100">
-                                                    <Image 
-                                                        src={urlFor(img).url()} 
-                                                        alt={img.caption || 'Gallery Image'}
-                                                        fill 
-                                                        className="object-cover"
-                                                    />
+                                        {[item1, item2].map((item, i: number) => {
+                                            if (!item.data) return null;
+                                            return (
+                                                <div key={i} className="flex flex-col gap-3">
+                                                    <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100">
+                                                        {item.type === 'video' ? (
+                                                            <video 
+                                                                src={item.url}
+                                                                autoPlay loop muted playsInline
+                                                                className="object-cover w-full h-full absolute inset-0"
+                                                            />
+                                                        ) : (
+                                                            <Image 
+                                                                src={urlFor(item.data).url()} 
+                                                                alt={item.data.caption || 'Gallery Image'}
+                                                                fill 
+                                                                className="object-cover"
+                                                            />
+                                                        )}
+                                                    </div>
+                                                    {item.data.caption && (
+                                                        <p className="text-sm text-gray-500 font-medium">{item.data.caption}</p>
+                                                    )}
                                                 </div>
-                                                {img.caption && (
-                                                    <p className="text-sm text-gray-500 font-medium">{img.caption}</p>
-                                                )}
-                                            </div>
-                                        ))}
+                                            )
+                                        })}
                                     </div>
                                 )
                             }

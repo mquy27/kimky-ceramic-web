@@ -253,9 +253,39 @@ export const POST_DETAILS_QUERY = groq`
                 layoutType,
                 singleLayout
             },
+            _type == 'contentGallery' => {
+                title,
+                enableAnimation,
+                content,
+                reverse,
+                galleryGroups[]{
+                    ...,
+                    _type == 'galleryFull' => {
+                        ...,
+                        "videoUrl": video.asset->url
+                    },
+                    _type == 'galleryHalf' => {
+                        ...,
+                        "videoUrl1": video1.asset->url,
+                        "videoUrl2": video2.asset->url
+                    },
+                    _type == 'gallerySlider' => {
+                        ...,
+                        images[]{
+                            ...,
+                            _type == 'videoItem' => {
+                                ...,
+                                "videoUrl": videoFile.asset->url
+                            }
+                        }
+                    }
+                }
+            },
             _type == 'quote' => {
                 text,
-                author
+                author,
+                authorRole,
+                "authorImage": authorImage.asset->url
             },
             _type == 'services' => {
                 serviceName,

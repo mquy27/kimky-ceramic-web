@@ -15,8 +15,20 @@ export default defineType({
         }),
         defineField({
             name: 'author',
-            title: 'Tác giả (Optional)',
+            title: 'Tên tác giả',
             type: 'string'
+        }),
+        defineField({
+            name: 'authorRole',
+            title: 'Chức danh / Vai trò',
+            type: 'string',
+            description: 'Ví dụ: Nhà thiết kế, Sáng lập viên...'
+        }),
+        defineField({
+            name: 'authorImage',
+            title: 'Ảnh tác giả',
+            type: 'image',
+            options: { hotspot: true }
         })
     ],
     components: {

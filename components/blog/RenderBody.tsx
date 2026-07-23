@@ -34,7 +34,7 @@ export default function RenderBody({ content }: RenderBodyProps) {
                     case 'mosaicGallery':
                         return <MosaicGallery key={key} images={block.images} layoutType={block.layoutType} singleLayout={block.singleLayout} />;
                     case 'quote':
-                        return <Quote key={key} text={block.text} author={block.author} />;
+                        return <Quote key={key} text={block.text} author={block.author} authorRole={block.authorRole} authorImage={block.authorImage} />;
                     case 'services':
                         return <Service key={key} serviceName={block.serviceName} description={block.description} pricing={block.pricing} workflow={block.workflow} ctaText={block.ctaText} />;
                     case 'tableBlock':

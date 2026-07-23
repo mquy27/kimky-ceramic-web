@@ -22,7 +22,7 @@ const MediaComponent = ({ item, fill = true, className = '', sizes }: { item: Me
     const locale = useLocale();
     const isVi = locale === 'vi';
     const url = typeof item === 'string' ? item : item.url;
-    const isVideo = typeof item === 'object' && item._type === 'file' || url.match(/\.(mp4|webm|ogg)$/i);
+    const isVideo = typeof item === 'object' && item._type === 'videoItem' || url.match(/\.(mp4|webm|ogg)$/i);
     const caption = typeof item === 'object' ? item.caption : undefined;
 
     if (isVideo) {

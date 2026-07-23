@@ -68,21 +68,34 @@ export default function GallerySlider({ images }: GallerySliderProps) {
                 onScroll={handleScroll}
                 className="flex overflow-x-auto snap-x snap-mandatory gap-5 hide-scrollbar [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]"
             >
-                {images.map((img: any, i: number) => (
-                    <div key={i} className="snap-center shrink-0 w-full sm:w-[calc(50%-10px)] flex flex-col gap-3">
-                        <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100 shadow-sm">
-                            <Image 
-                                src={urlFor(img).url()} 
-                                alt={img.caption || 'Gallery Image'}
-                                fill 
-                                className="object-cover"
-                            />
+                {images.map((img: any, i: number) => {
+                    const isVideo = img._type === 'videoItem';
+                    const videoUrl = img.videoUrl || '';
+
+                    return (
+                        <div key={i} className="snap-center shrink-0 w-full sm:w-[calc(50%-10px)] flex flex-col gap-3">
+                            <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100 shadow-sm">
+                                {isVideo ? (
+                                    <video 
+                                        src={videoUrl}
+                                        autoPlay loop muted playsInline
+                                        className="object-cover w-full h-full absolute inset-0"
+                                    />
+                                ) : (
+                                    <Image 
+                                        src={urlFor(img).url()} 
+                                        alt={img.caption || 'Gallery Image'}
+                                        fill 
+                                        className="object-cover"
+                                    />
+                                )}
+                            </div>
+                            {img.caption && (
+                                <p className="text-sm text-gray-500 font-medium">{img.caption}</p>
+                            )}
                         </div>
-                        {img.caption && (
-                            <p className="text-sm text-gray-500 font-medium">{img.caption}</p>
-                        )}
-                    </div>
-                ))}
+                    )
+                })}
             </div>
 
             {/* Controls (Progress Bar + Arrows) */}

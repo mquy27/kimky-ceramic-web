@@ -116,7 +116,7 @@ export default function TwoColumn({ title, content, image, video, mediaType = 'i
                             titleSize === 'huge' ? 'text-5xl md:text-7xl tracking-tight leading-tight' : 
                             titleSize === 'large' ? 'text-4xl md:text-5xl tracking-tight' : 
                             'text-2xl md:text-3xl'
-                        } font-bold ${txtColor ? '' : 'text-gray-900'}`} style={txtColor ? { color: txtColor } : {}}>
+                        } font-bold mb-4 lg:mb-6 ${txtColor ? '' : 'text-gray-900'}`} style={txtColor ? { color: txtColor } : {}}>
                             {title}
                         </h2>
                     )}

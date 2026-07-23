@@ -52,7 +52,7 @@ export default function HeroImage({ image, video, mediaType = 'image', title, co
                         trigger: containerRef.current,
                         start: "top 85%",
                         once: true
-                    }
+                    }   
                 }
             );
 
