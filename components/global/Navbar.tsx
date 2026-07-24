@@ -87,8 +87,8 @@ export default function Navbar({ navData }: { navData?: any }) {
     return (
         <>
             <header className={`${isTransparent ? 'bg-transparent text-white' : 'bg-primary text-secondary'} sticky top-0 z-50 transition-all duration-300 ${isVisible ? 'translate-y-0' : '-translate-y-full'}`}>
-                <div className="max-w-7xl mx-auto px-4 min-[769px]:px-0 flex items-center justify-between flex-wrap w-full">
-                    <div className="flex items-center justify-between w-full min-[769px]:w-auto">
+                <div className="max-w-7xl mx-auto px-4 min-[1025px]:px-0 flex items-center justify-between flex-wrap w-full">
+                    <div className="flex items-center justify-between w-full min-[1025px]:w-auto">
                         <Link href="/" className="flex items-center gap-2">
                             <Image priority src={isTransparent ? kimkyLogoWhite : kimkyLogo} alt="Logo kim kỳ ceramic" width={75} height={75} className="w-[75px] h-[75px] md:w-[140px] md:h-[140px]" />
                             <div className='flex flex-col items-center'>
@@ -97,7 +97,7 @@ export default function Navbar({ navData }: { navData?: any }) {
                             </div>
                         </Link>
                         <button
-                            className={`${isTransparent ? 'text-white' : 'text-secondary'} min-[769px]:hidden p-2 transition-colors`}
+                            className={`${isTransparent ? 'text-white' : 'text-secondary'} min-[1025px]:hidden p-2 transition-colors`}
                             onClick={() => setOpen(!open)}
                             aria-label={t('toggleNavMenu')}
                         >
@@ -106,14 +106,14 @@ export default function Navbar({ navData }: { navData?: any }) {
                     </div>
 
                     {/* Desktop Menu */}
-                    <nav aria-label="Desktop Navigation" className={`hidden min-[769px]:flex items-center ${isTransparent ? 'text-white' : 'text-secondary'} font-noto-sans text-base justify-around w-full min-[769px]:gap-8 min-[769px]:w-auto transition-colors`}>
+                    <nav aria-label="Desktop Navigation" className={`hidden min-[1025px]:flex items-center ${isTransparent ? 'text-white' : 'text-secondary'} font-noto-sans text-base justify-around w-full min-[1025px]:gap-8 min-[1025px]:w-auto transition-colors`}>
                         <ul className="flex gap-4">
                             {menuItems.map((link) => (
                                 <li key={link.label} className="relative group">
                                     <Link
                                         href={link.href}
                                         data-text={link.label}
-                                        className={`menu-link min-[769px]:hover:font-bold px-4 py-2 border-none transition-all inline-block ${isTransparent ? 'text-white hover:opacity-80' : 'bg-button text-white rounded-full'}`}
+                                        className={`menu-link min-[1025px]:hover:font-bold px-4 py-2 border-none transition-all inline-block ${isTransparent ? 'text-white hover:opacity-80' : 'bg-button text-white rounded-full'}`}
                                     >
                                         {link.label}
                                     </Link>
@@ -169,7 +169,7 @@ export default function Navbar({ navData }: { navData?: any }) {
                         </ul>
                     </nav>
 
-                    <div className='hidden min-[769px]:flex items-center justify-center w-full min-[769px]:w-auto gap-2'>
+                    <div className='hidden min-[1025px]:flex items-center justify-center w-full min-[1025px]:w-auto gap-2'>
                         <p className={`${isTransparent ? 'text-white' : 'text-secondary'} font-lora text-lg font-medium transition-colors`}>{t('madeIn')}</p>
                         <LanguageSwitcher isTransparent={isTransparent} />
                     </div>
@@ -178,14 +178,14 @@ export default function Navbar({ navData }: { navData?: any }) {
 
             {/* Tablet Menu Overlay */}
             <div
-                className={`fixed inset-0 bg-black/50 z-[60] transition-opacity duration-300 min-[769px]:hidden ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
+                className={`fixed inset-0 bg-black/50 z-[60] transition-opacity duration-300 min-[1025px]:hidden ${open ? 'opacity-100' : 'opacity-0 pointer-events-none'}`}
                 onClick={() => setOpen(false)}
                 aria-hidden="true"
             />
 
             {/* Mobile Menu Drawer */}
             <div className={`
-                fixed top-0 right-0 h-full w-full sm:w-[450px] bg-primary z-[70] flex flex-col min-[769px]:hidden
+                fixed top-0 right-0 h-full w-full sm:w-[450px] bg-primary z-[70] flex flex-col min-[1025px]:hidden
                 transform transition-transform duration-300 ease-in-out
                 ${open ? 'translate-x-0' : 'translate-x-full'}
             `}
