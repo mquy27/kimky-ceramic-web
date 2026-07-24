@@ -30,7 +30,7 @@ export default function RenderBody({ content }: RenderBodyProps) {
                     case 'heroImage':
                         return <HeroImage key={key} mediaType={block.mediaType} video={block.video} image={block.image} title={block.title} content={block.content} caption={block.caption} layout={block.layout} />;
                     case 'twoColumn':
-                        return <TwoColumn key={key} title={block.title} titleSize={block.titleSize} content={block.content} image={block.image} mediaType={block.mediaType} video={block.video} imageSize={block.imageSize} icon={block.icon} reverse={block.reverse} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} backgroundColor={block.backgroundColor} textColor={block.textColor} />;
+                        return <TwoColumn key={key} title={block.title} titleSize={block.titleSize} content={block.content} image={block.image} mediaType={block.mediaType} video={block.video} imageSize={block.imageSize} icon={block.icon} reverse={block.reverse} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} backgroundColor={block.backgroundColor} textColor={block.textColor} isCardLayout={block.isCardLayout} />;
                     case 'mosaicGallery':
                         return <MosaicGallery key={key} images={block.images} layoutType={block.layoutType} singleLayout={block.singleLayout} />;
                     case 'quote':

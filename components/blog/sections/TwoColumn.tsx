@@ -30,6 +30,7 @@ interface TwoColumnProps {
     backgroundColor?: any;
     textColor?: any;
     enableAnimation?: boolean;
+    isCardLayout?: boolean;
 }
 
 const IconMap = {
@@ -54,7 +55,7 @@ const components: PortableTextComponents = {
     }
 };
 
-export default function TwoColumn({ title, content, image, video, mediaType = 'image', reverse, hasCta, ctaText, ctaUrl, ctaStyle, imageSize = 'standard', titleSize = 'normal', icon = 'none', backgroundColor, textColor, enableAnimation = true }: TwoColumnProps) {
+export default function TwoColumn({ title, content, image, video, mediaType = 'image', reverse, hasCta, ctaText, ctaUrl, ctaStyle, imageSize = 'standard', titleSize = 'normal', icon = 'none', backgroundColor, textColor, enableAnimation = true, isCardLayout = false }: TwoColumnProps) {
     const locale = useLocale();
     const isVi = locale === 'vi';
     const imageRef = useRef<HTMLDivElement>(null);
@@ -100,27 +101,40 @@ export default function TwoColumn({ title, content, image, video, mediaType = 'i
 
     const bgColor = backgroundColor?.hex;
     const txtColor = textColor?.hex;
+    const computedTxtColor = txtColor;
 
-    const containerStyle = bgColor ? { backgroundColor: bgColor } : {};
-    const textStyle = txtColor ? { color: txtColor } : {};
+    const containerStyle = !isCardLayout && bgColor ? { backgroundColor: bgColor } : {};
+    const textStyle = !isCardLayout && txtColor ? { color: txtColor } : {};
 
     return (
-        <section className={`${bgColor ? 'py-16 md:py-24' : 'mt-5 md:mt-16'}`} style={containerStyle}>
-            <div className="container mx-auto max-w-7xl">
-                <div className={`flex flex-col p-2.5 md:flex-row gap-6 lg:gap-16 items-center ${reverse ? 'flex-col-reverse md:flex-row-reverse' : ''}`}>
+        <section className={`${isCardLayout ? 'mt-5 md:mt-16 w-full px-4 md:px-5 lg:px-6 mb-16' : (bgColor ? 'py-16 md:py-24' : 'mt-5 md:mt-16')}`} style={containerStyle}>
+            <div className={`mx-auto ${isCardLayout ? 'max-w-[1440px]' : 'container max-w-7xl'}`}>
+                <div className={`flex flex-col md:flex-row ${
+                    isCardLayout 
+                        ? `items-stretch gap-0 overflow-hidden rounded-lg md:rounded-xl ${reverse ? 'flex-col-reverse md:flex-row-reverse' : ''}` 
+                        : `p-2.5 gap-6 lg:gap-16 items-center ${reverse ? 'flex-col-reverse md:flex-row-reverse' : ''}`
+                }`}>
 
                     {/* Text Content */}
-                    <div ref={textRef} className={`w-full md:w-1/2 flex flex-col ${titleSize === 'huge' ? 'gap-6' : ''}`} style={textStyle}>
+                    <div 
+                        ref={textRef} 
+                        className={`w-full md:w-1/2 flex flex-col ${
+                            isCardLayout 
+                                ? 'justify-center p-8 md:p-12 lg:p-16 xl:p-24' 
+                                : (titleSize === 'huge' ? 'gap-6' : '')
+                        }`} 
+                        style={isCardLayout ? { backgroundColor: bgColor || 'transparent', color: computedTxtColor } : textStyle}
+                    >
                     {title && (
                         <h2 className={`${
                             titleSize === 'huge' ? 'text-5xl md:text-7xl tracking-tight leading-tight' : 
                             titleSize === 'large' ? 'text-4xl md:text-5xl tracking-tight' : 
                             'text-2xl md:text-3xl'
-                        } font-bold mb-4 lg:mb-6 ${txtColor ? '' : 'text-gray-900'}`} style={txtColor ? { color: txtColor } : {}}>
+                        } font-bold mb-4 lg:mb-6 ${computedTxtColor ? '' : 'text-gray-900'}`} style={computedTxtColor ? { color: computedTxtColor } : {}}>
                             {title}
                         </h2>
                     )}
-                    <div className={`${txtColor ? '' : 'text-gray-700'} text-lg leading-relaxed prose prose-lg ${txtColor ? 'prose-headings:text-current prose-p:text-current prose-strong:text-current prose-a:text-current prose-li:text-current' : ''}`} style={txtColor ? { color: txtColor } : {}}>
+                    <div className={`${computedTxtColor ? '' : 'text-gray-700'} text-lg leading-relaxed prose prose-lg ${computedTxtColor ? 'prose-headings:text-current prose-p:text-current prose-strong:text-current prose-a:text-current prose-li:text-current' : ''}`} style={computedTxtColor ? { color: computedTxtColor } : {}}>
                         <PortableText value={content} components={components} />
                     </div>
                     {hasCta && ctaText && ctaUrl && <CTAButton ctaText={ctaText} ctaUrl={ctaUrl} ctaStyle={ctaStyle} />}
@@ -130,21 +144,27 @@ export default function TwoColumn({ title, content, image, video, mediaType = 'i
                         <div className="mt-8">
                             {(() => {
                                 const SelectedIcon = IconMap[icon as keyof typeof IconMap];
-                                return <SelectedIcon className={`w-16 h-16 md:w-24 md:h-24 ${txtColor ? '' : 'text-gray-900'} animate-in fade-in zoom-in duration-500 delay-200`} style={txtColor ? { color: txtColor } : {}} strokeWidth={1} />;
+                                return <SelectedIcon className={`w-16 h-16 md:w-24 md:h-24 ${computedTxtColor ? '' : 'text-gray-900'} animate-in fade-in zoom-in duration-500 delay-200`} style={computedTxtColor ? { color: computedTxtColor } : {}} strokeWidth={1} />;
                             })()}
                         </div>
                     )}
                 </div>
 
                 {/* Image / Video */}
-                <div className={`w-full md:w-1/2 ${!image && !video ? 'hidden md:block' : ''}`}>
+                <div className={`w-full md:w-1/2 flex flex-col ${!image && !video ? 'hidden md:block' : ''}`}>
                     {(image || video) && (
                         <div
                             ref={imageRef}
-                            className={`relative w-full rounded-2xl overflow-hidden bg-gray-100 ${
-                                imageSize === 'tall' ? 'aspect-[3/4] md:h-[800px] lg:h-[900px]' :
-                                imageSize === 'square' ? 'aspect-square h-fit' :
-                                'aspect-[4/3] md:aspect-[5/4] h-fit md:h-[680px]'
+                            className={`relative w-full flex-1 ${
+                                isCardLayout 
+                                    ? (imageSize === 'tall' ? 'aspect-[3/4]' :
+                                       imageSize === 'square' ? 'aspect-square' :
+                                       'aspect-[4/3]')
+                                    : `rounded-2xl overflow-hidden bg-gray-100 ${
+                                        imageSize === 'tall' ? 'aspect-[3/4] md:h-[800px] lg:h-[900px]' :
+                                        imageSize === 'square' ? 'aspect-square h-fit' :
+                                        'aspect-[4/3] md:aspect-[5/4] h-fit md:h-[680px]'
+                                    }`
                             }`}
                         >
                             {mediaType !== 'video' && image && (

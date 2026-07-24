@@ -204,6 +204,22 @@ export default defineType({
             }
         }),
         defineField({
+            name: 'isCardLayout',
+            title: 'Ảnh chiếm nửa khung hình (Giao diện thẻ)',
+            type: 'boolean',
+            initialValue: false,
+            description: 'Bật tuỳ chọn này khi có màu nền để ảnh chiếm đủ chiều cao khối (giống dạng thẻ).',
+            options: {
+                list: [
+                    { title: 'Tiêu chuẩn', value: false, icon: 'split-layout' },
+                    { title: 'Ảnh full', value: true, icon: 'card-layout' }
+                ]
+            } as any,
+            components: {
+                input: BooleanSelector
+            }
+        }),
+        defineField({
             name: 'layoutPreview',
             title: 'Mô phỏng Giao diện',
             type: 'string',

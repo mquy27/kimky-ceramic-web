@@ -51,6 +51,22 @@ export function BooleanSelector(props: BooleanInputProps) {
                     <div style={{ width: '100%', height: '4px', backgroundColor: color, opacity: 0.5, borderRadius: '2px' }} />
                     <div style={{ width: '60%', height: '4px', backgroundColor: color, opacity: 0.5, borderRadius: '2px' }} />
                 </Flex>
+            case 'card-layout':
+                return <Flex gap={0} style={{ width: '40px', height: '24px', borderRadius: '4px', overflow: 'hidden', border: `1px solid ${color}` }}>
+                    <Flex direction="column" justify="center" align="flex-start" gap={1} style={{ flex: 1, backgroundColor: color, padding: '4px' }}>
+                        <div style={{ width: '100%', height: '2px', backgroundColor: '#fff', borderRadius: '1px' }} />
+                        <div style={{ width: '60%', height: '2px', backgroundColor: '#fff', borderRadius: '1px' }} />
+                    </Flex>
+                    <div style={{ flex: 1, backgroundColor: color, opacity: 0.5 }} />
+                </Flex>
+            case 'split-layout':
+                return <Flex gap={1} style={{ width: '40px', height: '24px' }} align="center">
+                    <Flex direction="column" gap={1} style={{ flex: 1 }}>
+                        <div style={{ width: '100%', height: '2px', backgroundColor: color, borderRadius: '1px' }} />
+                        <div style={{ width: '60%', height: '2px', backgroundColor: color, borderRadius: '1px' }} />
+                    </Flex>
+                    <div style={{ flex: 1, height: '16px', backgroundColor: color, opacity: 0.5, borderRadius: '3px' }} />
+                </Flex>
             default:
                 return null
         }
