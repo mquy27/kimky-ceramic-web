@@ -107,7 +107,7 @@ export default function TwoColumn({ title, content, image, video, mediaType = 'i
     const textStyle = !isCardLayout && txtColor ? { color: txtColor } : {};
 
     return (
-        <section className={`${isCardLayout ? 'mt-5 md:mt-16 w-full px-4 md:px-5 lg:px-6 mb-16' : (bgColor ? 'py-16 md:py-24' : 'mt-5 md:mt-16')}`} style={containerStyle}>
+        <section className={`${isCardLayout ? 'mt-5 md:mt-16 w-full px-2.5 md:px-5 lg:px-6 mb-16' : (bgColor ? 'py-16 md:py-24' : 'mt-5 md:mt-16')}`} style={containerStyle}>
             <div className={`mx-auto ${isCardLayout ? 'max-w-[1440px]' : 'container max-w-7xl'}`}>
                 <div className={`flex flex-col md:flex-row ${
                     isCardLayout 
@@ -137,7 +137,7 @@ export default function TwoColumn({ title, content, image, video, mediaType = 'i
                     <div className={`${computedTxtColor ? '' : 'text-gray-700'} text-lg leading-relaxed prose prose-lg ${computedTxtColor ? 'prose-headings:text-current prose-p:text-current prose-strong:text-current prose-a:text-current prose-li:text-current' : ''}`} style={computedTxtColor ? { color: computedTxtColor } : {}}>
                         <PortableText value={content} components={components} />
                     </div>
-                    {hasCta && ctaText && ctaUrl && <CTAButton ctaText={ctaText} ctaUrl={ctaUrl} ctaStyle={ctaStyle} />}
+                    {hasCta && ctaText && ctaUrl && <CTAButton ctaText={ctaText} ctaUrl={ctaUrl} ctaStyle={ctaStyle} textColor={computedTxtColor} />}
                     
                     {/* Render Icon if selected */}
                     {icon && icon !== 'none' && IconMap[icon as keyof typeof IconMap] && (
