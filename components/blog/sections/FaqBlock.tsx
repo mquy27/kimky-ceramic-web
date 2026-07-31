@@ -62,13 +62,13 @@ export default function FaqBlock({ title, description, faqs }: FaqBlockProps) {
     };
 
     return (
-        <section className="py-16 md:py-24 bg-white">
+        <section className="py-16 md:py-24">
             <JsonLd data={jsonLd} />
-            <div className="max-w-4xl mx-auto px-4">
+            <div className="w-full px-5 md:px-8 lg:px-12">
                 {(title || description) && (
                     <div className="mb-12">
-                        {title && <h2 className="text-3xl md:text-4xl font-bold text-primary font-lora mb-4">{title}</h2>}
-                        {description && <p className="text-lg text-secondary font-noto-sans whitespace-pre-wrap leading-relaxed">{description}</p>}
+                        {title && <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">{title}</h2>}
+                        {description && <p className="text-[14px] text-gray-600 whitespace-pre-wrap leading-relaxed">{description}</p>}
                     </div>
                 )}
 
@@ -82,9 +82,9 @@ export default function FaqBlock({ title, description, faqs }: FaqBlockProps) {
                                     className="w-full flex items-center justify-between py-6 text-left focus:outline-none group"
                                     aria-expanded={isOpen}
                                 >
-                                    <span className="text-xl font-bold font-lora text-primary pr-8 group-hover:text-button transition-colors duration-300">{faq.question}</span>
+                                    <span className="text-[14px] font-bold text-gray-900 pr-8 group-hover:text-gray-600 transition-colors duration-300">{faq.question}</span>
                                     <ChevronDown 
-                                        className={`w-6 h-6 text-primary transition-transform duration-300 flex-shrink-0 group-hover:text-button ${isOpen ? 'rotate-180' : ''}`} 
+                                        className={`w-5 h-5 text-gray-900 transition-transform duration-300 flex-shrink-0 group-hover:text-gray-600 ${isOpen ? 'rotate-180' : ''}`} 
                                     />
                                 </button>
                                 
@@ -94,7 +94,7 @@ export default function FaqBlock({ title, description, faqs }: FaqBlockProps) {
                                     }}
                                     className="overflow-hidden h-0 opacity-0"
                                 >
-                                    <div className="pb-6 text-lg text-secondary font-noto-sans whitespace-pre-wrap leading-relaxed">
+                                    <div className="pb-6 text-[14px] text-gray-600 whitespace-pre-wrap leading-relaxed">
                                         {faq.answer}
                                     </div>
                                 </div>
