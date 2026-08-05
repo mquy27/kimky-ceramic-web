@@ -3,6 +3,7 @@
 import { useRef, useState, useEffect } from 'react'
 import Image from 'next/image'
 import { urlFor } from '@/sanity/lib/image'
+import { useTranslations } from 'next-intl';
 import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 interface GallerySliderProps {
@@ -10,6 +11,7 @@ interface GallerySliderProps {
 }
 
 export default function GallerySlider({ images }: GallerySliderProps) {
+    const t = useTranslations('Common');
     const sliderRef = useRef<HTMLDivElement>(null)
     const [thumbWidth, setThumbWidth] = useState(100)
     const [thumbLeft, setThumbLeft] = useState(0)
@@ -91,7 +93,15 @@ export default function GallerySlider({ images }: GallerySliderProps) {
                                 )}
                             </div>
                             {img.caption && (
-                                <p className="text-sm text-gray-500 font-medium">{img.caption}</p>
+                                <p className="text-sm text-gray-500 font-medium">
+                                    {img.captionUrl ? (
+                                        <>
+                                            {img.caption} ({t('credit')}: <a href={img.captionUrl} target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-button transition-colors break-all">{img.captionUrl}</a>)
+                                        </>
+                                    ) : (
+                                        img.caption
+                                    )}
+                                </p>
                             )}
                         </div>
                     )

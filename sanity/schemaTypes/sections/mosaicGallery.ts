@@ -23,6 +23,12 @@ export default defineType({
                             type: 'string',
                             title: 'Mô tả (Caption)',
                             description: 'Văn bản chú thích hiển thị dưới hoặc trên ảnh'
+                        }),
+                        defineField({
+                            name: 'captionUrl',
+                            type: 'url',
+                            title: 'Đường dẫn liên kết (Credit / Nguồn)',
+                            description: 'Thêm đường dẫn nếu muốn gắn link credit cho ảnh'
                         })
                     ]
                 },
@@ -42,6 +48,12 @@ export default defineType({
                             type: 'string',
                             title: 'Mô tả (Caption)',
                             description: 'Văn bản chú thích hiển thị dưới hoặc trên video'
+                        }),
+                        defineField({
+                            name: 'captionUrl',
+                            type: 'url',
+                            title: 'Đường dẫn liên kết (Credit / Nguồn)',
+                            description: 'Thêm đường dẫn nếu muốn gắn link credit cho video'
                         })
                     ]
                 }

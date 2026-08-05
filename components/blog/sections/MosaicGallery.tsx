@@ -8,9 +8,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger';
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
-import { useLocale } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 
-export type MediaItem = string | { url: string; _type?: string; caption?: string };
+export type MediaItem = string | { url: string; _type?: string; caption?: string; captionUrl?: string; };
 
 interface MosaicGalleryProps {
     images?: MediaItem[];
@@ -50,7 +50,9 @@ const MediaComponent = ({ item, fill = true, className = '', sizes }: { item: Me
 };
 
 const MosaicItem = ({ item, containerClassName, imageContainerClassName, sizes, delay = 0 }: { item: MediaItem, containerClassName: string, imageContainerClassName: string, sizes?: string, delay?: number }) => {
+    const t = useTranslations('Common');
     const caption = typeof item === 'object' ? item.caption : undefined;
+    const captionUrl = typeof item === 'object' ? item.captionUrl : undefined;
     const ref = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -86,7 +88,13 @@ const MosaicItem = ({ item, containerClassName, imageContainerClassName, sizes, 
             </div>
             {caption && (
                 <div className="text-gray-800 text-sm md:text-base leading-relaxed whitespace-pre-line mt-1">
-                    {caption}
+                    {captionUrl ? (
+                        <>
+                            {caption} ({t('credit')}: <a href={captionUrl} target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-button transition-colors break-all">{captionUrl}</a>)
+                        </>
+                    ) : (
+                        caption
+                    )}
                 </div>
             )}
         </div>

@@ -1,46 +1,49 @@
 {
-    "Navbar": {
-        "home": "Trang chủ",
-        "products": "Sản phẩm",
-        "collections": "Bộ sưu tập",
-        "blog": "Câu chuyện",
-        "about": "Giới thiệu",
-        "contact": "Liên hệ",
-        "custom": "Dự án",
-        "workshop": "Workshop",
-        "category": "Danh mục",
-        "featuredCollection": "Bộ sưu tập nổi bật",
-        "madeIn": "Handmade in Việt Nam",
-        "mobileNav": "Danh mục điều hướng",
-        "closeMenu": "Đóng menu",
-        "expand": "Mở rộng",
-        "toggleNavMenu": "Chuyển đổi menu điều hướng"
-    },
-    "LanguageSwitcher": {
-        "vi": "VN",
-        "en": "EN"
-    },
-    "Footer": {
-        "sloganFallback": "Nghệ thuật - Ứng dụng - Phong cách",
-        "companyName": "Tên:",
-        "contact": "Liên hệ",
-        "phone": "Số điện thoại:",
-        "officeAddress": "Địa chỉ văn phòng:",
-        "factoryAddress": "Địa chỉ xưởng sản xuất:",
-        "showroomAddress": "Địa chỉ showroom:",
-        "explore": "Khám phá",
-        "home": "Trang chủ",
-        "stories": "Câu chuyện",
-        "custom": "Độc bản",
-        "workshop": "Workshop",
-        "support": "Hỗ trợ",
-        "companyPolicy": "Chính sách công ty",
-        "privacyPolicy": "Chính sách bảo mật",
-        "faqs": "Câu hỏi thường gặp",
-        "whyChooseUs": "Về chúng tôi",
-        "followUs": "Theo dõi chúng tôi"
-    },
-    "Product": {
-        "colour": "Màu sắc"
-    }
+  "Navbar": {
+    "home": "Trang chủ",
+    "products": "Sản phẩm",
+    "collections": "Bộ sưu tập",
+    "blog": "Câu chuyện",
+    "about": "Giới thiệu",
+    "contact": "Liên hệ",
+    "custom": "Dự án",
+    "workshop": "Workshop",
+    "category": "Danh mục",
+    "featuredCollection": "Bộ sưu tập nổi bật",
+    "madeIn": "Handmade in Việt Nam",
+    "mobileNav": "Danh mục điều hướng",
+    "closeMenu": "Đóng menu",
+    "expand": "Mở rộng",
+    "toggleNavMenu": "Chuyển đổi menu điều hướng"
+  },
+  "LanguageSwitcher": {
+    "vi": "VN",
+    "en": "EN"
+  },
+  "Footer": {
+    "sloganFallback": "Nghệ thuật - Ứng dụng - Phong cách",
+    "companyName": "Tên:",
+    "contact": "Liên hệ",
+    "phone": "Số điện thoại:",
+    "officeAddress": "Địa chỉ văn phòng:",
+    "factoryAddress": "Địa chỉ xưởng sản xuất:",
+    "showroomAddress": "Địa chỉ showroom:",
+    "explore": "Khám phá",
+    "home": "Trang chủ",
+    "stories": "Câu chuyện",
+    "custom": "Độc bản",
+    "workshop": "Workshop",
+    "support": "Hỗ trợ",
+    "companyPolicy": "Chính sách công ty",
+    "privacyPolicy": "Chính sách bảo mật",
+    "faqs": "Câu hỏi thường gặp",
+    "whyChooseUs": "Về chúng tôi",
+    "followUs": "Theo dõi chúng tôi"
+  },
+  "Product": {
+    "colour": "Màu sắc"
+  },
+  "Common": {
+    "credit": "Nguồn"
+  }
 }

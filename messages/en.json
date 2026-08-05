@@ -1,46 +1,49 @@
 {
-    "Navbar": {
-        "home": "Home",
-        "products": "Products",
-        "collections": "Collections",
-        "blog": "Our Story",
-        "about": "About Us",
-        "contact": "Contact",
-        "custom": "Custom",
-        "workshop": "Workshop",
-        "category": "Categories",
-        "featuredCollection": "Featured Collections",
-        "madeIn": "Handmade in Vietnam",
-        "mobileNav": "Navigation Menu",
-        "closeMenu": "Close Menu",
-        "expand": "Expand",
-        "toggleNavMenu": "Toggle Navigation Menu"
-    },
-    "LanguageSwitcher": {
-        "vi": "VN",
-        "en": "EN"
-    },
-    "Footer": {
-        "sloganFallback": "Art - Application - Style",
-        "companyName": "Name:",
-        "contact": "Contact",
-        "phone": "Phone:",
-        "officeAddress": "Office Address:",
-        "factoryAddress": "Factory Address:",
-        "showroomAddress": "Showroom Address:",
-        "explore": "Explore",
-        "home": "Home",
-        "stories": "Stories",
-        "custom": "Custom",
-        "workshop": "Workshop",
-        "support": "Support",
-        "companyPolicy": "Company Policy",
-        "privacyPolicy": "Privacy Policy",
-        "faqs": "FAQs",
-        "whyChooseUs": "About us",
-        "followUs": "Follow us"
-    },
-    "Product": {
-        "colour": "Colour"
-    }
+  "Navbar": {
+    "home": "Home",
+    "products": "Products",
+    "collections": "Collections",
+    "blog": "Our Story",
+    "about": "About Us",
+    "contact": "Contact",
+    "custom": "Custom",
+    "workshop": "Workshop",
+    "category": "Categories",
+    "featuredCollection": "Featured Collections",
+    "madeIn": "Handmade in Vietnam",
+    "mobileNav": "Navigation Menu",
+    "closeMenu": "Close Menu",
+    "expand": "Expand",
+    "toggleNavMenu": "Toggle Navigation Menu"
+  },
+  "LanguageSwitcher": {
+    "vi": "VN",
+    "en": "EN"
+  },
+  "Footer": {
+    "sloganFallback": "Art - Application - Style",
+    "companyName": "Name:",
+    "contact": "Contact",
+    "phone": "Phone:",
+    "officeAddress": "Office Address:",
+    "factoryAddress": "Factory Address:",
+    "showroomAddress": "Showroom Address:",
+    "explore": "Explore",
+    "home": "Home",
+    "stories": "Stories",
+    "custom": "Custom",
+    "workshop": "Workshop",
+    "support": "Support",
+    "companyPolicy": "Company Policy",
+    "privacyPolicy": "Privacy Policy",
+    "faqs": "FAQs",
+    "whyChooseUs": "About us",
+    "followUs": "Follow us"
+  },
+  "Product": {
+    "colour": "Colour"
+  },
+  "Common": {
+    "credit": "Credit"
+  }
 }

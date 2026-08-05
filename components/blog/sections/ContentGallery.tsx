@@ -3,6 +3,7 @@
 import { PortableText } from '@portabletext/react'
 import { urlFor } from '@/sanity/lib/image'
 import Image from 'next/image'
+import { useTranslations } from 'next-intl';
 import GallerySlider from './GallerySlider'
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
@@ -21,6 +22,7 @@ interface ContentGalleryProps {
 }
 
 export default function ContentGallery({ title, content, reverse, galleryGroups, enableAnimation = true }: ContentGalleryProps) {
+    const t = useTranslations('Common');
     const textRef = useRef<HTMLDivElement>(null);
 
     useEffect(() => {
@@ -92,7 +94,15 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
                                                 />
                                             </div>
                                             {video?.caption && (
-                                                <p className="text-sm text-gray-500 font-medium">{video.caption}</p>
+                                                <p className="text-sm text-gray-500 font-medium">
+                                                    {video.captionUrl ? (
+                                                        <>
+                                                            {video.caption} ({t('credit')}: <a href={video.captionUrl} target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-button transition-colors break-all">{video.captionUrl}</a>)
+                                                        </>
+                                                    ) : (
+                                                        video.caption
+                                                    )}
+                                                </p>
                                             )}
                                         </div>
                                     )
@@ -110,7 +120,15 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
                                             />
                                         </div>
                                         {image.caption && (
-                                            <p className="text-sm text-gray-500 font-medium">{image.caption}</p>
+                                            <p className="text-sm text-gray-500 font-medium">
+                                                {image.captionUrl ? (
+                                                    <>
+                                                        {image.caption} ({t('credit')}: <a href={image.captionUrl} target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-button transition-colors break-all">{image.captionUrl}</a>)
+                                                    </>
+                                                ) : (
+                                                    image.caption
+                                                )}
+                                            </p>
                                         )}
                                     </div>
                                 )
@@ -147,7 +165,15 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
                                                         )}
                                                     </div>
                                                     {item.data.caption && (
-                                                        <p className="text-sm text-gray-500 font-medium">{item.data.caption}</p>
+                                                        <p className="text-sm text-gray-500 font-medium">
+                                                            {item.data.captionUrl ? (
+                                                                <>
+                                                                    {item.data.caption} ({t('credit')}: <a href={item.data.captionUrl} target="_blank" rel="noopener noreferrer" className="hover:underline hover:text-button transition-colors break-all">{item.data.captionUrl}</a>)
+                                                                </>
+                                                            ) : (
+                                                                item.data.caption
+                                                            )}
+                                                        </p>
                                                     )}
                                                 </div>
                                             )
