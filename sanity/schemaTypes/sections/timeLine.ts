@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { blockSpacingField } from '../shared/blockSpacing'
 import { VisualSelector } from '../../components/VisualSelector'
 import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
 
@@ -7,6 +8,7 @@ export default defineType({
     title: 'Timeline Step',
     type: 'object',
     fields: [
+        blockSpacingField,
         defineField({
             name: 'title',
             title: 'Tên bước (Step title)',

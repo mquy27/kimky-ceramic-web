@@ -14,7 +14,10 @@ interface FormBlockProps {
     image?: string;
     imageSize?: 'standard' | 'tall' | 'square';
     backgroundColor?: any;
+    blockSpacing?: string;
 }
+
+import { getSpacingClass } from "./spacing";
 
 export default function FormBlock({
     title = 'Đăng ký ngay',
@@ -25,7 +28,8 @@ export default function FormBlock({
     layout = 'centered',
     image,
     imageSize = 'standard',
-    backgroundColor
+    backgroundColor,
+    blockSpacing
 }: FormBlockProps) {
     const [isSubmitted, setIsSubmitted] = useState(false);
     const bgColor = backgroundColor?.hex;
@@ -148,7 +152,7 @@ export default function FormBlock({
     );
 
     return (
-        <section className={bgColor ? "py-16 md:py-24" : "my-5 md:my-16"} style={bgColor ? { backgroundColor: bgColor } : {}}>
+        <section className={bgColor ? getSpacingClass(blockSpacing, true) : getSpacingClass(blockSpacing)} style={bgColor ? { backgroundColor: bgColor } : {}}>
             <div className="container mx-auto px-4 max-w-7xl">
                 {layout === 'split' ? (
                     <div className="flex flex-col md:flex-row gap-10 items-center">

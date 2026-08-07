@@ -76,6 +76,15 @@ export function VisualSelector(props: StringInputProps) {
             case 'right': return <Flex justify="flex-end" style={{ width: '44px' }}><Box style={{ width: '20px', height: '24px', backgroundColor: color, borderRadius: '2px' }} /></Flex>
             
             // default fallback
+            // Spacing options
+            case 'none':
+                return <Flex direction="column" align="center" style={{ width: '40px', gap: '2px' }}><div style={{ width: '100%', height: '12px', backgroundColor: activeColor, borderRadius: '2px' }} /><div style={{ width: '100%', height: '12px', backgroundColor: activeColor, borderRadius: '2px' }} /></Flex>
+            case 'small':
+                return <Flex direction="column" align="center" style={{ width: '40px', gap: '8px' }}><div style={{ width: '100%', height: '12px', backgroundColor: activeColor, borderRadius: '2px' }} /><div style={{ width: '100%', height: '12px', backgroundColor: activeColor, borderRadius: '2px' }} /></Flex>
+            case 'normal':
+                return <Flex direction="column" align="center" style={{ width: '40px', gap: '16px' }}><div style={{ width: '100%', height: '12px', backgroundColor: activeColor, borderRadius: '2px' }} /><div style={{ width: '100%', height: '12px', backgroundColor: activeColor, borderRadius: '2px' }} /></Flex>
+            case 'large':
+                return <Flex direction="column" align="center" style={{ width: '40px', gap: '24px' }}><div style={{ width: '100%', height: '12px', backgroundColor: activeColor, borderRadius: '2px' }} /><div style={{ width: '100%', height: '12px', backgroundColor: activeColor, borderRadius: '2px' }} /></Flex>
             default:
                 return null
         }

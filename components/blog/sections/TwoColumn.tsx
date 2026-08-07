@@ -1,5 +1,6 @@
 'use client';
 
+import { getSpacingClass } from "./spacing";
 import Image from 'next/image';
 import { PortableText, PortableTextComponents } from '@portabletext/react';
 import CTAButton from './CTAButton';
@@ -31,6 +32,7 @@ interface TwoColumnProps {
     textColor?: any;
     enableAnimation?: boolean;
     isCardLayout?: boolean;
+    blockSpacing?: string;
 }
 
 const IconMap = {
@@ -55,7 +57,7 @@ const components: PortableTextComponents = {
     }
 };
 
-export default function TwoColumn({ title, content, image, video, mediaType = 'image', reverse, hasCta, ctaText, ctaUrl, ctaStyle, imageSize = 'standard', titleSize = 'normal', icon = 'none', backgroundColor, textColor, enableAnimation = true, isCardLayout = false }: TwoColumnProps) {
+export default function TwoColumn({ title, content, image, video, mediaType = 'image', reverse, hasCta, ctaText, ctaUrl, ctaStyle, imageSize = 'standard', titleSize = 'normal', icon = 'none', backgroundColor, textColor, enableAnimation = true, isCardLayout = false, blockSpacing }: TwoColumnProps) {
     const locale = useLocale();
     const isVi = locale === 'vi';
     const imageRef = useRef<HTMLDivElement>(null);
@@ -107,7 +109,7 @@ export default function TwoColumn({ title, content, image, video, mediaType = 'i
     const textStyle = !isCardLayout && txtColor ? { color: txtColor } : {};
 
     return (
-        <section className={`${isCardLayout ? 'mt-5 md:mt-16 w-full px-2.5 md:px-5 lg:px-6 mb-16' : (bgColor ? 'py-16 md:py-24' : 'mt-5 md:mt-16')}`} style={containerStyle}>
+        <section className={`${isCardLayout ? 'w-full px-2.5 md:px-5 lg:px-6 mb-16 ' + getSpacingClass(blockSpacing) : (bgColor ? getSpacingClass(blockSpacing, true) : getSpacingClass(blockSpacing))}`} style={containerStyle}>
             <div className={`mx-auto ${isCardLayout ? 'max-w-[1440px]' : 'container max-w-7xl'}`}>
                 <div className={`flex flex-col md:flex-row ${
                     isCardLayout 

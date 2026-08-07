@@ -1,5 +1,6 @@
 import React from 'react'
 import { defineField, defineType } from 'sanity'
+import { blockSpacingField } from '../shared/blockSpacing'
 import { Baseline } from 'lucide-react'
 import { TwoColumnPreview } from '../../components/TwoColumnPreview'
 import { ImageSizePicker } from '../../components/ImageSizePicker'
@@ -21,6 +22,7 @@ export default defineType({
         }
     ],
     fields: [
+        blockSpacingField,
         defineField({
             name: 'enableAnimation',
             title: 'Hiệu ứng chữ',

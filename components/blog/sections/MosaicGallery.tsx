@@ -1,5 +1,6 @@
 'use client';
 
+import { getSpacingClass } from "./spacing";
 import Image from 'next/image';
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
@@ -16,6 +17,7 @@ interface MosaicGalleryProps {
     images?: MediaItem[];
     layoutType?: 'left-big' | 'right-big' | 'scattered';
     singleLayout?: 'full' | 'center' | 'left' | 'right';
+    blockSpacing?: string;
 }
 
 const MediaComponent = ({ item, fill = true, className = '', sizes }: { item: MediaItem, fill?: boolean, className?: string, sizes?: string }) => {
@@ -101,7 +103,7 @@ const MosaicItem = ({ item, containerClassName, imageContainerClassName, sizes, 
     );
 };
 
-export default function MosaicGallery({ images, layoutType = 'left-big', singleLayout = 'center' }: MosaicGalleryProps) {
+export default function MosaicGallery({ images, layoutType = 'left-big', singleLayout = 'center', blockSpacing }: MosaicGalleryProps) {
     if (!images || images.length === 0) return null;
 
     // Use only first 3 items maximum
@@ -130,7 +132,7 @@ export default function MosaicGallery({ images, layoutType = 'left-big', singleL
     }
 
     return (
-        <div className="container mx-auto px-2.5 mt-5 md:mt-16 max-w-6xl">
+        <div className={`container mx-auto px-2.5 max-w-6xl ${getSpacingClass(blockSpacing)}`}>
             {count === 1 && (
                 <div className={singleWrapperClasses}>
                     <MosaicItem

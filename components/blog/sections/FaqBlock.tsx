@@ -14,9 +14,12 @@ interface FaqBlockProps {
     title: string;
     description?: string;
     faqs: FaqItem[];
+    blockSpacing?: string;
 }
 
-export default function FaqBlock({ title, description, faqs }: FaqBlockProps) {
+import { getSpacingClass } from "./spacing";
+
+export default function FaqBlock({ title, description, faqs, blockSpacing }: FaqBlockProps) {
     const [openIndex, setOpenIndex] = useState<number | null>(null);
     const contentRefs = useRef<(HTMLDivElement | null)[]>([]);
 
@@ -62,7 +65,7 @@ export default function FaqBlock({ title, description, faqs }: FaqBlockProps) {
     };
 
     return (
-        <section className="my-5 md:my-16">
+        <section className={getSpacingClass(blockSpacing)}>
             <JsonLd data={jsonLd} />
             <div className="w-full px-5 md:px-8 lg:px-12">
                 {(title || description) && (

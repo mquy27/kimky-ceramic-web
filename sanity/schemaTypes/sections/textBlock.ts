@@ -3,19 +3,14 @@ import { VisualSelector } from '../../components/VisualSelector'
 import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
 import { BlockContentIcon } from '@sanity/icons'
 import { TextBlockPreview } from '../../components/TextBlockPreview'
+import { blockSpacingField } from '../shared/blockSpacing'
 
 export default defineType({
     name: 'textBlock',
     title: 'Text Block',
     type: 'object',
     fields: [
-        defineField({
-            name: 'hasPadding',
-            title: 'Khoảng cách trên dưới (Padding)',
-            type: 'boolean',
-            initialValue: true,
-            description: 'Tắt để văn bản dính sát vào block trên/dưới'
-        }),
+        blockSpacingField,
         defineField({
             name: 'enableAnimation',
             title: 'Hiệu ứng chữ',

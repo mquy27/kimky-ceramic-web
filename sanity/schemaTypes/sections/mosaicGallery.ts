@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { blockSpacingField } from '../shared/blockSpacing'
 import { MosaicGalleryPreview } from '../../components/MosaicGalleryPreview'
 import { VisualSelector } from '../../components/VisualSelector'
 import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
@@ -8,6 +9,7 @@ export default defineType({
     title: 'Bộ Ảnh / Video (Mosaic)',
     type: 'object',
     fields: [
+        blockSpacingField,
         defineField({
             name: 'images',
             title: 'Chọn 1, 2 hoặc 3 Ảnh / Video',

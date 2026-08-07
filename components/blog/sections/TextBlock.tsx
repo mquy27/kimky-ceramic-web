@@ -50,13 +50,15 @@ interface TextBlockProps {
     ctaUrl?: string;
     ctaStyle?: 'arrowLine' | 'button' | 'underline';
     enableAnimation?: boolean;
-    hasPadding?: boolean;
+    blockSpacing?: string;
 }
 
-export default function TextBlock({ content, layout = 'centered', width = 'max-w-6xl', heading, hasCta, ctaText, ctaUrl, ctaStyle, enableAnimation = true, hasPadding = true }: TextBlockProps) {
+import { getSpacingClass } from './spacing';
+
+export default function TextBlock({ content, layout = 'centered', width = 'max-w-6xl', heading, hasCta, ctaText, ctaUrl, ctaStyle, enableAnimation = true, blockSpacing }: TextBlockProps) {
     const containerRef = useRef<HTMLDivElement>(null);
 
-    const paddingClass = hasPadding ? 'mt-5 md:mt-16 mb-5 md:mb-16' : '';
+    const paddingClass = getSpacingClass(blockSpacing);
 
     useEffect(() => {
         if (!enableAnimation || !containerRef.current) return;

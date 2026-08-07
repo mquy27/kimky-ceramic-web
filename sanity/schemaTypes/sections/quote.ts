@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { blockSpacingField } from '../shared/blockSpacing'
 import { QuotePreview } from '../../components/QuotePreview'
 import { BlockquoteIcon } from '@sanity/icons'
 
@@ -7,6 +8,7 @@ export default defineType({
     title: 'Trích dẫn (Quote)',
     type: 'object',
     fields: [
+        blockSpacingField,
         defineField({
             name: 'text',
             title: 'Nội dung trích dẫn',

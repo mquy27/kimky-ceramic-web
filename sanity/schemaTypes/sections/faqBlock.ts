@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { blockSpacingField } from '../shared/blockSpacing'
 
 
 export default defineType({
@@ -6,6 +7,7 @@ export default defineType({
     title: 'Hỏi & Đáp (GEO Focus)',
     type: 'object',
     fields: [
+        blockSpacingField,
         defineField({
             name: 'title',
             title: 'Tiêu đề khối FAQ',

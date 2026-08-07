@@ -18,9 +18,12 @@ interface HeroImageProps {
     content?: string;
     caption?: string;
     layout?: 'full' | 'half';
+    blockSpacing?: string;
 }
 
-export default function HeroImage({ image, video, mediaType = 'image', title, content, caption, layout = 'full' }: HeroImageProps) {
+import { getSpacingClass } from './spacing';
+
+export default function HeroImage({ image, video, mediaType = 'image', title, content, caption, layout = 'full', blockSpacing }: HeroImageProps) {
     const locale = useLocale();
     const isVi = locale === 'vi';
     const sectionRef = useRef<HTMLElement>(null);

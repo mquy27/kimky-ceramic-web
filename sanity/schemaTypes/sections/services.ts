@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { blockSpacingField } from '../shared/blockSpacing'
 import { ClipboardIcon } from '@sanity/icons'
 
 export default defineType({
@@ -6,6 +7,7 @@ export default defineType({
     title: 'Dịch vụ & Quy trình',
     type: 'object',
     fields: [
+        blockSpacingField,
         defineField({
             name: 'serviceName',
             title: 'Tên dịch vụ',

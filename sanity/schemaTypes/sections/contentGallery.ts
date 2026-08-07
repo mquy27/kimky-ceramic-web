@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { blockSpacingField } from '../shared/blockSpacing'
 import { VisualSelector } from '../../components/VisualSelector'
 import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
 import { ImagesIcon } from '@sanity/icons'
@@ -9,6 +10,7 @@ export default defineType({
     title: 'Nội dung & Thư viện ảnh (IKEA)',
     type: 'object',
     fields: [
+        blockSpacingField,
         defineField({
             name: 'title',
             title: 'Tiêu đề',

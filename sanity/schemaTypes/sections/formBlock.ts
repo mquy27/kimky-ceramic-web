@@ -1,4 +1,5 @@
 import { defineField, defineType } from 'sanity'
+import { blockSpacingField } from '../shared/blockSpacing'
 import { FormBlockPreview } from '../../components/FormBlockPreview'
 import { ImageSizePicker } from '../../components/ImageSizePicker'
 import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
@@ -8,6 +9,7 @@ export default defineType({
     title: 'Form Đăng Ký / Liên Hệ',
     type: 'object',
     fields: [
+        blockSpacingField,
         defineField({
             name: 'title',
             title: 'Tiêu đề Form',

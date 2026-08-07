@@ -18,10 +18,11 @@ interface ContentGalleryProps {
     content: any[]
     reverse: boolean
     galleryGroups: any[]
-    enableAnimation?: boolean
+    enableAnimation?: boolean;
+    blockSpacing?: string;
 }
 
-export default function ContentGallery({ title, content, reverse, galleryGroups, enableAnimation = true }: ContentGalleryProps) {
+export default function ContentGallery({ title, content, reverse, galleryGroups, enableAnimation = true, blockSpacing }: ContentGalleryProps) {
     const t = useTranslations('Common');
     const textRef = useRef<HTMLDivElement>(null);
 

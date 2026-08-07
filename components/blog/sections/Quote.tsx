@@ -5,13 +5,16 @@ interface QuoteProps {
     author?: string;
     authorRole?: string;
     authorImage?: string;
+    blockSpacing?: string;
 }
 
-export default function Quote({ text, author, authorRole, authorImage }: QuoteProps) {
+import { getSpacingClass } from "./spacing";
+
+export default function Quote({ text, author, authorRole, authorImage, blockSpacing }: QuoteProps) {
     if (!text) return null;
 
     return (
-        <section className="w-full mt-5 md:mt-16">
+        <section className={`w-full ${getSpacingClass(blockSpacing)}`}>
             <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                 <blockquote className="max-w-4xl mx-auto flex flex-col gap-6 md:gap-10">
                     <p className="text-lg md:text-xl lg:text-2xl leading-relaxed md:leading-[1.6] font-noto-sans text-left text-gray-900">

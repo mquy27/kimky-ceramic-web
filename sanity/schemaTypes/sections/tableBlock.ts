@@ -1,4 +1,5 @@
 import { defineField, defineType } from "sanity";
+import { blockSpacingField } from '../shared/blockSpacing'
 import { ThListIcon } from '@sanity/icons'
 import { VisualSelector } from '../../components/VisualSelector'
 
@@ -7,6 +8,7 @@ export default defineType({
     title: 'Bảng (So sánh / Giá)',
     type: 'object',
     fields: [
+        blockSpacingField,
         defineField({
             name: 'width',
             title: 'Độ rộng tối đa',

@@ -11,9 +11,12 @@ interface TableBlockProps {
     title?: string;
     width?: string;
     tableData?: TableData;
+    blockSpacing?: string;
 }
 
-export default function TableBlock({ title, tableData, width }: TableBlockProps) {
+import { getSpacingClass } from "./spacing";
+
+export default function TableBlock({ title, tableData, width, blockSpacing }: TableBlockProps) {
     if (!tableData?.rows || tableData.rows.length === 0) return null;
 
     // By convention in @sanity/table, the first row is often used as the header.
@@ -21,7 +24,7 @@ export default function TableBlock({ title, tableData, width }: TableBlockProps)
     const bodyRows = tableData.rows.slice(1);
 
     return (
-        <section className={`my-5 md:my-16 mx-auto w-full px-4 overflow-x-auto ${width || 'max-w-5xl'}`}>
+        <section className={`mx-auto w-full px-4 overflow-x-auto ${width || 'max-w-5xl'} ${getSpacingClass(blockSpacing)}`}>
             {title && <h3 className="text-2xl font-bold mb-6 text-gray-900">{title}</h3>}
             <div className="rounded-lg border border-gray-300 overflow-hidden">
                 <table className="w-full text-left text-sm text-gray-600">

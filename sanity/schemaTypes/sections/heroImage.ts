@@ -2,12 +2,14 @@ import { defineField, defineType } from 'sanity'
 import { HeroImagePreview } from '../../components/HeroImagePreview'
 import { VisualSelector } from '../../components/VisualSelector'
 import { LiveLayoutPreview } from '../../components/LiveLayoutPreview'
+import { blockSpacingField } from '../shared/blockSpacing'
 
 export default defineType({
     name: 'heroImage',
     title: 'Hero Image',
     type: 'object',
     fields: [
+        blockSpacingField,
         defineField({
             name: 'mediaType',
             title: 'Loại media',
