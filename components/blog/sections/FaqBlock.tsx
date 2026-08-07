@@ -62,7 +62,7 @@ export default function FaqBlock({ title, description, faqs }: FaqBlockProps) {
     };
 
     return (
-        <section className="py-16 md:py-24">
+        <section className="my-5 md:my-16">
             <JsonLd data={jsonLd} />
             <div className="w-full px-5 md:px-8 lg:px-12">
                 {(title || description) && (

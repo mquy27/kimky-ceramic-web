@@ -9,10 +9,11 @@ interface TableData {
 
 interface TableBlockProps {
     title?: string;
+    width?: string;
     tableData?: TableData;
 }
 
-export default function TableBlock({ title, tableData }: TableBlockProps) {
+export default function TableBlock({ title, tableData, width }: TableBlockProps) {
     if (!tableData?.rows || tableData.rows.length === 0) return null;
 
     // By convention in @sanity/table, the first row is often used as the header.
@@ -20,28 +21,33 @@ export default function TableBlock({ title, tableData }: TableBlockProps) {
     const bodyRows = tableData.rows.slice(1);
 
     return (
-        <section className="my-10 w-full overflow-x-auto">
-            {title && <h3 className="text-2xl font-bold mb-6 text-gray-900 border-l-4 border-secondary pl-4">{title}</h3>}
-            <div className="rounded-lg border border-gray-200 overflow-hidden shadow-sm">
+        <section className={`my-5 md:my-16 mx-auto w-full px-4 overflow-x-auto ${width || 'max-w-5xl'}`}>
+            {title && <h3 className="text-2xl font-bold mb-6 text-gray-900">{title}</h3>}
+            <div className="rounded-lg border border-gray-300 overflow-hidden">
                 <table className="w-full text-left text-sm text-gray-600">
                     {headers && headers.length > 0 && (
-                        <thead className="bg-gray-50 text-gray-700 font-semibold uppercase text-xs tracking-wider">
-                            <tr>
+                        <thead className="bg-gray-50 text-gray-700 font-semibold uppercase text-xs tracking-wider border-b border-gray-300">
+                            <tr className="divide-x divide-gray-300">
                                 {headers.map((header, idx) => (
-                                    <th key={`header-${idx}`} scope="col" className="px-6 py-4 border-b border-gray-200 whitespace-nowrap">
-                                        {header || ''}
-                                    </th>
+                                    <th 
+                                        key={`header-${idx}`} 
+                                        scope="col" 
+                                        className="px-6 py-4 whitespace-nowrap"
+                                        dangerouslySetInnerHTML={{ __html: header || '' }}
+                                    />
                                 ))}
                             </tr>
                         </thead>
                     )}
-                    <tbody className="divide-y divide-gray-200 bg-white">
+                    <tbody className="bg-white divide-y divide-gray-300">
                         {bodyRows.map((row, rIdx) => (
-                            <tr key={row._key || `row-${rIdx}`} className="hover:bg-gray-50 transition-colors">
+                            <tr key={row._key || `row-${rIdx}`} className="hover:bg-gray-50 transition-colors divide-x divide-gray-300">
                                 {row.cells.map((cell, cIdx) => (
-                                    <td key={`cell-${rIdx}-${cIdx}`} className="px-6 py-4 whitespace-normal">
-                                        {cell || ''}
-                                    </td>
+                                    <td 
+                                        key={`cell-${rIdx}-${cIdx}`} 
+                                        className="px-6 py-4 whitespace-normal"
+                                        dangerouslySetInnerHTML={{ __html: cell || '' }}
+                                    />
                                 ))}
                             </tr>
                         ))}

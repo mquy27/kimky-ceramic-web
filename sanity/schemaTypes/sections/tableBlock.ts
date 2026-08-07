@@ -1,11 +1,28 @@
 import { defineField, defineType } from "sanity";
 import { ThListIcon } from '@sanity/icons'
+import { VisualSelector } from '../../components/VisualSelector'
 
 export default defineType({
     name: 'tableBlock',
     title: 'Bảng (So sánh / Giá)',
     type: 'object',
     fields: [
+        defineField({
+            name: 'width',
+            title: 'Độ rộng tối đa',
+            type: 'string',
+            options: {
+                list: [
+                    { title: 'Hẹp (Dễ đọc)', value: 'max-w-3xl' },
+                    { title: 'Vừa (Tiêu chuẩn)', value: 'max-w-5xl' },
+                    { title: 'Rộng (Toàn màn hình)', value: 'max-w-7xl' },
+                ],
+            },
+            components: {
+                input: VisualSelector
+            },
+            initialValue: 'max-w-5xl',
+        }),
         defineField({
             name: 'title',
             title: 'Tiêu đề bảng (Caption)',

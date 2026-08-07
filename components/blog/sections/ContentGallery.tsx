@@ -50,7 +50,7 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
     if (!content && (!galleryGroups || galleryGroups.length === 0)) return null
 
     return (
-        <section className="py-16 md:py-24 w-full">
+        <section className="my-5 md:my-16 w-full">
             <div className="container mx-auto px-4 md:px-8 max-w-7xl">
                 <div className={`flex flex-col md:flex-row gap-12 lg:gap-24 ${reverse ? 'md:flex-row-reverse' : ''}`}>
                     {/* Sticky Content Column */}

@@ -50,10 +50,13 @@ interface TextBlockProps {
     ctaUrl?: string;
     ctaStyle?: 'arrowLine' | 'button' | 'underline';
     enableAnimation?: boolean;
+    hasPadding?: boolean;
 }
 
-export default function TextBlock({ content, layout = 'centered', width = 'max-w-6xl', heading, hasCta, ctaText, ctaUrl, ctaStyle, enableAnimation = true }: TextBlockProps) {
+export default function TextBlock({ content, layout = 'centered', width = 'max-w-6xl', heading, hasCta, ctaText, ctaUrl, ctaStyle, enableAnimation = true, hasPadding = true }: TextBlockProps) {
     const containerRef = useRef<HTMLDivElement>(null);
+
+    const paddingClass = hasPadding ? 'mt-5 md:mt-16 mb-5 md:mb-16' : '';
 
     useEffect(() => {
         if (!enableAnimation || !containerRef.current) return;
@@ -81,7 +84,7 @@ export default function TextBlock({ content, layout = 'centered', width = 'max-w
 
     if (layout === 'leftAligned') {
         return (
-            <div ref={containerRef} className={`flex flex-col md:flex-row gap-8 md:gap-16 mx-auto mt-5 md:mt-16 mb-5 md:mb-16 w-full px-4 ${width}`}>
+            <div ref={containerRef} className={`flex flex-col md:flex-row gap-8 md:gap-16 mx-auto w-full px-4 ${width} ${paddingClass}`}>
                 {heading && (
                     <div className="md:w-1/3 shrink-0">
                         <h1 className="text-4xl md:text-5xl font-bold text-gray-900 sticky top-24">{heading}</h1>
@@ -97,7 +100,7 @@ export default function TextBlock({ content, layout = 'centered', width = 'max-w
 
     if (layout === 'minimal') {
         return (
-            <div ref={containerRef} className={`mx-auto w-full p-4 mt-5 md:mt-16 mb-5 md:mb-16 ${width} flex flex-col justify-start`}>
+            <div ref={containerRef} className={`mx-auto w-full p-4 flex flex-col justify-start ${width} ${paddingClass}`}>
                 <div className="text-left">
                     {heading && <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-6">{heading}</h1>}
                     <div className="flex flex-col">
@@ -111,7 +114,7 @@ export default function TextBlock({ content, layout = 'centered', width = 'max-w
 
     // Default: centered
     return (
-        <div ref={containerRef} className={`flex flex-col items-center text-center mx-auto mt-5 md:mt-16 mb-5 md:mb-16 w-full px-4 ${width}`}>
+        <div ref={containerRef} className={`flex flex-col items-center text-center mx-auto w-full px-4 ${width} ${paddingClass}`}>
             {heading && <h1 className="text-4xl md:text-5xl font-bold text-gray-900 mb-8 w-full text-center">{heading}</h1>}
             <div className="flex flex-col items-center text-center w-full">
                 <PortableText value={content} components={myPortableTextComponents} />

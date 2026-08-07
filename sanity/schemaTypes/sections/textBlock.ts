@@ -10,6 +10,13 @@ export default defineType({
     type: 'object',
     fields: [
         defineField({
+            name: 'hasPadding',
+            title: 'Khoảng cách trên dưới (Padding)',
+            type: 'boolean',
+            initialValue: true,
+            description: 'Tắt để văn bản dính sát vào block trên/dưới'
+        }),
+        defineField({
             name: 'enableAnimation',
             title: 'Hiệu ứng chữ',
             type: 'boolean',

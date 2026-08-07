@@ -26,7 +26,7 @@ export default function RenderBody({ content }: RenderBodyProps) {
 
                 switch (block._type) {
                     case 'textBlock':
-                        return <TextBlock key={key} content={block.content} layout={block.layout} width={block.width} heading={block.heading} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} enableAnimation={block.enableAnimation} />;
+                        return <TextBlock key={key} content={block.content} layout={block.layout} width={block.width} heading={block.heading} hasCta={block.hasCta} ctaText={block.ctaText} ctaUrl={block.ctaUrl} ctaStyle={block.ctaStyle} enableAnimation={block.enableAnimation} hasPadding={block.hasPadding} />;
                     case 'heroImage':
                         return <HeroImage key={key} mediaType={block.mediaType} video={block.video} image={block.image} title={block.title} content={block.content} caption={block.caption} layout={block.layout} />;
                     case 'twoColumn':
@@ -38,7 +38,7 @@ export default function RenderBody({ content }: RenderBodyProps) {
                     case 'services':
                         return <Service key={key} serviceName={block.serviceName} description={block.description} pricing={block.pricing} workflow={block.workflow} ctaText={block.ctaText} />;
                     case 'tableBlock':
-                        return <TableBlock key={key} title={block.title} tableData={block.tableData} />;
+                        return <TableBlock key={key} title={block.title} tableData={block.tableData} width={block.width} />;
                     case 'contentGallery':
                         return <ContentGallery key={key} title={block.title} content={block.content} reverse={block.reverse} galleryGroups={block.galleryGroups} enableAnimation={block.enableAnimation} />;
                     case 'formBlock':

@@ -148,7 +148,7 @@ export default function FormBlock({
     );
 
     return (
-        <section className="py-16 md:py-24" style={bgColor ? { backgroundColor: bgColor } : {}}>
+        <section className={bgColor ? "py-16 md:py-24" : "my-5 md:my-16"} style={bgColor ? { backgroundColor: bgColor } : {}}>
             <div className="container mx-auto px-4 max-w-7xl">
                 {layout === 'split' ? (
                     <div className="flex flex-col md:flex-row gap-10 items-center">
