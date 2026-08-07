@@ -24,10 +24,10 @@ export default function TableBlock({ title, tableData, width, blockSpacing }: Ta
     const bodyRows = tableData.rows.slice(1);
 
     return (
-        <section className={`mx-auto w-full px-4 overflow-x-auto ${width || 'max-w-5xl'} ${getSpacingClass(blockSpacing)}`}>
+        <section className={`mx-auto w-full px-4 ${width || 'max-w-5xl'} ${getSpacingClass(blockSpacing)}`}>
             {title && <h3 className="text-2xl font-bold mb-6 text-gray-900">{title}</h3>}
-            <div className="rounded-lg border border-gray-300 overflow-hidden">
-                <table className="w-full text-left text-sm text-gray-600">
+            <div className="rounded-lg border border-gray-300 overflow-x-auto">
+                <table className="w-full text-left text-sm text-gray-600 min-w-[600px] md:min-w-full">
                     {headers && headers.length > 0 && (
                         <thead className="bg-gray-50 text-gray-700 font-semibold uppercase text-xs tracking-wider border-b border-gray-300">
                             <tr className="divide-x divide-gray-300">
