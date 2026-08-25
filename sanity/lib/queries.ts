@@ -220,6 +220,10 @@ export const POST_DETAILS_QUERY = groq`
         title,
         description,
         "slug": slug.current,
+        "translations": *[_type == "translation.metadata" && references(^._id)][0].translations[]{
+            "locale": _key,
+            "slug": value->slug.current
+        },
         bannerType,
         "mainImage": mainImage.asset->url,
         "mainVideo": mainVideo.asset->url,

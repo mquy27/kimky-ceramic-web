@@ -35,14 +35,17 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
         ? `Khám phá bài viết: ${post.title} tại Kim Kỳ Ceramics.` 
         : `Discover ${post.title} at Kim Ky Ceramics.`);
 
+    const viSlug = post.translations?.find((t: any) => t.locale === 'vi')?.slug || slug;
+    const enSlug = post.translations?.find((t: any) => t.locale === 'en')?.slug || slug;
+
     return {
         title,
         description,
         alternates: {
             canonical: `/${locale}/blog/${slug}`,
             languages: {
-                'vi-VN': `/vi/blog/${slug}`,
-                'en-US': `/en/blog/${slug}`,
+                'vi-VN': `/vi/blog/${viSlug}`,
+                'en-US': `/en/blog/${enSlug}`,
             },
         },
         openGraph: {

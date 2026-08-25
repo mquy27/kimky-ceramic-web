@@ -18,7 +18,14 @@ export default function LanguageSwitcher({ isTransparent = false }: Props) {
     const toggleLanguage = () => {
         const nextLocale = locale === 'vi' ? 'en' : 'vi';
         startTransition(() => {
-            router.replace(pathname, { locale: nextLocale });
+            const nextHreflang = nextLocale === 'vi' ? 'vi-VN' : 'en-US';
+            const alternateLink = document.querySelector(`link[rel="alternate"][hreflang="${nextHreflang}"]`) as HTMLLinkElement;
+            if (alternateLink && alternateLink.href) {
+                const url = new URL(alternateLink.href);
+                window.location.href = url.pathname + url.search;
+            } else {
+                router.replace(pathname, { locale: nextLocale });
+            }
         });
     };
 
