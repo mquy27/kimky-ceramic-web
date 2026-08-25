@@ -75,7 +75,8 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
                         className={`w-full flex flex-col gap-5 shrink-0 
                             md:w-[calc(50vw+8.333%-68px)] 
                             lg:w-[calc(50vw+8.333%-116px)]
-                            ${!reverse ? 'md:mr-[calc(50%-50vw+20px)]' : 'md:ml-[calc(50%-50vw+20px)]'}
+                            2xl:w-auto 2xl:flex-1
+                            ${!reverse ? 'md:mr-[calc(50%-50vw+20px)] 2xl:mr-0' : 'md:ml-[calc(50%-50vw+20px)] 2xl:ml-0'}
                         `}
                     >
                         {galleryGroups && galleryGroups.map((group: any, idx: number) => {
