@@ -1,7 +1,7 @@
 "use client";
 import { Link } from "@/i18n/routing";
 import { useTranslations } from "next-intl";
-import kimkylogo from '@/public/kimky_logo_white.svg';
+import kimkylogo from '@/public/kimky_logo.svg';
 import footerBg from '@/public/ceramic-pettern.png';
 import Image from "next/image";
 import { useState } from "react";
