@@ -32,7 +32,7 @@ export default defineType({
                     to: [{ type: 'product' }],
                     options: {
                         filter: ({ document }) => {
-                            const lang = (document as any).language;
+                            const lang = (document as any)?.language || 'vi';
                             return {
                                 filter: 'language == $language',
                                 params: { language: lang }

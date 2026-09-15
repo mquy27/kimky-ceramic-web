@@ -20,9 +20,10 @@ export default defineType({
             to: [{ type: 'category' }],
             options: {
                 filter: ({ document }) => {
+                    const lang = document?.language || 'vi';
                     return {
                         filter: 'language == $language',
-                        params: { language: document.language }
+                        params: { language: lang }
                     }
                 }
             },
@@ -36,9 +37,10 @@ export default defineType({
             to: [{ type: 'collection' }],
             options: {
                 filter: ({ document }) => {
+                    const lang = document?.language || 'vi';
                     return {
                         filter: 'language == $language',
-                        params: { language: document.language }
+                        params: { language: lang }
                     }
                 }
             },

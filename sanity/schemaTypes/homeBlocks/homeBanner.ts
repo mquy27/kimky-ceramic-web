@@ -13,12 +13,12 @@ export default defineType({
             to: [{ type: 'post' }],
             options: {
                 filter: ({ document }) => {
-                    const lang = (document as any).language;
-                    return {
-                        filter: 'language == $language',
-                        params: { language: lang }
-                    }
-                }
+                            const lang = (document as any)?.language || 'vi';
+                            return {
+                                filter: 'language == $language',
+                                params: { language: lang }
+                            }
+                        }
             }
         }),
     ],
