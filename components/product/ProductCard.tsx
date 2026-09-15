@@ -14,6 +14,7 @@ interface ProductCardProps {
         category: string;
         categorySlug: string; // Added categorySlug
         isBestSeller: boolean;
+        price?: string;
         specs: {
             dimensions: string;
             material: string;
@@ -72,6 +73,9 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                         </h3>
                         <p className="text-xs md:text-sm lg:text-base text-secondary font-medium" itemProp="category">
                             {product.category}
+                        </p>
+                        <p className="text-sm font-bold text-gray-800 mt-1">
+                            {product.price}
                         </p>
                     </div>
                     <span className="shrink-0 text-xs md:text-sm text-white bg-secondary-button px-3 py-1 md:px-4 md:py-1.5 rounded-full" aria-hidden="true">

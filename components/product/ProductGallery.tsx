@@ -5,6 +5,7 @@ import { useState, useRef, useEffect } from "react";
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 import { useProductVariant } from "./ProductVariantContext";
+import ProductImageZoom from "./ProductImageZoom";
 
 interface ProductGalleryProps {
     images: string[];
@@ -58,14 +59,11 @@ export default function ProductGallery({ images: initialImages, productName }: P
                     className="flex w-full overflow-x-auto snap-x snap-mandatory scrollbar-hide mb-4 rounded-2xl"
                 >
                     {images.map((image: string, index: number) => (
-                        <div key={index} className="flex-shrink-0 w-full h-auto aspect-square relative snap-center bg-gray-100">
-                            <Image
+                        <div key={index} className="shrink-0 w-full h-auto aspect-square relative snap-center bg-gray-100">
+                            <ProductImageZoom
                                 src={image}
                                 alt={`${productName} - Main ${index + 1}`}
-                                fill
-                                className="object-cover"
                                 priority={index === 0}
-                                quality={90}
                                 sizes="100vw"
                             />
                         </div>
@@ -77,7 +75,7 @@ export default function ProductGallery({ images: initialImages, productName }: P
                         <button
                             key={idx}
                             onClick={() => scrollToImage(idx)}
-                            className={`relative flex-shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 snap-start transition-all ${selectedIndex === idx ? 'border-secondary-button opacity-100' : 'border-transparent opacity-70'
+                            className={`relative shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 snap-start transition-all ${selectedIndex === idx ? 'border-secondary-button opacity-100' : 'border-transparent opacity-70'
                                 }`}
                         >
                             <Image
@@ -101,13 +99,10 @@ export default function ProductGallery({ images: initialImages, productName }: P
                             className={`relative aspect-square w-full rounded-2xl overflow-hidden bg-gray-100 shadow-sm ${isLargeDesktop ? 'md:col-span-2' : 'md:col-span-1'}`}
                             delay={index * 100}
                         >
-                            <Image
+                            <ProductImageZoom
                                 src={image}
                                 alt={`${productName} - ${index + 1}`}
-                                fill
-                                className="object-cover hover:scale-105 transition-transform duration-500"
                                 sizes={isLargeDesktop ? "60vw" : "30vw"}
-                                quality={90}
                             />
                         </ScrollReveal>
                     )

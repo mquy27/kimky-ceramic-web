@@ -76,6 +76,13 @@ export default defineType({
             },
             validation: (rule) => rule.required(),
         }),
+        //price
+        defineField({
+            name: 'price',
+            title: 'Giá tiền',
+            type: 'string',
+            description: 'Nhập giá tiền',
+        }),
         //images - gallery
         defineField({
             name: 'images',
@@ -179,7 +186,7 @@ export default defineType({
         prepare({ title, subtitle, isBestSeller, media }) {
             return {
                 title: title,
-                subtitle: `${isBestSeller ? 'Hot' : ''}${subtitle ? new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(subtitle) : ''}`,
+                subtitle: `${isBestSeller ? 'Hot - ' : ''}${subtitle || 'Chưa có giá'}`,
                 media: media
             }
         }

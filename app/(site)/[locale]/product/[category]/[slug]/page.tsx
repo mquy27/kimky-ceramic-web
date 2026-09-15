@@ -143,13 +143,17 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                                 {product.name}
                             </h1>
 
+                            <p className="text-lg md:text-2xl font-semibold text-gray-800">
+                                {product.price}
+                            </p>
+
                             <ColorVariantSelector variants={allVariants} />
 
                             {product.specs && (
                                 <ul className="space-y-3 text-gray-600">
                                     {product.specs.dimensions && (
                                         <li className="flex items-center gap-3">
-                                            <span className="font-semibold text-gray-800 min-w-[100px]">
+                                            <span className="font-semibold text-gray-800 min-w-25">
                                                 {isVi ? "Kích thước:" : "Dimensions:"}
                                             </span>
                                             <span>{product.specs.dimensions}</span>
@@ -157,7 +161,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                                     )}
                                     {product.specs.material && (
                                         <li className="flex items-center gap-3">
-                                            <span className="font-semibold text-gray-800 min-w-[100px]">
+                                            <span className="font-semibold text-gray-800 min-w-25">
                                                 {isVi ? "Chất liệu:" : "Material:"}
                                             </span>
                                             <span>{product.specs.material}</span>
@@ -165,7 +169,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                                     )}
                                     {product.specs.collection && (
                                         <li className="flex items-center gap-3">
-                                            <span className="font-semibold text-gray-800 min-w-[100px]">
+                                            <span className="font-semibold text-gray-800 min-w-25">
                                                 {isVi ? "Bộ sưu tập:" : "Collection:"}
                                             </span>
                                             <span>{product.specs.collection}</span>
