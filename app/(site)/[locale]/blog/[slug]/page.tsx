@@ -139,6 +139,22 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
             <div className="">
                 <RenderBody content={post.content} />
             </div>
+
+            {post.tags && post.tags.length > 0 && (
+                <div className="mx-auto w-full px-4 max-w-7xl my-5 md:my-16">
+                    <div className="flex flex-wrap gap-2 items-center">
+                        {post.tags.map((tag: string, index: number) => (
+                            <Link 
+                                href={`/${locale}/blog?tag=${encodeURIComponent(tag)}`}
+                                key={index} 
+                                className="px-3 py-1 bg-gray-100 text-gray-600 text-sm rounded-full hover:bg-amber-100 hover:text-amber-700 transition-colors cursor-pointer"
+                            >
+                                #{tag}
+                            </Link>
+                        ))}
+                    </div>
+                </div>
+            )}
         </article>
     );
 }

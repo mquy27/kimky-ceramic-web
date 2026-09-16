@@ -209,7 +209,8 @@ export const ALL_POSTS_QUERY = groq`
         "mainImage": mainImage.asset->url,
         "mainVideo": mainVideo.asset->url,
         _createdAt,
-        isFeatured
+        isFeatured,
+        tags
     }
 `
 
@@ -229,6 +230,7 @@ export const POST_DETAILS_QUERY = groq`
         "mainVideo": mainVideo.asset->url,
         _createdAt,
         _updatedAt,
+        tags,
         content[]{
             ...,
             _type == 'textBlock' => {
@@ -325,7 +327,8 @@ export const PAGINATED_POSTS_QUERY = groq`
         "mainImage": mainImage.asset->url,
         "mainVideo": mainVideo.asset->url,
         _createdAt,
-        isFeatured
+        isFeatured,
+        tags
     }
 `
 

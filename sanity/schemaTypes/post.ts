@@ -107,6 +107,13 @@ export default defineType({
             hidden: ({ document }) => document?.bannerType !== 'video'
         }),
         defineField({
+            name: 'tags',
+            title: 'Hashtags',
+            description: 'Nhấn "Add string" (Thêm chuỗi) để điền từng tag phân loại nội dung (ví dụ: "Gốm thủ công", "Trang trí").',
+            type: 'array',
+            of: [{ type: 'string' }],
+        }),
+        defineField({
             name: 'content',
             title: 'Nội dung bài viết',
             description: 'Tạo layout nội dung theo ý muốn',
