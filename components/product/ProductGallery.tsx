@@ -49,6 +49,8 @@ export default function ProductGallery({ images: initialImages, productName }: P
             })
         }
     }
+    const isVideo = (url: string) => url ? /\.(mp4|webm|ogg|mov)$/i.test(url) : false;
+
     return (
         <div className="md:col-span-7 h-fit">
 
@@ -58,40 +60,55 @@ export default function ProductGallery({ images: initialImages, productName }: P
                     onScroll={handleScroll}
                     className="flex w-full overflow-x-auto snap-x snap-mandatory scrollbar-hide mb-4 rounded-2xl"
                 >
-                    {images.map((image: string, index: number) => (
-                        <div key={index} className="shrink-0 w-full h-auto aspect-square relative snap-center bg-gray-100">
-                            <ProductImageZoom
-                                src={image}
-                                alt={`${productName} - Main ${index + 1}`}
-                                priority={index === 0}
-                                sizes="100vw"
-                            />
-                        </div>
-                    ))}
+                    {images.map((image: string, index: number) => {
+                        const video = isVideo(image);
+                        return (
+                            <div key={index} className="shrink-0 w-full h-auto aspect-square relative snap-center bg-gray-100">
+                                {video ? (
+                                    <video src={image} className="w-full h-full object-cover" autoPlay muted loop playsInline />
+                                ) : (
+                                    <ProductImageZoom
+                                        src={image}
+                                        alt={`${productName} - Main ${index + 1}`}
+                                        priority={index === 0}
+                                        sizes="100vw"
+                                    />
+                                )}
+                            </div>
+                        )
+                    })}
                 </div>
 
                 <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide snap-x">
-                    {images.map((img: string, idx: number) => (
-                        <button
-                            key={idx}
-                            onClick={() => scrollToImage(idx)}
-                            className={`relative shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 snap-start transition-all ${selectedIndex === idx ? 'border-secondary-button opacity-100' : 'border-transparent opacity-70'
-                                }`}
-                        >
-                            <Image
-                                src={img}
-                                alt={`${productName} - Thumb ${idx}`}
-                                fill
-                                className="object-cover"
-                            />
-                        </button>
-                    ))}
+                    {images.map((img: string, idx: number) => {
+                        const video = isVideo(img);
+                        return (
+                            <button
+                                key={idx}
+                                onClick={() => scrollToImage(idx)}
+                                className={`relative shrink-0 w-20 h-20 rounded-lg overflow-hidden border-2 snap-start transition-all ${selectedIndex === idx ? 'border-secondary-button opacity-100' : 'border-transparent opacity-70'
+                                    }`}
+                            >
+                                {video ? (
+                                    <video src={img} className="w-full h-full object-cover" autoPlay muted loop playsInline />
+                                ) : (
+                                    <Image
+                                        src={img}
+                                        alt={`${productName} - Thumb ${idx}`}
+                                        fill
+                                        className="object-cover"
+                                    />
+                                )}
+                            </button>
+                        )
+                    })}
                 </div>
             </div>
 
             <div className="hidden md:grid md:grid-cols-2 gap-4">
                 {images.map((image: string, index: number) => {
                     const isLargeDesktop = index % 3 === 0;
+                    const video = isVideo(image);
 
                     return (
                         <ScrollReveal
@@ -99,11 +116,15 @@ export default function ProductGallery({ images: initialImages, productName }: P
                             className={`relative aspect-square w-full rounded-2xl overflow-hidden bg-gray-100 shadow-sm ${isLargeDesktop ? 'md:col-span-2' : 'md:col-span-1'}`}
                             delay={index * 100}
                         >
-                            <ProductImageZoom
-                                src={image}
-                                alt={`${productName} - ${index + 1}`}
-                                sizes={isLargeDesktop ? "60vw" : "30vw"}
-                            />
+                            {video ? (
+                                <video src={image} className="w-full h-full object-cover" autoPlay muted loop playsInline  />
+                            ) : (
+                                <ProductImageZoom
+                                    src={image}
+                                    alt={`${productName} - ${index + 1}`}
+                                    sizes={isLargeDesktop ? "60vw" : "30vw"}
+                                />
+                            )}
                         </ScrollReveal>
                     )
                 })}

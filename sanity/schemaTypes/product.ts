@@ -76,12 +76,18 @@ export default defineType({
             },
             validation: (rule) => rule.required(),
         }),
-        //price
         defineField({
             name: 'price',
             title: 'Giá tiền',
             type: 'string',
             description: 'Nhập giá tiền',
+        }),
+        defineField({
+            name: 'coverImage',
+            title: 'Ảnh bìa (Thumbnail tuỳ chỉnh)',
+            description: 'Sử dụng nếu Gallery bắt đầu bằng 1 khoảng Video (để tránh hiển thị video tĩnh ngoài trang danh sách). Nếu để trống sẽ lấy ảnh/video đầu tiên của Gallery làm bìa.',
+            type: 'image',
+            options: { hotspot: true },
         }),
         //images - gallery
         defineField({
@@ -89,7 +95,10 @@ export default defineType({
             title: 'Gallery sản phẩm',
             description: 'Ảnh đầu tiên sẽ là ảnh đại diện.',
             type: 'array',
-            of: [{ type: 'image' }],
+            of: [
+                { type: 'image' },
+                { type: 'file', title: 'Video', options: { accept: 'video/*' } }
+            ],
             options: { layout: 'grid' },
             validation: (rule) => rule.required().min(1),
         }),
@@ -152,7 +161,10 @@ export default defineType({
                             name: 'images',
                             type: 'array',
                             title: 'Ảnh sản phẩm cho màu này (Nếu có)',
-                            of: [{ type: 'image' }]
+                            of: [
+                                { type: 'image' },
+                                { type: 'file', title: 'Video', options: { accept: 'video/*' } }
+                            ]
                         }
                     ],
                     preview: {

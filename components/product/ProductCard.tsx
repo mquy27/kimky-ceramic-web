@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { Eye } from "lucide-react";
-import { useLocale } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 
 interface ProductCardProps {
     product: {
@@ -26,7 +26,10 @@ interface ProductCardProps {
 
 export default function ProductCard({ product, onQuickView }: ProductCardProps) {
     const locale = useLocale();
+    const t = useTranslations("Product");
     const isVi = locale === 'vi';
+    const isVideo = (url: string) => url ? /\.(mp4|webm|ogg|mov)$/i.test(url) : false;
+    const mediaIsVideo = isVideo(product.imageUrl);
 
     return (
         <article itemScope itemType="https://schema.org/Product" className="group relative h-full font-noto-sans">
@@ -51,15 +54,25 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
             >
                 <figure className="relative w-full aspect-4/5 overflow-hidden rounded-xl bg-secondary mb-3 m-0 shrink-0">
                     {product.imageUrl ? (
-                        <Image
-                            src={product.imageUrl}
-                            alt={product.name}
-                            fill
-                            className="object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105"
-                            itemProp="image"
-                            sizes="(max-width: 768px) 50vw, 33vw"
-                            quality={90}
-                        />
+                        mediaIsVideo ? (
+                            <video
+                                src={product.imageUrl}
+                                className="w-full h-full object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105"
+                                muted
+                                playsInline
+                                preload="metadata"
+                            />
+                        ) : (
+                            <Image
+                                src={product.imageUrl}
+                                alt={product.name}
+                                fill
+                                className="object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105"
+                                itemProp="image"
+                                sizes="(max-width: 768px) 50vw, 33vw"
+                                quality={90}
+                            />
+                        )
                     ) : (
                         <div className="flex items-center justify-center h-full w-full">
                             <span className="text-gray-500 opacity-60">{isVi ? "Chưa có hình ảnh" : "No image available"}</span>
@@ -75,7 +88,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                             {product.category}
                         </p>
                         <p className="text-sm font-bold text-gray-800 mt-1">
-                            {product.price}
+                            {product.price || t('contactForPrice')}
                         </p>
                     </div>
                     <span className="shrink-0 text-xs md:text-sm text-white bg-secondary-button px-3 py-1 md:px-4 md:py-1.5 rounded-full" aria-hidden="true">

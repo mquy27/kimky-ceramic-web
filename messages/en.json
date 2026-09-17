@@ -41,7 +41,9 @@
     "followUs": "Follow us"
   },
   "Product": {
-    "colour": "Colour"
+    "colour": "Colour",
+    "contactForPrice": "Contact",
+    "noPrice": "Contact"
   },
   "Common": {
     "credit": "Credit"

@@ -41,7 +41,9 @@
     "followUs": "Theo dõi chúng tôi"
   },
   "Product": {
-    "colour": "Màu sắc"
+    "colour": "Màu sắc",
+    "contactForPrice": "Liên hệ",
+    "noPrice": "Chưa có giá"
   },
   "Common": {
     "credit": "Nguồn"

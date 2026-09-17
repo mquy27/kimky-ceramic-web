@@ -11,6 +11,7 @@ import { ProductVariantProvider } from "@/components/product/ProductVariantConte
 import Link from "next/link";
 import { Phone } from "lucide-react";
 import { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
 import { JsonLd } from "@/components/seo/JsonLd";
 
 export const revalidate = 60;
@@ -76,6 +77,7 @@ const toPlainText = (blocks: any = []) => {
 export default async function ProductDetailPage({ params }: ProductDetailPageProps) {
     const { slug, locale, category: categoryParam } = await params;
     const isVi = locale === 'vi';
+    const t = await getTranslations("Product");
     const { data: product } = await sanityFetch({
         query: PRODUCT_DETAILS_QUERY,
         params: { slug, locale }
@@ -144,7 +146,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
                             </h1>
 
                             <p className="text-lg md:text-2xl font-semibold text-gray-800">
-                                {product.price}
+                                {product.price || t('contactForPrice')}
                             </p>
 
                             <ColorVariantSelector variants={allVariants} />
