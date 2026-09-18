@@ -16,6 +16,7 @@ interface QuickViewModalProps {
 export default function QuickViewModal({ product, onClose }: QuickViewModalProps) {
     const locale = useLocale();
     const isVi = locale === 'vi';
+    const isVideo = (url: string) => url ? /\.(mp4|webm|ogg|mov)$/i.test(url) : false;
 
     if (!product) return null;
 
@@ -42,14 +43,25 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                 {/* left column: Picture */}
                 <figure className="w-full md:w-1/2 aspect-square md:aspect-auto relative bg-gray-100 m-0">
                     {product.imageUrl && (
-                        <Image
-                            src={product.imageUrl}
-                            alt={product.name}
-                            fill
-                            className="object-cover"
-                            sizes="(max-width: 768px) 100vw, 450px"
-                            quality={90}
-                        />
+                        isVideo(product.imageUrl) ? (
+                            <video
+                                src={product.imageUrl}
+                                className="w-full h-full object-cover"
+                                autoPlay
+                                muted
+                                loop
+                                playsInline
+                            />
+                        ) : (
+                            <Image
+                                src={product.imageUrl}
+                                alt={product.name}
+                                fill
+                                className="object-cover"
+                                sizes="(max-width: 768px) 100vw, 450px"
+                                quality={90}
+                            />
+                        )
                     )}
                 </figure>
                 {/* right column: Information */}
