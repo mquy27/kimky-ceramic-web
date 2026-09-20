@@ -42,14 +42,23 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
         ? toPlainText(product.description_product).substring(0, 160)
         : (locale === 'vi' ? `Mua ngay ${product.name} chất lượng cao tại Kim Kỳ Ceramics.` : `Buy high-quality ${product.name} at Kim Ky Ceramics.`);
 
+    const viTranslation = product.translations?.find((t: any) => t.locale === 'vi');
+    const enTranslation = product.translations?.find((t: any) => t.locale === 'en');
+    
+    const viSlug = viTranslation?.slug || slug;
+    const viCategory = viTranslation?.categorySlug || category;
+    
+    const enSlug = enTranslation?.slug || slug;
+    const enCategory = enTranslation?.categorySlug || category;
+
     return {
         title,
         description,
         alternates: {
             canonical: `/${locale}/product/${category}/${slug}`,
             languages: {
-                'vi-VN': `/vi/product/${category}/${slug}`,
-                'en-US': `/en/product/${category}/${slug}`,
+                'vi-VN': `/vi/product/${viCategory}/${viSlug}`,
+                'en-US': `/en/product/${enCategory}/${enSlug}`,
             },
         },
         openGraph: {

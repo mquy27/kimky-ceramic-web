@@ -32,14 +32,20 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
         ? `Khám phá bộ sưu tập ${collection.title} tại Kim Kỳ Ceramics.` 
         : `Explore the ${collection.title} collection at Kim Ky Ceramics.`);
 
+    const viTranslation = collection.translations?.find((t: any) => t.locale === 'vi');
+    const enTranslation = collection.translations?.find((t: any) => t.locale === 'en');
+
+    const viSlug = viTranslation?.slug || slug;
+    const enSlug = enTranslation?.slug || slug;
+
     return {
         title,
         description,
         alternates: {
             canonical: `/${locale}/collection/${slug}`,
             languages: {
-                'vi-VN': `/vi/collection/${slug}`,
-                'en-US': `/en/collection/${slug}`,
+                'vi-VN': `/vi/collection/${viSlug}`,
+                'en-US': `/en/collection/${enSlug}`,
             },
         },
         openGraph: {

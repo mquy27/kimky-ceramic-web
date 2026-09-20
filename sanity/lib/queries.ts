@@ -21,6 +21,11 @@ export const PRODUCT_DETAILS_QUERY = groq`
         _id,
         name,
         "slug": slug.current,
+        "translations": *[_type == "translation.metadata" && references(^._id)][0].translations[]{
+            "locale": _key,
+            "slug": value->slug.current,
+            "categorySlug": value->category->slug.current
+        },
         "category": category->title,
         "categorySlug": category->slug.current,
         "images": images[].asset->url,
@@ -166,6 +171,10 @@ export const RELATED_PRODUCTS_QUERY = groq`
 export const COLLECTION_PAGE_QUERY = groq`{
     "collection": *[_type == "collection" && (language == $locale || !defined(language)) && slug.current == $slug][0] {
         title,
+        "translations": *[_type == "translation.metadata" && references(^._id)][0].translations[]{
+            "locale": _key,
+            "slug": value->slug.current
+        },
         subtitle,
         description,
         "imageUrl": image.asset->url,

@@ -74,7 +74,7 @@ export default function Navbar({ navData }: { navData?: any }) {
             label: t('contact'),
             href: "/blog/contact",
             children: [
-                { label: "Facebook", href: "https://www.facebook.com/workshopgomkimky", icon: <Facebook className="w-5 h-5 text-blue-500" /> },
+                { label: "Facebook", href: "https://www.facebook.com/kimky.vn", icon: <Facebook className="w-5 h-5 text-blue-500" /> },
                 { label: "Whatsapp", href: "tel:0789377666", icon: <MessageSquare className="w-4 h-4 text-green-500" /> },
                 { label: "Zalo", href: "https://zalo.me/0789377666", icon: <MessageCircle className="w-4 h-4 text-blue-500" /> },
                 { label: "Hotline", href: "tel:0789377666", icon: <Phone className="w-4 h-4 text-green-500" /> }
