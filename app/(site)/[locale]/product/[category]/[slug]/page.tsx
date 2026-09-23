@@ -109,6 +109,14 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         allVariants.push(...product.colorVariants);
     }
 
+    let numericPrice = "0";
+    if (product.price) {
+        const digits = product.price.replace(/[^\d]/g, '');
+        if (digits) {
+            numericPrice = digits;
+        }
+    }
+
     const jsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Product',
@@ -123,7 +131,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             '@type': 'Offer',
             availability: 'https://schema.org/InStock',
             priceCurrency: 'VND',
-            price: product.price || '0',
+            price: numericPrice,
             url: `https://www.kimky.vn/${locale}/product/${categoryParam}/${slug}`
         },
         category: product.category,
