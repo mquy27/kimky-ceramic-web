@@ -109,15 +109,42 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         allVariants.push(...product.colorVariants);
     }
 
-    let numericPrice = "0";
+    let offersObj: any = undefined;
     if (product.price) {
-        const digits = product.price.replace(/[^\d]/g, '');
-        if (digits) {
-            numericPrice = digits;
+        const priceStr = product.price.toString().trim();
+        const parts = priceStr.split(/[-~]/);
+        if (parts.length === 2) {
+            const lowDigits = parts[0].replace(/[^\d]/g, '');
+            const highDigits = parts[1].replace(/[^\d]/g, '');
+            if (lowDigits && highDigits) {
+                const low = Number(lowDigits);
+                const high = Number(highDigits);
+                offersObj = {
+                    '@type': 'AggregateOffer',
+                    availability: 'https://schema.org/InStock',
+                    priceCurrency: 'VND',
+                    lowPrice: Math.min(low, high),
+                    highPrice: Math.max(low, high),
+                    url: `https://www.kimky.vn/${locale}/product/${categoryParam}/${slug}`
+                };
+            }
+        } 
+        
+        if (!offersObj) {
+            const digits = priceStr.replace(/[^\d]/g, '');
+            if (digits) {
+                offersObj = {
+                    '@type': 'Offer',
+                    availability: 'https://schema.org/InStock',
+                    priceCurrency: 'VND',
+                    price: Number(digits),
+                    url: `https://www.kimky.vn/${locale}/product/${categoryParam}/${slug}`
+                };
+            }
         }
     }
 
-    const jsonLd = {
+    const jsonLd: any = {
         '@context': 'https://schema.org',
         '@type': 'Product',
         name: product.name,
@@ -127,15 +154,12 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
             '@type': 'Brand',
             name: 'Kim Kỳ Ceramic'
         },
-        offers: {
-            '@type': 'Offer',
-            availability: 'https://schema.org/InStock',
-            priceCurrency: 'VND',
-            price: numericPrice,
-            url: `https://www.kimky.vn/${locale}/product/${categoryParam}/${slug}`
-        },
         category: product.category,
         sku: product._id
+    };
+
+    if (offersObj) {
+        jsonLd.offers = offersObj;
     }
 
     return (
