@@ -17,10 +17,10 @@ export async function generateMetadata({ params }: CollectionsPageProps): Promis
     const { locale } = await params;
     const isVi = locale === 'vi';
     
-    const title = isVi ? 'Bộ sưu tập Gốm - Kim Kỳ Ceramics' : 'Ceramic Collections - Kim Ky Ceramics';
+    const title = isVi ? 'Bộ sưu tập Gốm - Kim Kỳ Ceramic' : 'Ceramic Collections - Kim Kỳ Ceramic';
     const description = isVi 
-        ? 'Khám phá những bộ sưu tập gốm nghệ thuật độc đáo và sang trọng tại Kim Kỳ Ceramics.' 
-        : 'Explore unique and elegant ceramic collections at Kim Ky Ceramics.';
+        ? 'Khám phá những bộ sưu tập gốm nghệ thuật độc đáo và sang trọng tại Kim Kỳ Ceramic.' 
+        : 'Explore unique and elegant ceramic collections at Kim Kỳ Ceramic.';
 
     return {
         title,

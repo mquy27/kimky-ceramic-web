@@ -12,10 +12,10 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
     const { locale } = await params;
     
     const isVi = locale === 'vi';
-    const title = isVi ? 'Câu chuyện và Hành trình - Kim Kỳ Ceramics' : 'Stories and Journeys - Kim Kỳ Ceramics';
+    const title = isVi ? 'Câu chuyện và Hành trình - Kim Kỳ Ceramic' : 'Stories and Journeys - Kim Kỳ Ceramic';
     const description = isVi 
-        ? 'Khám phá những câu chuyện mới nhất về hành trình tạo ra những sản phẩm gốm nghệ thuật tại Kim Kỳ Ceramics.' 
-        : 'Explore the latest stories about the journey of creating artistic ceramic products at Kim Ky Ceramics.';
+        ? 'Khám phá những câu chuyện mới nhất về hành trình tạo ra những sản phẩm gốm nghệ thuật tại Kim Kỳ Ceramic.' 
+        : 'Explore the latest stories about the journey of creating artistic ceramic products at Kim Kỳ Ceramic.';
 
     return {
         title,

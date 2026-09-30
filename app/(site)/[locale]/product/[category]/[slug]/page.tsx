@@ -37,10 +37,10 @@ export async function generateMetadata({ params }: ProductDetailPageProps): Prom
         }
     }
 
-    const title = `${product.name} | Kim Kỳ Ceramics`;
+    const title = `${product.name} | Kim Kỳ Ceramic`;
     const description = product.description_product
         ? toPlainText(product.description_product).substring(0, 160)
-        : (locale === 'vi' ? `Mua ngay ${product.name} chất lượng cao tại Kim Kỳ Ceramics.` : `Buy high-quality ${product.name} at Kim Ky Ceramics.`);
+        : (locale === 'vi' ? `Mua ngay ${product.name} chất lượng cao tại Kim Kỳ Ceramic.` : `Buy high-quality ${product.name} at Kim Kỳ Ceramic.`);
 
     const viTranslation = product.translations?.find((t: any) => t.locale === 'vi');
     const enTranslation = product.translations?.find((t: any) => t.locale === 'en');
@@ -125,7 +125,7 @@ export default async function ProductDetailPage({ params }: ProductDetailPagePro
         description: toPlainText(product.description_product),
         brand: {
             '@type': 'Brand',
-            name: 'Kim Kỳ Ceramics'
+            name: 'Kim Kỳ Ceramic'
         },
         offers: {
             '@type': 'Offer',

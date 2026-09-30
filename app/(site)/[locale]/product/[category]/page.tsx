@@ -33,10 +33,10 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
         }
     }
 
-    const title = `${categoryData.title} | Kim Kỳ Ceramics`;
+    const title = `${categoryData.title} | Kim Kỳ Ceramic`;
     const description = locale === 'vi' 
-        ? `Khám phá các sản phẩm gốm sứ thuộc danh mục ${categoryData.title} tại Kim Kỳ Ceramics.` 
-        : `Discover ceramic products in the ${categoryData.title} category at Kim Ky Ceramics.`;
+        ? `Khám phá các sản phẩm gốm sứ thuộc danh mục ${categoryData.title} tại Kim Kỳ Ceramic.` 
+        : `Discover ceramic products in the ${categoryData.title} category at Kim Kỳ Ceramic.`;
 
     const viTranslation = categoryData.translations?.find((t: any) => t.locale === 'vi');
     const enTranslation = categoryData.translations?.find((t: any) => t.locale === 'en');

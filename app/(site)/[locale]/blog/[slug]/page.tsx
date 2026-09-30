@@ -30,10 +30,10 @@ export async function generateMetadata({ params }: BlogPostProps): Promise<Metad
         }
     }
 
-    const title = `${post.title} - Kim Ky Ceramic`;
+    const title = `${post.title} - Kim Kỳ Ceramic`;
     const description = post.description || (locale === 'vi' 
-        ? `Khám phá bài viết: ${post.title} tại Kim Kỳ Ceramics.` 
-        : `Discover ${post.title} at Kim Ky Ceramics.`);
+        ? `Khám phá bài viết: ${post.title} tại Kim Kỳ Ceramic.` 
+        : `Discover ${post.title} at Kim Kỳ Ceramic.`);
 
     const viSlug = post.translations?.find((t: any) => t.locale === 'vi')?.slug || slug;
     const enSlug = post.translations?.find((t: any) => t.locale === 'en')?.slug || slug;
@@ -93,12 +93,12 @@ export default async function BlogPostPage({ params }: BlogPostProps) {
         description: post.description,
         author: {
             '@type': 'Organization',
-            name: 'Kim Kỳ Ceramics',
+            name: 'Kim Kỳ Ceramic',
             url: 'https://www.kimky.vn'
         },
         publisher: {
             '@type': 'Organization',
-            name: 'Kim Kỳ Ceramics',
+            name: 'Kim Kỳ Ceramic',
             logo: {
                 '@type': 'ImageObject',
                 url: 'https://www.kimky.vn/kimky_logo.svg'

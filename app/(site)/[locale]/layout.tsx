@@ -18,19 +18,19 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
     const isVi = locale === 'vi';
 
     const title = {
-        template: '%s | Kim Kỳ Ceramics',
-        default: isVi ? 'Kim Kỳ Ceramics - Gốm nghệ thuật thủ công' : 'Kim Ky Ceramics - Handcrafted Artistic Ceramics',
+        template: '%s | Kim Kỳ Ceramic',
+        default: isVi ? 'Kim Kỳ Ceramic - Gốm nghệ thuật thủ công' : 'Kim Kỳ Ceramic - Handcrafted Artistic Ceramics',
     };
 
     const description = isVi
-        ? 'Kim Kỳ Ceramics cung cấp các sản phẩm gốm sứ nghệ thuật thủ công cao cấp, mang đậm nét văn hóa Việt Nam.'
-        : 'Kim Ky Ceramics offers premium handcrafted artistic ceramics, deeply rooted in Vietnamese culture.';
+        ? 'Kim Kỳ Ceramic cung cấp các sản phẩm gốm sứ nghệ thuật thủ công cao cấp, mang đậm nét văn hóa Việt Nam.'
+        : 'Kim Kỳ Ceramic offers premium handcrafted artistic ceramics, deeply rooted in Vietnamese culture.';
 
     return {
         title,
         description,
         keywords: [
-            'gốm sứ', 'gốm nghệ thuật', 'gốm thủ công', 'Kim Kỳ Ceramics', 
+            'gốm sứ', 'gốm nghệ thuật', 'gốm thủ công', 'Kim Kỳ Ceramic', 
             'ceramics', 'handcrafted ceramics', 'artistic ceramics', 'Vietnam ceramics'
         ],
         metadataBase: new URL('https://www.kimky.vn'),
@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
             title,
             description,
             url: 'https://www.kimky.vn',
-            siteName: 'Kim Kỳ Ceramics',
+            siteName: 'Kim Kỳ Ceramic',
             locale: isVi ? 'vi_VN' : 'en_US',
             type: 'website',
             images: [
@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: LayoutProps): Promise<Metadat
                     url: '/og-image.jpg', // Ensure this exists in public folder
                     width: 1200,
                     height: 630,
-                    alt: 'Kim Kỳ Ceramics',
+                    alt: 'Kim Kỳ Ceramic',
                 },
             ],
         },
@@ -96,7 +96,7 @@ export default async function SiteLayout({
     const orgJsonLd = {
         '@context': 'https://schema.org',
         '@type': 'Organization',
-        name: 'Kim Kỳ Ceramics',
+        name: 'Kim Kỳ Ceramic',
         url: 'https://www.kimky.vn',
         logo: 'https://www.kimky.vn/kimky_logo.svg',
         description: 'Premium handcrafted artistic ceramics from Vietnam.',

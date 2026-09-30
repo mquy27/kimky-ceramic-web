@@ -27,10 +27,10 @@ export async function generateMetadata({ params }: CollectionPageProps): Promise
         }
     }
 
-    const title = `${collection.title} - Kim Ky Ceramic`;
+    const title = `${collection.title} - Kim Kỳ Ceramic`;
     const description = collection.description || collection.subtitle || (locale === 'vi' 
-        ? `Khám phá bộ sưu tập ${collection.title} tại Kim Kỳ Ceramics.` 
-        : `Explore the ${collection.title} collection at Kim Ky Ceramics.`);
+        ? `Khám phá bộ sưu tập ${collection.title} tại Kim Kỳ Ceramic.` 
+        : `Explore the ${collection.title} collection at Kim Kỳ Ceramic.`);
 
     const viTranslation = collection.translations?.find((t: any) => t.locale === 'vi');
     const enTranslation = collection.translations?.find((t: any) => t.locale === 'en');

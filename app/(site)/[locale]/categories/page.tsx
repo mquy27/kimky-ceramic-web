@@ -16,10 +16,10 @@ export async function generateMetadata({ params }: CategoriesPageProps): Promise
     const { locale } = await params;
     const isVi = locale === 'vi';
 
-    const title = isVi ? 'Danh mục Sản phẩm - Kim Kỳ Ceramics' : 'Product Categories - Kim Ky Ceramics';
+    const title = isVi ? 'Danh mục Sản phẩm - Kim Kỳ Ceramic' : 'Product Categories - Kim Kỳ Ceramic';
     const description = isVi
-        ? 'Khám phá bộ sưu tập gốm nghệ thuật đa dạng tại Kim Kỳ Ceramics qua các danh mục sản phẩm đặc sắc.'
-        : 'Explore the diverse collection of artistic ceramics at Kim Ky Ceramics through our featured product categories.';
+        ? 'Khám phá bộ sưu tập gốm nghệ thuật đa dạng tại Kim Kỳ Ceramic qua các danh mục sản phẩm đặc sắc.'
+        : 'Explore the diverse collection of artistic ceramics at Kim Kỳ Ceramic through our featured product categories.';
 
     return {
         title,

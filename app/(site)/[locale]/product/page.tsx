@@ -41,7 +41,7 @@ export async function generateMetadata({ searchParams, params }: ProductPageProp
 
     const isVi = locale === 'vi';
     let title = data.settings?.title || (isVi ? "Sản phẩm" : "Products");
-    const description = data.settings?.description || (isVi ? "Danh sách sản phẩm gốm sứ thủ công Kim Kỳ Ceramics." : "List of handcrafted ceramic products by Kim Ky Ceramics.");
+    const description = data.settings?.description || (isVi ? "Danh sách sản phẩm gốm sứ thủ công Kim Kỳ Ceramic." : "List of handcrafted ceramic products by Kim Kỳ Ceramic.");
 
     if (searchSlug) {
         title = isVi ? `Tìm kiếm: "${searchSlug}"` : `Search: "${searchSlug}"`;
@@ -53,7 +53,7 @@ export async function generateMetadata({ searchParams, params }: ProductPageProp
         title = `${isVi ? 'BST' : 'Collection'} ${data.collection}`;
     }
 
-    const fullTitle = `${title} | Kim Kỳ Ceramics`;
+    const fullTitle = `${title} | Kim Kỳ Ceramic`;
 
     return {
         title: fullTitle,
