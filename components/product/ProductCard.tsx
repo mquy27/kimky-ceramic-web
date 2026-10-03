@@ -32,7 +32,7 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
     const mediaIsVideo = isVideo(product.imageUrl);
 
     return (
-        <article itemScope itemType="https://schema.org/Product" className="group relative h-full font-noto-sans">
+        <article className="group relative h-full font-noto-sans">
             {onQuickView && (
                 <button
                     onClick={(e) => {
@@ -49,7 +49,6 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
             <Link 
                 href={`/product/${product.categorySlug}/${product.slug}`} 
                 className="flex flex-col h-full w-full" 
-                itemProp="url" 
                 title={isVi ? `Xem chi tiết ${product.name}` : `View details: ${product.name}`}
             >
                 <figure className="relative w-full aspect-4/5 overflow-hidden rounded-xl bg-secondary mb-3 m-0 shrink-0">
@@ -68,7 +67,6 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                                 alt={product.name}
                                 fill
                                 className="object-cover cursor-pointer transition-transform duration-300 group-hover:scale-105"
-                                itemProp="image"
                                 sizes="(max-width: 768px) 50vw, 33vw"
                                 quality={90}
                             />
@@ -81,10 +79,10 @@ export default function ProductCard({ product, onQuickView }: ProductCardProps) 
                 </figure>
                 <div className="flex items-center justify-between">
                     <div className="min-w-0 flex-1">
-                        <h3 className="text-sm md:text-base lg:text-lg font-semibold text-secondary truncate" itemProp="name">
+                        <h3 className="text-sm md:text-base lg:text-lg font-semibold text-secondary truncate">
                             {product.name}
                         </h3>
-                        <p className="text-xs md:text-sm lg:text-base text-secondary font-medium" itemProp="category">
+                        <p className="text-xs md:text-sm lg:text-base text-secondary font-medium">
                             {product.category}
                         </p>
                         <p className="text-sm font-bold text-gray-800 mt-1">
