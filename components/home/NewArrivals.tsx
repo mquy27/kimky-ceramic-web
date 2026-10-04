@@ -52,7 +52,7 @@ export default function NewArrivals({ data }: { data: any }) {
                             aria-label={isVi ? "Danh sách sản phẩm mới" : "New products list"}
                         >
                             {data.products?.map((product: any) => (
-                                <div key={product._id} className="w-[200px] md:w-[250px] shrink-0 snap-start bg-white rounded-xl overflow-hidden [&_figure]:rounded-none! [&_figure]:mb-0! [&_a>div]:p-4 shadow-md" role="listitem">
+                                <div key={product._id} className="w-[200px] md:w-[250px] shrink-0 snap-start bg-white rounded-xl overflow-hidden [&_a>div:first-child]:rounded-none! [&_a>div:first-child]:mb-0! [&_figure]:rounded-none! [&_a>div:last-child]:p-4 [&_a>div:first-child>div]:px-4 [&_a>div:first-child>div]:pb-2 shadow-md" role="listitem">
                                     <ProductCard product={product} />
                                 </div>
                             ))}

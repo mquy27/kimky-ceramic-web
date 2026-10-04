@@ -9,6 +9,7 @@ export const ALL_PRODUCTS_QUERY = groq`
         "category": category->title,
         "categorySlug": category->slug.current,
         "imageUrl": coalesce(coverImage.asset->url, images[0].asset->url),
+          "images": images[].asset->url,
         isBestSeller,
         specs,
         description_product
@@ -55,6 +56,7 @@ export const BEST_SELLER_PRODUCTS_QUERY = groq`
         "category": category->title,
         "categorySlug": category->slug.current,
         "imageUrl": coalesce(coverImage.asset->url, images[0].asset->url),
+          "images": images[].asset->url,
         isBestSeller,
         specs,
         description_product
@@ -71,6 +73,7 @@ export const PRODUCT_LIST_QUERY = groq`
         "category": category->title,
         "categorySlug": category->slug.current,
         "imageUrl": coalesce(coverImage.asset->url, images[0].asset->url),
+          "images": images[].asset->url,
         isBestSeller,
         specs,
         price,
@@ -107,6 +110,7 @@ export const PRODUCT_PAGE_DATA_QUERY = groq`{
         "category": category->title,
         "categorySlug": category->slug.current,
         "imageUrl": coalesce(coverImage.asset->url, images[0].asset->url),
+          "images": images[].asset->url,
         isBestSeller,
         specs
     },
@@ -160,6 +164,7 @@ export const RELATED_PRODUCTS_QUERY = groq`
         "category": category->title,
         "categorySlug": category->slug.current,
         "imageUrl": coalesce(coverImage.asset->url, images[0].asset->url),
+          "images": images[].asset->url,
         isBestSeller,
         specs,
         price,
@@ -187,6 +192,7 @@ export const COLLECTION_PAGE_QUERY = groq`{
         "category": category->title,
         "categorySlug": category->slug.current,
         "imageUrl": coalesce(coverImage.asset->url, images[0].asset->url),
+          "images": images[].asset->url,
         isBestSeller,
         specs,
         price,
@@ -364,7 +370,8 @@ export const HOME_PAGE_QUERY = groq`
             "slug": slug.current,
             "category": category->title,
             "categorySlug": category->slug.current,
-            "imageUrl": images[0].asset->url
+            "imageUrl": images[0].asset->url,
+            "images": images[].asset->url
         }
       },
 
@@ -405,6 +412,7 @@ export const HOME_PAGE_QUERY = groq`
           "category": category->title,
           "categorySlug": category->slug.current,
           "imageUrl": coalesce(coverImage.asset->url, images[0].asset->url),
+          "images": images[].asset->url,
           isBestSeller,
           specs,
           price

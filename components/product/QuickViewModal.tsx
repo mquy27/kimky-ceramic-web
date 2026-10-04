@@ -1,9 +1,8 @@
-
 "use client"
 import Image from "next/image"
 import Link from "next/link"
 import { X, ArrowRight } from "lucide-react"
-import { useEffect } from "react"
+import { useEffect, useState } from "react"
 import { PortableText } from "next-sanity"
 import { useLocale } from "next-intl"
 
@@ -16,7 +15,13 @@ interface QuickViewModalProps {
 export default function QuickViewModal({ product, onClose }: QuickViewModalProps) {
     const locale = useLocale();
     const isVi = locale === 'vi';
+    const [activeImage, setActiveImage] = useState(product?.imageUrl);
+
     const isVideo = (url: string) => url ? /\.(mp4|webm|ogg|mov)$/i.test(url) : false;
+
+    useEffect(() => {
+        if (product) setActiveImage(product.imageUrl);
+    }, [product]);
 
     if (!product) return null;
 
@@ -40,30 +45,50 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                 <button onClick={onClose} aria-label={isVi ? "Đóng cửa sổ" : "Close modal"} className="absolute top-4 right-4 z-10 p-2 bg-white/80 rounded-full hover:bg-gray-200 transition-colors cursor-pointer">
                     <X className="w-5 h-5 text-gray-500 hover:text-red-500 transition-colors" aria-hidden="true" />
                 </button>
-                {/* left column: Picture */}
-                <figure className="w-full md:w-1/2 aspect-square md:aspect-auto relative bg-gray-100 m-0">
-                    {product.imageUrl && (
-                        isVideo(product.imageUrl) ? (
-                            <video
-                                src={product.imageUrl}
-                                className="w-full h-full object-cover"
-                                autoPlay
-                                muted
-                                loop
-                                playsInline
-                            />
-                        ) : (
-                            <Image
-                                src={product.imageUrl}
-                                alt={product.name}
-                                fill
-                                className="object-cover"
-                                sizes="(max-width: 768px) 100vw, 450px"
-                                quality={90}
-                            />
-                        )
+                {/* left column: Picture and thumbnails */}
+                <div className="w-full md:w-1/2 flex flex-col bg-gray-100 overflow-hidden shrink-0">
+                    <figure className="relative w-full flex-1 aspect-square md:aspect-auto m-0">
+                        {activeImage && (
+                            isVideo(activeImage) ? (
+                                <video
+                                    src={activeImage}
+                                    className="w-full h-full object-cover"
+                                    autoPlay
+                                    muted
+                                    loop
+                                    playsInline
+                                />
+                            ) : (
+                                <Image
+                                    src={activeImage}
+                                    alt={product.name}
+                                    fill
+                                    className="object-cover"
+                                    sizes="(max-width: 768px) 100vw, 450px"
+                                    quality={90}
+                                />
+                            )
+                        )}
+                    </figure>
+                    
+                    {product.images && product.images.length > 1 && (
+                        <div className="flex flex-row gap-2.5 p-4 bg-primary shrink-0 items-center justify-center border-t border-gray-100">
+                            {product.images.slice(0, 4).map((img, i) => (
+                                <div 
+                                    key={i}
+                                    onMouseEnter={() => setActiveImage(img)}
+                                    className={`relative w-14 h-14 shrink-0 rounded-lg overflow-hidden border-2 transition-colors duration-200 cursor-pointer ${activeImage === img ? 'border-gray-800' : 'border-transparent'}`}
+                                >
+                                    {isVideo(img) ? (
+                                        <video src={img} className="w-full h-full object-cover" muted playsInline />
+                                    ) : (
+                                        <Image src={img} alt={`${product.name} ${i}`} fill className="object-cover" sizes="56px" />
+                                    )}
+                                </div>
+                            ))}
+                        </div>
                     )}
-                </figure>
+                </div>
                 {/* right column: Information */}
                 <div className="w-full p-4 md:w-1/2 md:p-8 flex flex-col">
                     <header>
