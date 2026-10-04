@@ -28,7 +28,7 @@ export default function ProductList({ initialProducts, categorySlug, collectionS
         setIsLoading(true);
         try {
             const currentLength = products.length;
-            const newProducts = await fetchMoreProducts(currentLength, currentLength + 9, categorySlug, collectionSlug, searchSlug, locale);
+            const newProducts = await fetchMoreProducts(currentLength, currentLength + 8, categorySlug, collectionSlug, searchSlug, locale);
 
             if (newProducts.length === 0) {
                 setHasMore(false);
