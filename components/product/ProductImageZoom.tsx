@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, useRef, MouseEvent, useEffect } from "react";
 import { createPortal } from "react-dom";
-import { TransformWrapper, TransformComponent } from "react-zoom-pan-pinch";
+
 
 interface ProductImageZoomProps {
     src: string;
@@ -105,29 +105,17 @@ export default function ProductImageZoom({ src, alt, priority = false, sizes = "
                 )}
             </div>
 
-            {/* Mobile/Tablet View with Pinch-to-Zoom */}
-            <div className="md:hidden block w-full h-full relative">
-                <TransformWrapper
-                    initialScale={1}
-                    minScale={1}
-                    maxScale={4}
-                    centerOnInit
-                    wheel={{ disabled: true }}
-                >
-                    <TransformComponent wrapperClass="!w-full !h-full" contentClass="!w-full !h-full">
-                        <div className="w-full h-full aspect-square relative">
-                            <Image
-                                src={src}
-                                alt={alt}
-                                fill
-                                className="object-cover"
-                                sizes={sizes}
-                                priority={priority}
-                                quality={90}
-                            />
-                        </div>
-                    </TransformComponent>
-                </TransformWrapper>
+            {/* Mobile/Tablet View without zoom (native scroll) */}
+            <div className="md:hidden block w-full h-full relative aspect-square">
+                <Image
+                    src={src}
+                    alt={alt}
+                    fill
+                    className="object-cover"
+                    sizes={sizes}
+                    priority={priority}
+                    quality={90}
+                />
             </div>
         </div>
     );
