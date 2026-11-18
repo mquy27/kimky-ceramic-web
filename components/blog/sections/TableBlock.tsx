@@ -36,8 +36,9 @@ export default function TableBlock({ title, tableData, width, blockSpacing }: Ta
                                         key={`header-${idx}`} 
                                         scope="col" 
                                         className="px-6 py-4 whitespace-nowrap"
-                                        dangerouslySetInnerHTML={{ __html: header || '' }}
-                                    />
+                                    >
+                                        {header}
+                                    </th>
                                 ))}
                             </tr>
                         </thead>
@@ -49,8 +50,9 @@ export default function TableBlock({ title, tableData, width, blockSpacing }: Ta
                                     <td 
                                         key={`cell-${rIdx}-${cIdx}`} 
                                         className="px-6 py-4 whitespace-normal"
-                                        dangerouslySetInnerHTML={{ __html: cell || '' }}
-                                    />
+                                    >
+                                        {cell}
+                                    </td>
                                 ))}
                             </tr>
                         ))}
