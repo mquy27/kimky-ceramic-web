@@ -5,6 +5,7 @@ import { X, ArrowRight } from "lucide-react"
 import { useEffect, useState } from "react"
 import { PortableText } from "next-sanity"
 import { useLocale } from "next-intl"
+import LazyVideo from '@/components/ui/LazyVideo'
 
 
 interface QuickViewModalProps {
@@ -50,10 +51,9 @@ export default function QuickViewModal({ product, onClose }: QuickViewModalProps
                     <figure className="relative w-full flex-1 aspect-square md:aspect-auto m-0">
                         {activeImage && (
                             isVideo(activeImage) ? (
-                                <video
+                                <LazyVideo
                                     src={activeImage}
                                     className="w-full h-full object-cover"
-                                    autoPlay
                                     muted
                                     loop
                                     playsInline

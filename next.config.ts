@@ -20,6 +20,11 @@ const nextConfig: NextConfig = {
         hostname: 'cdn.sanity.io',
       },
     ],
+    // fewer variants + long TTL = fewer Vercel image cache writes; Sanity URLs are content-hashed so long TTL is safe
+    deviceSizes: [640, 828, 1200, 1920],
+    imageSizes: [64, 128, 256, 384],
+    formats: ['image/webp'],
+    minimumCacheTTL: 2678400,
   },
   async headers() {
     return [

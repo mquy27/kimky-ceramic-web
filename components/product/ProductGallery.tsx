@@ -6,6 +6,7 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 
 import { useProductVariant } from "./ProductVariantContext";
 import ProductImageZoom from "./ProductImageZoom";
+import LazyVideo from '@/components/ui/LazyVideo'
 
 interface ProductGalleryProps {
     images: string[];
@@ -65,7 +66,7 @@ export default function ProductGallery({ images: initialImages, productName }: P
                         return (
                             <div key={index} className="shrink-0 w-full h-auto aspect-square relative snap-center bg-gray-100">
                                 {video ? (
-                                    <video src={image} className="w-full h-full object-cover" autoPlay muted loop playsInline />
+                                    <LazyVideo src={image} className="w-full h-full object-cover" muted loop playsInline />
                                 ) : (
                                     <ProductImageZoom
                                         src={image}
@@ -90,7 +91,7 @@ export default function ProductGallery({ images: initialImages, productName }: P
                                     }`}
                             >
                                 {video ? (
-                                    <video src={img} className="w-full h-full object-cover" autoPlay muted loop playsInline />
+                                    <LazyVideo src={img} className="w-full h-full object-cover" muted loop playsInline />
                                 ) : (
                                     <Image
                                         src={img}
@@ -117,7 +118,7 @@ export default function ProductGallery({ images: initialImages, productName }: P
                             delay={index * 100}
                         >
                             {video ? (
-                                <video src={image} className="w-full h-full object-cover" autoPlay muted loop playsInline  />
+                                <LazyVideo src={image} className="w-full h-full object-cover" muted loop playsInline  />
                             ) : (
                                 <ProductImageZoom
                                     src={image}

@@ -10,6 +10,7 @@ if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
 import { useLocale, useTranslations } from 'next-intl';
+import LazyVideo from '@/components/ui/LazyVideo'
 
 export type MediaItem = string | { url: string; _type?: string; caption?: string; captionUrl?: string; };
 
@@ -29,9 +30,8 @@ const MediaComponent = ({ item, fill = true, className = '', sizes }: { item: Me
 
     if (isVideo) {
         return (
-            <video
+            <LazyVideo
                 src={url}
-                autoPlay
                 loop
                 muted
                 playsInline

@@ -22,6 +22,7 @@ interface HeroImageProps {
 }
 
 import { getSpacingClass } from './spacing';
+import LazyVideo from '@/components/ui/LazyVideo'
 
 export default function HeroImage({ image, video, mediaType = 'image', title, content, caption, layout = 'full', blockSpacing }: HeroImageProps) {
     const locale = useLocale();
@@ -124,10 +125,9 @@ export default function HeroImage({ image, video, mediaType = 'image', title, co
                     />
                 )}
                 {mediaType === 'video' && video && (
-                    <video
+                    <LazyVideo
                         src={video}
                         poster={image}
-                        autoPlay
                         loop
                         muted
                         playsInline

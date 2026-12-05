@@ -5,6 +5,7 @@ import Image from 'next/image'
 import { urlFor } from '@/sanity/lib/image'
 import { useTranslations } from 'next-intl';
 import { ChevronLeft, ChevronRight } from 'lucide-react'
+import LazyVideo from '@/components/ui/LazyVideo'
 
 interface GallerySliderProps {
     images: any[]
@@ -78,9 +79,8 @@ export default function GallerySlider({ images }: GallerySliderProps) {
                         <div key={i} className="snap-center shrink-0 w-full sm:w-[calc(50%-10px)] flex flex-col gap-3">
                             <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100 shadow-sm">
                                 {isVideo ? (
-                                    <video 
-                                        src={videoUrl}
-                                        autoPlay loop muted playsInline
+                                    <LazyVideo 
+                                        src={videoUrl} loop muted playsInline
                                         className="object-cover w-full h-full absolute inset-0"
                                     />
                                 ) : (
