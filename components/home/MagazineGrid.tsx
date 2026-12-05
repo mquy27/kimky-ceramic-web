@@ -3,6 +3,7 @@ import Image from 'next/image'
 import { Link } from '@/i18n/routing';
 import { ArrowRight } from "lucide-react"
 import { useLocale } from "next-intl";
+import LazyVideo from '@/components/ui/LazyVideo'
 
 export default function MagazineGrid({ data }: { data: any }) {
     const locale = useLocale();
@@ -17,10 +18,9 @@ export default function MagazineGrid({ data }: { data: any }) {
             aria-label={isVi ? `Xem chi tiết bài viết: ${post.title}` : `Read article: ${post.title}`}
         >
             {post.bannerType === 'video' && post.videoUrl ? (
-                <video
+                <LazyVideo
                     src={post.videoUrl}
                     poster={post.imageUrl}
-                    autoPlay
                     muted
                     loop
                     playsInline

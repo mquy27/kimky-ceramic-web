@@ -3,6 +3,7 @@ import { Link } from '@/i18n/routing';
 import { ArrowRight } from 'lucide-react';
 import Image from 'next/image';
 import { useLocale } from "next-intl";
+import LazyVideo from '@/components/ui/LazyVideo'
 
 export default function WideBanner({ data }: { data: any }) {
     const locale = useLocale();
@@ -19,10 +20,9 @@ export default function WideBanner({ data }: { data: any }) {
                         aria-label={isVi ? `Xem chi tiết bài viết: ${data.post.title}` : `Read article: ${data.post.title}`}
                     >
                         {data.post.bannerType === 'video' && data.post.videoUrl ? (
-                            <video
+                            <LazyVideo
                                 src={data.post.videoUrl}
                                 poster={data.post.imageUrl}
-                                autoPlay
                                 muted
                                 loop
                                 playsInline

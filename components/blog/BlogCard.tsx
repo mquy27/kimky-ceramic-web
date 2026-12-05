@@ -3,6 +3,7 @@ import { Link } from "@/i18n/routing";
 import Image from "next/image";
 import { ArrowRight } from "lucide-react";
 import { useLocale } from "next-intl";
+import LazyVideo from '@/components/ui/LazyVideo'
 
 interface BlogCardProps {
     post: any;
@@ -40,11 +41,9 @@ export default function BlogCard({ post, aspectRatio = "aspect-video", className
                         </div>
                     )}
                     {post.bannerType === 'video' && post.mainVideo ? (
-                        <video
+                        <LazyVideo
                             src={post.mainVideo}
                             poster={post.mainImage || undefined}
-                            preload="auto"
-                            autoPlay
                             loop
                             muted
                             playsInline

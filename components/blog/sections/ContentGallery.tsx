@@ -8,6 +8,7 @@ import GallerySlider from './GallerySlider'
 import { useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import LazyVideo from '@/components/ui/LazyVideo'
 
 if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
@@ -89,9 +90,8 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
                                     return (
                                         <div key={idx} className="flex flex-col gap-3">
                                             <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100">
-                                                <video 
-                                                    src={videoUrl}
-                                                    autoPlay loop muted playsInline
+                                                <LazyVideo 
+                                                    src={videoUrl} loop muted playsInline
                                                     className="object-cover w-full h-full absolute inset-0"
                                                 />
                                             </div>
@@ -152,9 +152,8 @@ export default function ContentGallery({ title, content, reverse, galleryGroups,
                                                 <div key={i} className="flex flex-col gap-3">
                                                     <div className="relative w-full aspect-[4/5] rounded-xl overflow-hidden bg-gray-100">
                                                         {item.type === 'video' ? (
-                                                            <video 
-                                                                src={item.url}
-                                                                autoPlay loop muted playsInline
+                                                            <LazyVideo 
+                                                                src={item.url} loop muted playsInline
                                                                 className="object-cover w-full h-full absolute inset-0"
                                                             />
                                                         ) : (

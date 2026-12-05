@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { useLocale } from 'next-intl';
+import LazyVideo from '@/components/ui/LazyVideo'
 
 interface TimelineProps {
     title?: string;
@@ -52,13 +53,12 @@ export default function Timeline({
                 {(image || video) ? (
                     <div className="relative aspect-4/3 w-full rounded-2xl overflow-hidden shadow-sm bg-gray-100">
                         {mediaType === 'video' && video ? (
-                            <video
+                            <LazyVideo
                                 src={video}
                                 poster={image}
                                 loop
                                 muted
                                 playsInline
-                                autoPlay
                                 className="w-full h-full object-cover"
                             />
                         ) : (image ? (

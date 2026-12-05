@@ -13,6 +13,7 @@ if (typeof window !== 'undefined') {
     gsap.registerPlugin(ScrollTrigger);
 }
 import { useLocale } from 'next-intl';
+import LazyVideo from '@/components/ui/LazyVideo'
 
 interface TwoColumnProps {
     title?: string;
@@ -179,10 +180,9 @@ export default function TwoColumn({ title, content, image, video, mediaType = 'i
                                 />
                             )}
                             {mediaType === 'video' && video && (
-                                <video
+                                <LazyVideo
                                     src={video}
                                     poster={image}
-                                    autoPlay
                                     loop
                                     muted
                                     playsInline
