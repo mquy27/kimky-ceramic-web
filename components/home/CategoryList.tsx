@@ -1,29 +1,19 @@
 
-"use client"
 import { Link } from "@/i18n/routing";
 import Image from "next/image";
-import { useEffect, useState } from "react";
 import { client } from "@/sanity/lib/client";
 import { ALL_CATEGORIES_QUERY } from "@/sanity/lib/queries";
-import { useLocale } from "next-intl";
+import { getLocale } from "next-intl/server";
 
 interface CategoryListProps {
     activeSlug?: string;
     locale?: string;
 }
 
-export default function CategoryList({ activeSlug }: CategoryListProps) {
-    const locale = useLocale();
+export default async function CategoryList({ activeSlug }: CategoryListProps) {
+    const locale = await getLocale();
     const isVi = locale === 'vi';
-    const [categories, setCategories] = useState<any[]>([]);
-
-    useEffect(() => {
-        const fetchCategories = async () => {
-            const data = await client.fetch(ALL_CATEGORIES_QUERY, { locale });
-            setCategories(data);
-        };
-        fetchCategories();
-    }, [locale]);
+    const categories: any[] = await client.fetch(ALL_CATEGORIES_QUERY, { locale });
 
     const title = isVi ? "Xem theo danh mục" : "Shop by Category";
     const viewAll = isVi ? "Tất cả" : "View All";
