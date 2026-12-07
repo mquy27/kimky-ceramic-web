@@ -1,25 +1,15 @@
 
-"use client"
 import Image from "next/image";
 import { Link } from "@/i18n/routing";
 import { NEW_COLLECTIONS_QUERY } from "@/sanity/lib/queries";
 import { client } from "@/sanity/lib/client";
 import { ChevronRight } from "lucide-react";
-import { useLocale } from "next-intl";
-import { useEffect, useState } from "react";
+import { getLocale } from "next-intl/server";
 
-export default function CollectionList() {
-    const locale = useLocale();
+export default async function CollectionList() {
+    const locale = await getLocale();
     const isVi = locale === 'vi';
-    const [collections, setCollections] = useState<any[]>([]);
-
-    useEffect(() => {
-        const fetchCollections = async () => {
-            const data = await client.fetch(NEW_COLLECTIONS_QUERY, { locale });
-            setCollections(data);
-        };
-        fetchCollections();
-    }, [locale]);
+    const collections: any[] = await client.fetch(NEW_COLLECTIONS_QUERY, { locale });
 
     if (collections.length < 3) return null;
 
